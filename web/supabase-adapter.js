@@ -16,6 +16,11 @@
   });
   window.__sb = sb;
 
+  /* الصفحة الرئيسية (اختيار البوابات الثلاث): نفس مجلد هذا الملف */
+  var HOME = (function () {
+    try { return new URL('./', document.currentScript.src).href; } catch (_) { return '/'; }
+  })();
+
   /* ---------- الدخول ---------- */
   var sessionP = null;
   function loginBox() {
@@ -68,7 +73,7 @@
         b.disabled = true; b.textContent = '…';
         try { await sb.auth.signOut(); } catch (_) {}
         try { sessionStorage.clear(); } catch (_) {}
-        location.reload();
+        location.href = HOME;
       };
       document.body.appendChild(b);
     };
@@ -256,7 +261,7 @@
       ids.forEach(function (i) { out[i] = nameCache[i] || { id: i, name: 'زميل' }; });
       return out;
     },
-    signOut: async function () { await sb.auth.signOut(); location.reload(); }
+    signOut: async function () { await sb.auth.signOut(); location.href = HOME; }
   };
 
   /* ---------- المرفقات والتنزيلات ---------- */
