@@ -86,6 +86,66 @@
     if (ev === 'SIGNED_OUT') { var x = document.getElementById('sb-logout'); if (x) x.remove(); }
   });
 
+  /* ---------- رئيس القطاع: يكتب في «طلب البيانات» بمنصة الاستراتيجية فقط ---------- */
+  function onSectorPage() {
+    return location.pathname.indexOf('/strat/') >= 0 && (location.hash || '').indexOf('#sector') === 0;
+  }
+  function sectorLocked() { return !!window.__MYSEC && !onSectorPage(); }
+  function roToast() {
+    var t = document.getElementById('sb-ro-toast');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'sb-ro-toast'; t.setAttribute('dir', 'rtl'); t.setAttribute('role', 'status');
+      t.style.cssText = 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483000;background:#493833;color:#fff;padding:10px 16px;border-radius:10px;font:600 13px system-ui,Tahoma,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18)';
+      document.body.appendChild(t);
+    }
+    t.textContent = 'للعرض فقط. تُدخل بيانات قطاعك من «طلب البيانات» في منصة الاستراتيجية.';
+    t.style.display = 'block'; clearTimeout(roToast.h); roToast.h = setTimeout(function () { t.style.display = 'none'; }, 3500);
+  }
+  async function guardWrite() {
+    try { await me(); } catch (_) {}
+    if (!sectorLocked()) return;
+    try { roToast(); } catch (_) {}
+    var e = new Error('للعرض فقط: رئيس القطاع يكتب في طلب البيانات فقط'); e.code = 'sector-read-only';
+    throw e;
+  }
+  function applyReadOnly() {
+    if (!window.__MYSEC || !document.body) return;
+    var lock = sectorLocked();
+    var strat = location.pathname.indexOf('/strat/') >= 0;
+    var scope = (strat && document.getElementById('view')) || document;
+    // نقفل خانات الإدخال فقط؛ القوائم المنسدلة غالباً فلاتر عرض فتبقى تعمل، والحفظ نفسه ممنوع في guardWrite
+    scope.querySelectorAll('input,textarea,select[data-sb-ro]').forEach(function (x) {
+      if (x.closest('#sb-login,#pinw')) return;
+      if (/^(search|checkbox|radio|button|submit|hidden)$/.test(x.type)) return;
+      if (lock) {
+        if (x.disabled || x.closest('[role=search]')) return;
+        x.disabled = true; x.setAttribute('data-sb-ro', '1'); x.title = 'للعرض فقط';
+      } else if (x.getAttribute('data-sb-ro')) {
+        x.disabled = false; x.removeAttribute('data-sb-ro'); x.removeAttribute('title');
+      }
+    });
+    var n = document.getElementById('sb-ro');
+    if (lock && !n) {
+      n = document.createElement('div'); n.id = 'sb-ro'; n.setAttribute('dir', 'rtl');
+      n.innerHTML = 'هذه الصفحة للعرض فقط. تُدخل بيانات قطاعك من ' +
+        (strat ? '<a href="#sector" style="color:#493833;font-weight:700">طلب البيانات</a>.' : '«طلب البيانات» في منصة الاستراتيجية.');
+      n.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147482000;background:#FAEFE5;color:#493833;text-align:center;padding:6px 12px;font:600 13px system-ui,Tahoma,sans-serif;border-bottom:1px solid #E1DAD2';
+      document.body.appendChild(n); document.body.style.paddingTop = '32px';
+    } else if (!lock && n) {
+      n.remove(); document.body.style.paddingTop = '';
+    }
+  }
+  function startReadOnly() {
+    var busy = false;
+    var run = function () { if (busy) return; busy = true; try { applyReadOnly(); } finally { busy = false; } };
+    var go = function () {
+      run();
+      new MutationObserver(function () { setTimeout(run, 0); }).observe(document.body, { childList: true, subtree: true });
+      window.addEventListener('hashchange', function () { setTimeout(run, 30); });
+    };
+    document.body ? go() : document.addEventListener('DOMContentLoaded', go);
+  }
+
   /* ---------- العضوية والصلاحيات ---------- */
   var meP = null;
   function me() {
@@ -98,6 +158,7 @@
         m.inPortal = (m.portals || []).indexOf(PORTAL) >= 0;
         window.__MYSEC = m.role === 'owner' ? null : (m.sector || null);
         window.__MYROLE = m.role;
+        if (window.__MYSEC) startReadOnly();
         return m;
       });
     }
@@ -188,6 +249,7 @@
       id: id,
       get: async function () { await load(col); return docSnap(col, id); },
       set: async function (data, opt) {
+        await guardWrite();
         await load(col);
         var prev = cache[col].get(id);
         var merge = opt && opt.merge;
@@ -199,6 +261,7 @@
         if (r.error) fail(col, id, prev, r.error);
       },
       update: async function (patch) {
+        await guardWrite();
         await load(col);
         var prev = cache[col].get(id);
         if (prev === undefined) throw new Error('No document to update: ' + col + '/' + id);
@@ -207,6 +270,7 @@
         if (r.error) fail(col, id, prev, r.error);
       },
       delete: async function () {
+        await guardWrite();
         await load(col);
         var prev = cache[col].get(id);
         cache[col].delete(id); notify(col, id);
