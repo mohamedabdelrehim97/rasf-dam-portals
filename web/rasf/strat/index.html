@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>window.SB_PORTAL="rasf"</script><script src="../../config.js"></script><script src="../../supabase.min.js"></script><script src="../../supabase-adapter.js"></script><script>window.__seedOnce=function(t,P,SEED,probe){return new Promise(function(res){var done=false,fin=function(){if(!done){done=true;res()}};setTimeout(fin,9000);try{var un=t.collection(P+probe).onSnapshot(function(s){try{un&&un()}catch(_){}if(s.docs&&s.docs.length)return fin();claude.use('user').then(function(u){return u&&u.isOwner?u.isOwner():false}).then(function(o){if(!o)return fin();var ps=[];Object.keys(SEED).forEach(function(c){Object.keys(SEED[c]).forEach(function(id){ps.push(t.collection(P+c).doc(id).set(SEED[c][id]).catch(function(){}))})});Promise.all(ps).then(fin,fin)}).catch(fin)},fin)}catch(_){fin()}})};</script><script>window.__dbw=function(pr,P){return Promise.resolve(pr).then(function(db){if(!db)return db;var w={};for(var k in db){try{var v=db[k];w[k]=typeof v==='function'?v.bind(db):v}catch(_){}}w.collection=function(c){return db.collection(P+c)};w.doc=function(p){return db.doc(P+p)};if(window.__SEED&&!window.__seeded){window.__seeded=1;return window.__seedOnce(db,P,window.__SEED,window.__PROBE).then(function(){return w})}return w})};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الإستراتيجية المتكاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a finance controller's working ledger — calm, exact, accountable.
+   IDEA: the company's own performance ledger: approved figure, actual figure, the gap.
+   PICTURE: the live profit meter (forecast vs 120 target vs 90 alarm) and the delay bar.
+   COLOUR and TYPE: Rasf brown #493833, sand #CDB49E, cream #FAEFE5 on white; IBM Plex Sans Arabic.
+   LAYOUT: sticky control strip, tab row, one working table per view. */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#262320;--mut:#62574f;
+--brand:#493833;--gold:#A88763;--sand:#CDB49E;--soft:#ffffff;--line:#E6DFD7;
+--card:#ffffff;--good:#1f7a4a;--warn:#9a6a00;--bad:#b3261e;--na:#8a8079}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:14px;flex-wrap:wrap}
+header.top img{height:54px;width:auto}
+h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.15;color:var(--brand)}
+h2{margin:0 0 10px;font-size:21px;color:var(--brand)}
+h3{margin:0;font-size:17px;color:var(--brand)}
+.sub{color:var(--mut);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+
+.minw{--good:#1f7a4d;--warn:#b26b00;--bad:#b42318;--soft:#f5f0ea;display:block}
+.minw .mhead>div{flex:1;min-width:0}.minw .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.minw .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.minw .card h2{margin:0 0 10px;font-size:19px}.minw .card h3{margin:0 0 8px;font-size:16px}
+.minw .btn{font:inherit;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:8px 16px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.minw .btn.ghost{background:#fff;color:var(--brand)}.minw .btn.sm{min-height:34px;padding:4px 12px;font-size:13px}.minw .btn.danger{background:#fff;color:var(--bad);border-color:#e9c6c2}.minw .btn:disabled{opacity:.45;cursor:not-allowed}
+.minw .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.minw .grid{display:grid;gap:12px}.minw .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.minw .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.minw .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.minw .g2,.minw .g3,.minw .g4{grid-template-columns:1fr 1fr}}@media(max-width:520px){.minw .g2,.minw .g3{grid-template-columns:1fr}}
+.minw .tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.minw .tile .l{color:var(--muted,#6b5d57);font-size:13px}.minw .tile .v{font-size:26px;font-weight:700;color:var(--brand)}
+.minw label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted,#6b5d57)}
+.minw input,.minw select,.minw textarea{font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;min-height:40px;width:100%;box-sizing:border-box}
+.minw textarea{resize:vertical;line-height:1.7}.minw input[type=checkbox]{width:20px;height:20px;min-height:0}
+.minw table{width:100%;border-collapse:collapse}.minw th,.minw td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.minw th{font-size:13px;color:var(--muted,#6b5d57);font-weight:600;background:var(--soft)}
+.minw .scroll{overflow-x:auto}
+.minw .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.minw .p-draft{background:#eee8e1;color:#5a4a44}.minw .p-circ{background:#fff3dc;color:var(--warn)}.minw .p-ok{background:#e3f3ea;color:var(--good)}.minw .p-late{background:#fde8e6;color:var(--bad)}.minw .p-open{background:#e9eef8;color:#2f4d86}.minw .p-prog{background:#fff3dc;color:var(--warn)}
+.minw .chips{display:flex;gap:6px;flex-wrap:wrap}.minw .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--ink)}.minw .chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}.minw .chip .n{opacity:.75;margin-inline-start:4px}
+.minw .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fffdfb}.minw .item .ih{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.minw .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;flex:none}
+.minw .act td input,.minw .act td select{min-width:110px}
+.minw .checks .ok{color:var(--good)}.minw .checks .no{color:var(--bad)}
+.minw .lock{background:var(--soft);border:1px dashed #c9a77c;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.minw .flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.minw .flow span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}.minw .flow span.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.minw .empty{padding:24px;text-align:center;color:var(--muted,#6b5d57)}
+.minw .bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:80px}.minw .bar i{display:block;height:100%;background:var(--good)}
+@media(max-width:700px){.minw table.stack thead{display:none}.minw table.stack tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px;background:#fff}.minw table.stack td{display:block;border:0;padding:5px 6px}.minw table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted,#6b5d57)}}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;width:fit-content;max-width:100%}.subtabs a{padding:8px 14px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:14px;min-height:40px;display:inline-flex;align-items:center}.subtabs a[aria-current=page]{background:var(--brand);color:#fff;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand);font-weight:700;box-shadow:inset 0 -3px 0 var(--sand)}
+label.inl{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+select,input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px}
+input.n{width:92px;text-align:left;direction:ltr}
+input.t{width:100%}
+input:disabled{background:transparent;border-color:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.btn{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+nav.tabs a[aria-current=page]{background:#fff;border-color:var(--sand);color:var(--brand);font-weight:700;box-shadow:inset 0 -3px 0 var(--sand)}
+main{padding:8px 0 60px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tile{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:16px 18px}
+.tile .v{font-size:clamp(26px,3vw,34px);font-weight:700;color:var(--brand);line-height:1.2}
+.tile .l{font-size:13px;color:var(--mut)}
+.minirow{display:flex;gap:8px;margin-top:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.minirow .tile{flex:1 0 118px;min-width:0;padding:9px 11px;border-radius:10px}
+.minirow .tile .v{font-size:20px;line-height:1.3}
+.minirow .tile .l{font-size:11px;line-height:1.45}
+.minirow .tile .v+.l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mut);font-size:13px;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--card)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:first-child{min-width:190px}
+td.num,th.num{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;color:var(--brand);background:#fff;border-top:2px solid var(--sand)}
+tr.grp td{font-weight:700;color:var(--brand);padding-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.s-good{background:#e3f3ea;color:var(--good)}.s-warn{background:#fbf0d6;color:var(--warn)}
+.s-bad{background:#fbe4e2;color:var(--bad)}.s-na{background:#f1eeeb;color:var(--na)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.tag{font-size:11px;color:var(--mut);background:var(--soft);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.meter{position:relative;height:18px;background:#fff;border:1px solid var(--sand);border-radius:9px;margin:30px 0 26px}
+.meter .f{position:absolute;inset-block:0;inset-inline-start:0;border-radius:9px;background:var(--brand);transition:width .4s}
+.meter .mk{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.meter .mk span{position:absolute;top:-22px;transform:translateX(50%);font-size:12px;white-space:nowrap;color:var(--mut)}
+.meter .mk.alarm{background:var(--bad)}.meter .mk.alarm span{top:auto;bottom:-22px;color:var(--bad)}
+.hbar{height:10px;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--sand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--brand);background:#fff;color:var(--brand);font-weight:700;box-shadow:inset 0 0 0 1px var(--brand)}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.warnbox{border:1px solid var(--bad);background:#fdf3f2;border-radius:12px;padding:12px 16px;font-size:14px}
+.st{font-size:13px;color:var(--mut)}
+.hide{display:none!important}
+ul.req{list-style:none;margin:0;padding:0}ul.req li{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.req li input.t{grid-column:1/-1;font-size:14px}
+ul.req li.msr{grid-template-columns:28px minmax(0,1fr) 130px;align-items:center}ul.req li.msr input.t{grid-column:auto}
+.rmx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:320px}
+.rmx div{aspect-ratio:1.6;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.who{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 4px 2px 10px;font-size:12px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.chip.own{background:#fff;color:var(--brand);border-color:var(--brand);font-weight:700}
+.chip button,.add{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:24px;min-height:24px;border-radius:999px}
+.add{border:1px dashed var(--sand);color:var(--brand);font-size:12px;padding:2px 10px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+#pres button{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:10px 6px;min-height:44px;cursor:pointer}
+tr.fix td{background:#fdf6f5;border-bottom:2px solid var(--line)}
+mark.uvt{color:#b45309;background:#fff4e0;border:1px solid #f0b25a;border-radius:4px;padding:0 3px;font-weight:700}
+input.uvx,input.uvx:disabled{color:#b45309;background:#fff4e0;border:1px solid #f0b25a;font-weight:700}
+input.mk{cursor:pointer;outline:1px dashed var(--sand)}
+.dock{position:fixed;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:30}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:0}
+.ib:hover{border-color:var(--sand)}.ib.hide{display:none}
+#markb[aria-pressed=true]{background:#fff4e0;color:#b45309;border-color:#f0b25a}
+#lock.open{background:#fff4e0;color:#b45309;border-color:#f0b25a}
+
+.ico{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sand);background:var(--card);color:var(--brand);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+.guide{border:1px solid var(--sand);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fffdfa}
+.guide h4{margin:0 0 6px;font-size:14px;color:var(--brand)}
+.ai{white-space:pre-line;font-size:14px;line-height:1.8;margin-top:8px}
+.rep{max-width:960px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,44px)}
+.rep h2{border-bottom:2px solid var(--sand);padding-bottom:6px;margin-top:26px}
+.qm{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-height:0;padding:0;margin-inline-start:4px;border-radius:50%;border:1px solid var(--sand);background:var(--card);color:var(--brand);font:inherit;font-size:12px;font-weight:700;cursor:pointer;vertical-align:middle;line-height:1}
+#pop{position:absolute;z-index:20;max-width:300px;background:var(--card);color:var(--ink);border:1px solid var(--sand);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:13.5px;line-height:1.7}
+#pop b{display:block;color:var(--brand);margin-bottom:4px}
+#askf{position:fixed;inset-inline-start:18px;bottom:18px;z-index:15;border-radius:999px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#askd{width:min(480px,94vw)}#askb{max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.msg{white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;align-self:flex-start;max-width:92%}.msg.me{background:#fff;color:var(--brand);border:1.5px solid var(--sand);align-self:flex-end}
+@media(max-width:600px){input.n{width:74px}header.top img{height:42px}ul.req li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.meter .f{transition:none}}
+.steps{display:flex;list-style:none;padding:0;margin:14px 0 0;gap:4px;counter-reset:st}.steps li{flex:1;text-align:center;font-size:12.5px;padding:7px 4px;border-radius:8px;background:#f1eeeb;color:var(--mut);counter-increment:st}.steps li::before{content:counter(st) '. '}.steps li.done{background:#e3f3ea;color:var(--good)}.steps li.cur{background:var(--ink);color:#fff;font-weight:600}
+.gov{--brand:#493833;--cream:#FAEFE5;--s-dummy:0}
+.gov select,.gov input,.gov textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px}
+.gov input[type=date]{direction:ltr;width:150px}
+.gov input.t{width:100%}
+.gov :focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.gov label.inl{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.gov .btn{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.gov .btn.ghost{border-color:var(--line)}
+.gov nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.gov nav.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+.gov nav.tabs a[aria-current=page]{color:var(--brand);font-weight:700;border-color:var(--sand);box-shadow:inset 0 -3px 0 var(--sand)}
+.gov .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.gov .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.gov .tile{border:1px solid var(--sand);border-radius:14px;padding:14px 16px}
+.gov .tile .v{font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--brand);line-height:1.2}
+.gov .tile .l{font-size:13px;color:var(--mut)}
+.gov .g2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.gov .prow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 58px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gov .hbar{height:10px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff}
+.gov .hbar i{display:block;height:100%;background:var(--brand)}
+.gov .num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gov .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.gov .s-done{background:#e3f3ea;color:var(--good)}
+.gov .s-late{background:#fbe4e2;color:var(--bad)}
+.gov .s-soon{background:#fbf0d6;color:var(--warn)}
+.gov .s-plan{background:#f1eeeb;color:var(--na)}
+.gov .scroll{overflow-x:auto}
+.gov table{width:100%;border-collapse:collapse;font-size:14px}
+.gov th{font-weight:500;color:var(--mut);font-size:13px;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gov td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.gov tr.grp td{font-weight:700;color:var(--brand);padding-top:16px;border-bottom:2px solid var(--sand)}
+.gov tr.isdone td.tt{color:var(--mut);text-decoration:line-through}
+.gov .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gov .chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+.gov .chips button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:700;box-shadow:inset 0 0 0 1px var(--brand)}
+.gov .who{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.gov .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 4px 2px 10px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.gov .chip.own{color:var(--brand);border-color:var(--brand);font-weight:700}
+.gov .chip button,.gov .add{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:24px;min-height:24px;border-radius:999px}
+.gov .add{border:1px dashed var(--sand);color:var(--brand);font-size:12px;padding:2px 10px}
+.gov .ck{width:22px;height:22px;accent-color:var(--brand)}
+.gov .note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.gov .del{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;cursor:pointer;min-height:32px}
+.gov dialog{border:1px solid var(--line);border-radius:14px;padding:18px;width:min(420px,92vw)}
+.gov dialog::backdrop{background:rgba(0,0,0,.35)}
+.gov #gpres button{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;padding:10px 6px;min-height:44px;cursor:pointer}
+.gov .hide{display:none!important}
+.gov /* roadmap */
+.rm{position:relative;min-width:760px}
+.gov .rm .hd,.gov .rm .ln{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center}
+.gov .rm .months{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;color:var(--mut);text-align:center}
+.gov .rm .months span{border-inline-start:1px solid var(--line);padding:4px 0}
+.gov .rm .ln{border-bottom:1px solid var(--line);min-height:46px}
+.gov .rm .nm{font-size:13.5px;font-weight:600;color:var(--brand);padding-inline-end:10px}
+.gov .rm .tr{position:relative;height:46px;background:repeating-linear-gradient(to left,transparent 0,transparent calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px),var(--line) calc(100%/7))}
+.gov .rm .span{position:absolute;top:20px;height:6px;border-radius:3px;background:var(--cream);border:1px solid var(--sand)}
+.gov .rm .dot{position:absolute;top:15px;width:16px;height:16px;margin-inline-start:-8px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.gov .d-done{background:var(--good)}
+.gov .d-late{background:var(--bad)}
+.gov .d-soon{background:var(--warn)}
+.gov .d-plan{background:var(--brand)}
+.gov .rm .today{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:2}
+.gov .rm .today span{position:absolute;top:-2px;inset-inline-start:6px;font-size:11px;color:var(--bad);white-space:nowrap;background:#fff;padding:0 3px}
+.gov .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+.gov .key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:5px}
+.gov #gtip{position:absolute;z-index:20;max-width:300px;background:#fff;border:1px solid var(--sand);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:13.5px}
+.gov #geditb[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.gov .edbar{border:1px dashed var(--sand);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:14px;color:var(--brand);background:#fffaf4}
+.gov .li-ed{display:flex;gap:6px;align-items:center;margin:4px 0}
+.gov .li-ed input{flex:1}
+.gov .x{border:1px solid var(--line);background:#fff;color:var(--bad);border-radius:8px;min-width:32px;min-height:32px;cursor:pointer;font:inherit}
+.gov nav.tabs a.key-tab{border-color:var(--brand);color:var(--brand);font-weight:700}
+.gov /* org chart */
+.org{display:flex;flex-direction:column;gap:14px}
+.gov .org .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gov .org .lbl{font-size:12px;color:var(--mut);text-align:center;margin-bottom:-6px}
+.gov .node{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;text-align:right;font:inherit;color:var(--ink);cursor:pointer;min-height:44px;display:flex;flex-direction:column;gap:4px;min-width:170px}
+.gov .node:hover{border-color:var(--sand)}
+.gov .node b{color:var(--brand);font-size:15px}
+.gov .node.lead{background:var(--brand);border-color:var(--brand)}
+.gov .node.lead b,.gov .node.lead .ppl{color:var(--cream)}
+.gov .node.new{border:2px solid var(--sand);background:#fffaf4}
+.gov .node.ext{border-style:dashed;border-color:var(--na)}
+.gov .ppl{font-size:12.5px;color:var(--mut);line-height:1.5}
+.gov .secs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:1200px){.gov .secs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gov .secs .col{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fffdfb}
+.gov .secs .col .node{min-width:0;width:100%}
+.gov .secs .col>.node:first-child{border-color:var(--sand);border-width:2px}
+.gov .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.gov .blk{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gov .blk h3{font-size:15px;margin-bottom:6px}
+.gov .blk.no{background:#faf7f4}
+.gov .blocks.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.gov .blk ul{margin:0;padding-inline-start:18px}
+.gov .blk li{margin:3px 0;font-size:14px}
+.gov #gunit{width:min(860px,94vw);max-height:88vh;overflow:auto}
+.gov .rule{border:2px solid var(--brand);border-radius:14px;padding:14px 18px;margin-bottom:16px;background:#fffaf4}
+.gov .rule b{color:var(--brand)}
+.gov .raci td.c,.gov .raci th.c{text-align:center}
+.gov .raci td.c{font-weight:700;color:var(--brand)}
+.gov .raci td.a{background:#f5eadf}
+.gov .ed{width:100%;min-width:110px}
+@media(max-width:900px){.gov .secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:600px){.gov .secs{grid-template-columns:minmax(0,1fr)}
+.gov .prow{grid-template-columns:minmax(0,1fr) 90px 48px}
+.gov table{font-size:13px}
+.gov .stack thead{display:none}
+.gov .stack tr{display:grid;padding-block:10px}
+.gov .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+.gov .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}
+.gov .stack td:empty{display:none}
+.gov .stack tr.grp{display:block}
+.gov .stack tr.grp td{padding-inline-start:0}
+.gov .stack tr.grp td::before{display:none}}
+
+.gov nav.gtabs{padding:10px 0 14px}
+.gov .ifm{border-collapse:separate;border-spacing:3px;font-size:13px;margin:6px 0}.gov .ifm th{font-weight:600;color:var(--mut);white-space:nowrap;padding:4px 6px;text-align:start}.gov .ifm thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);max-height:120px}.gov .ifm td{text-align:center;padding:0;min-width:38px;height:34px}.gov .ifm td.dg{background:repeating-linear-gradient(45deg,#f1eeeb,#f1eeeb 4px,#fff 4px,#fff 8px);border-radius:6px}.gov .ifm .z{color:#cfc7c0}
+.gov .ifc-c{width:100%;height:34px;border:0;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;background:rgba(73,56,51,var(--a));color:#fff}.gov .ifc-c.on{outline:3px solid var(--sand);outline-offset:1px}
+.gov .doat td{font-size:13.5px}.gov .doat td.ceo{background:#fbf6ef}.gov .doat tr.brd td:last-child{background:#f9ece6;font-weight:600;color:var(--bad)}
+.gov .dpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;padding:16px;background:#faf8f5;border:1px solid var(--line);border-radius:12px;margin:4px 0 10px}@media(max-width:900px){.gov .dpanel{grid-template-columns:1fr}}.gov .df{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:13px}.gov .df input,.gov .df textarea,.gov .df select{font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;box-sizing:border-box;min-height:40px}.gov .df textarea{line-height:1.7;resize:vertical}.gov .dg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gov .dact{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.gov .dact .btn{min-height:40px;margin-bottom:10px}.gov .dbtn{white-space:nowrap;font-size:13px}.gov .drow>td{padding:8px 0!important}.gov .dprev{align-self:start}.res{background:#fff;border:1px solid #d9cec2;border-radius:8px;padding:28px 30px;line-height:1.9;color:#2b211e;font-size:15px}.res .rh{display:flex;justify-content:space-between;border-bottom:2px solid #493833;padding-bottom:8px;margin-bottom:14px;color:#493833}.res h3{text-align:center;margin:6px 0 2px;font-size:18px}.res .rs{text-align:center;margin:0 0 14px;font-weight:700}.res p{margin:4px 0}.res .cl{padding-inline-start:4px}.res .sg{width:100%;border-collapse:collapse;margin-top:22px}.res .sg th,.res .sg td{border:1px solid #d9cec2;padding:10px 8px;text-align:right;height:28px}.res .sg th{background:#f5f0ea;font-size:13px}
+.gov .pol{margin:0;padding-inline-start:22px;display:grid;gap:6px;line-height:1.7}.gov .esc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.gov .esc3>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:#fff}.gov .esc3 .n{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-size:13px;margin-bottom:4px}
+.gov .ifg{margin-top:12px}.gov .ifh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.gov .ifh h3{margin:0;display:flex;align-items:center;gap:8px;font-size:17px}.gov .ifh .tag{background:var(--cream);color:var(--brand);border-radius:8px;padding:4px 10px}.gov .ifh .arr{color:var(--sand);font-size:18px}
+.gov .ift td{vertical-align:top;font-size:14px;line-height:1.6}.gov .ift td.rule{color:var(--brand);font-weight:600;border-inline-start:3px solid var(--sand);background:#fcf8f4}
+.gov .chips .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+#govb[aria-current=page],#minb[aria-current=page]{background:var(--ink);color:#fff}
+#langb{position:relative}#langb .lg{position:absolute;bottom:-4px;inset-inline-end:-4px;font-size:9.5px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:0 4px;line-height:14px}
+html[dir=ltr] .dock{left:auto;right:12px}
+html[dir=ltr] th{text-align:left}html[dir=ltr] td.num,html[dir=ltr] th.num,html[dir=ltr] input.n{text-align:right}html[dir=ltr] #pres button{text-align:left}html[dir=ltr] .meter .mk span{transform:translateX(-50%)}html[dir=ltr] .chip{padding:2px 10px 2px 4px}
+</style>
+<style>html.pinlock body>*:not(#pinw){display:none!important}#pinw{display:none}html.pinlock #pinw{display:grid;position:fixed;inset:0;place-items:center;background:#faf8f5;z-index:9999;padding:20px}#pinw form{background:#fff;border:1px solid #e6ddd3;border-radius:16px;padding:28px 24px;width:min(340px,100%);text-align:center;box-shadow:0 10px 30px rgba(73,56,51,.08)}#pinw h1{font-size:20px;margin:12px 0 4px;color:#493833}#pinw p{margin:0 0 16px;color:#6b5d57;font-size:14px}#pinw input{width:100%;box-sizing:border-box;font:inherit;font-size:24px;letter-spacing:10px;text-align:center;padding:10px;border:1px solid #d9cec2;border-radius:10px;direction:ltr}#pinw input:focus{outline:2px solid #493833;outline-offset:1px}#pinw button{margin-top:12px;width:100%;min-height:44px;border:0;border-radius:10px;background:#493833;color:#fff;font:inherit;font-weight:700;cursor:pointer}#pinw .err{color:#b42318;min-height:20px;font-size:13px;margin-top:8px}</style>
+<script>try{if(sessionStorage.getItem('rpin')!=='9c1869470a9b2a60e6c439778c847f9318666128fe0215427a2933e567e855ea')document.documentElement.classList.add('pinlock')}catch(_){document.documentElement.classList.add('pinlock')}</script>
+</head>
+<body><div class="pback" dir="rtl" style="display:flex;justify-content:flex-end;padding:10px 16px 0;position:relative;z-index:50"><a href="../index.html#platforms" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#493833;border:1px solid #d9cfc5;border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif;text-decoration:none">→ العودة إلى البوابة</a></div>
+<script>
+window.B7={H:'dd448e20661089c7d8cf32150027a2e5afc07e4339e2921d0b63bef336126aca',
+ ok(){if(window.__b7)return true;try{return sessionStorage.getItem('b7506')==='1'}catch(_){return false}},
+ async open(v){const b=new TextEncoder().encode(String(v||'').trim());const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==this.H)return false;window.__b7=1;try{sessionStorage.setItem('b7506','1')}catch(_){}return true},
+ lock(){window.__b7=0;try{sessionStorage.removeItem('b7506')}catch(_){}},
+ box(t){return`<div class="b7box" style="border:1px dashed #c9a77c;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fffaf2"><b>🔒 ${t||'قرارات مجلس الإدارة محمية برمز المجلس'}</b><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><input type="password" inputmode="numeric" autocomplete="off" class="b7in" placeholder="رمز مجلس الإدارة" aria-label="رمز مجلس الإدارة" style="max-width:180px;font:inherit;padding:8px 10px;border:1px solid #e6ddd3;border-radius:10px"><button type="button" class="btn sm" data-b7go>فتح</button><span class="b7m" role="status" style="color:#b42318;font-size:13px"></span></div></div>`},
+ bar(){return this.ok()?`<div class="st" style="margin:6px 0">🔓 قرارات المجلس مفتوحة في هذه الجلسة · <a href="#" data-b7lock>قفل</a></div>`:''}};
+document.addEventListener('click',async e=>{const l=e.target.closest&&e.target.closest('[data-b7lock]');if(l){e.preventDefault();e.stopPropagation();B7.lock();window.dispatchEvent(new HashChangeEvent('hashchange'));return}
+ const b=e.target.closest&&e.target.closest('[data-b7go]');if(!b)return;e.stopPropagation();const box=b.closest('.b7box');const v=box.querySelector('.b7in').value;if(await B7.open(v)){window.dispatchEvent(new HashChangeEvent('hashchange'))}else{box.querySelector('.b7m').textContent='الرمز غير صحيح'}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('b7in')){e.preventDefault();e.stopPropagation();e.target.closest('.b7box').querySelector('[data-b7go]').click()}},true);
+</script>
+<div id="pinw" role="dialog" aria-modal="true" aria-labelledby="pinh"><form id="pinf" autocomplete="off"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#493833" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h1 id="pinh">منصة الإستراتيجية المتكاملة</h1><p>أدخل رقم الدخول</p><input id="pini" type="password" inputmode="numeric" maxlength="8" aria-label="رقم الدخول" autofocus><button type="submit">دخول</button><div class="err" id="pine" role="alert"></div></form></div>
+<script>(function(){const H='9c1869470a9b2a60e6c439778c847f9318666128fe0215427a2933e567e855ea';
+async function sha(s){if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}return''}
+const f=document.getElementById('pinf'),i=document.getElementById('pini'),e=document.getElementById('pine');let bad=0;
+f.addEventListener('submit',async ev=>{ev.preventDefault();const v=i.value.trim();const ok=(await sha('rasf-pin:'+v))===H;
+ if(ok){try{sessionStorage.setItem('rpin',H)}catch(_){}document.documentElement.classList.remove('pinlock');i.value='';e.textContent='';window.dispatchEvent(new HashChangeEvent('hashchange'))}
+ else{bad++;i.value='';e.textContent=bad>=5?'الرقم غير صحيح. انتظر 30 ثانية ثم أعد المحاولة.':'الرقم غير صحيح.';if(bad>=5){i.disabled=true;setTimeout(()=>{i.disabled=false;bad=0;e.textContent='';i.focus()},30000)}else i.focus()}});
+if(document.documentElement.classList.contains('pinlock'))setTimeout(()=>i.focus(),50)})();</script>
+<header class="wrap top">
+  <div>
+    <h1>منصة الإستراتيجية المتكاملة</h1>
+    <div class="sub">المعتمد مقابل الفعلي ونسبة الانحراف · تعبّئه القطاعات وتُحسب النتائج تلقائياً</div>
+  </div>
+  <img src="logo.png" alt="شعار رصف">
+</header>
+<div class="bar"><div class="wrap">
+  <div class="seg" role="group" aria-label="طريقة العرض" id="mode">
+    <button data-m="all" aria-pressed="true">الكل</button><button data-m="appr" aria-pressed="false">المعتمد</button><button data-m="act" aria-pressed="false">الفعلي</button><button data-m="var" aria-pressed="false">الانحراف</button>
+  </div>
+  <label class="inl">حتى نهاية <select id="asof"></select></label>
+  <a class="btn" href="#sector" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>طلب البيانات</a>
+  <a class="btn" href="#report" style="text-decoration:none;display:inline-flex;align-items:center">تقرير المجلس الربعي</a>
+  <span class="st" id="sync">جارٍ تحميل البيانات…</span>
+</div></div>
+<div class="wrap">
+  <nav class="tabs" aria-label="أقسام اللوحة">
+    <a href="#overview">الملخص</a><a href="#objectives">الخطة والأهداف</a><a href="#model">المالية</a><a href="#kpis">الأداء والتنفيذ</a><a href="#pipeline">المحفظة</a><a href="#risks">المخاطر والمحترزات</a>
+  </nav>
+  <div id="pop" hidden role="dialog"></div><button class="btn hide" id="askf" type="button">اسألني</button><dialog id="askd" aria-labelledby="askh"><h3 id="askh">اسألني عن اللوحة</h3><div id="askb"></div><form id="askform" style="display:flex;gap:8px"><input id="askq" type="text" placeholder="اكتب سؤالك" style="flex:1" aria-label="سؤالك"><button class="btn" id="asks" type="submit">إرسال</button></form><div style="display:flex;justify-content:space-between;margin-top:8px"><span class="st">يجيب من أرقام اللوحة الحالية؛ راجع أي رقم مهم قبل اعتماده.</span><button class="btn ghost" type="button" id="askc">إغلاق</button></div></dialog>
+<dialog id="pick" aria-labelledby="pickh"><h3 id="pickh">تكليف شخص</h3><p class="st" id="pickd"></p><label class="inl" style="display:flex">بحث بالاسم <input id="pq" type="search" autocomplete="off" style="flex:1"></label><div id="pres" style="margin-top:8px;max-height:300px;overflow:auto"></div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn ghost" type="button" id="pclose">إغلاق</button></div></dialog>
+  <div class="dock" role="toolbar" aria-label="أدوات الأرقام"><button class="ib" id="langb" type="button" aria-label="English" title="English / العربية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lg" translate="no"></span></button><button class="ib" id="markb" type="button" aria-pressed="false" aria-label="تعليم الأرقام غير الدقيقة" title="تعليم الأرقام غير الدقيقة: فعّله ثم المس أي رقم لتعليمه أو إلغاء تعليمه"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" id="lock" type="button" aria-label="تعديل الأرقام المعتمدة" title="تعديل الأرقام المعتمدة"><svg id="lockic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
+<div class="gov">  <dialog id="gunit" aria-labelledby="gunith"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><p class="st" id="gunitk" style="margin:0"></p><h2 id="gunith" style="margin:0 0 6px"></h2></div><button class="btn ghost" type="button" id="guclose">إغلاق</button></div><div id="gunitb"></div></dialog>
+  <dialog id="gpick" aria-labelledby="gpickh"><h3 id="gpickh">تكليف شخص</h3><p class="st" id="gpickd"></p><label class="inl" style="display:flex">بحث بالاسم <input id="gpq" type="search" autocomplete="off" style="flex:1"></label><div id="gpres" style="margin-top:8px;max-height:300px;overflow:auto"></div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn ghost" type="button" id="gpclose">إغلاق</button></div></dialog>
+  <div id="gtip" hidden></div>
+</div>
+<main id="view"><p class="sub">جارٍ التحميل…</p></main>
+</div>
+<script src="en.js"></script>
+<script>
+{
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const SECT={fin:'قطاع المالية',com:'القطاع التجاري',bd:'قطاع تطوير الأعمال',ops:'قطاع المشاريع',opr:'قطاع العمليات',str:'قطاع الاستراتيجية والتحول',corp:'قطاع الشؤون المؤسسية',board:'مجلس الإدارة ولجانه',sht:'شاطبة للمقاولات'};
+const S={settings:{asOf:12,lock:true,target:120,alarm:90,fv:10},kpis:[],projects:[],budget:[],objectives:[],risks:[],requests:[],plines:[],cash:[],bs:[],initiatives:[],pipeline:[],extras:[]};
+let DL=null,SMP=null,markMode=false;S.approval=null;S.signs=[];let sigDirty=false;const GOPEN={},AI={};
+let U=null,ME=null;const PROF={};let pickT=null;
+let bent='all';let db=null,isOwner=false,oyear=0,mode='all',sector=(()=>{try{return localStorage.getItem('rsec')||'all'}catch(_){return'all'}})(),byear=2027,what=0,pend=false,canWrite=true;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>(v===null||v===undefined||v===''||isNaN(+v))?null:+v;
+const f1=v=>v===null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});
+const pct=v=>v===null||!isFinite(v)?'—':(v>0?'+':'')+Math.round(v*100)+'%';
+const show=k=>mode==='all'||mode===k;
+const m=()=>S.settings.asOf||12;
+const lockd=()=>S.settings.lock!==false||!canWrite;
+const ylock=y=>!!((S.settings.blk||{})[y]||{}).on;
+async function lockBudget(y,on){if(!db||!isOwner)return;const blk={...(S.settings.blk||{})};
+  if(on){const pick=(L,fs)=>L.filter(x=>x.year===y).map(x=>{const o={id:x.id};fs.forEach(f=>o[f]=x[f]??null);return o});
+   const at=new Date().toLocaleDateString('ar-SA-u-ca-gregory');
+   await db.collection('bsnap').doc('y'+y).set({year:y,at,budget:pick(S.budget,['a']),plines:pick(S.plines,['revA','costA','gpA']),cash:pick(S.cash,['a']),bs:pick(S.bs,['a'])});
+   blk[y]={on:true,at}}else blk[y]={on:false};
+  S.settings.blk=blk;await write('settings','main',{blk});render()}
+
+/* ---------- calculations ---------- */
+function ktarget(k){const t=num(k.target);if(t===null)return null;return k.cum?t*m()/12:t}
+function katt(k){const a=num(k.actual),t=ktarget(k);if(a===null||t===null)return null;
+  if(k.dir==='ms')return a>=1?1:0;
+  if(k.dir==='down'){if(a<=t)return 1;return a===0?1:t/a}
+  return t===0?1:Math.max(0,Math.min(1.5,a/t))}
+function kfcvar(k){const a=num(k.fc),t=num(k.target);if(a===null||t===null||t===0||k.dir==='ms')return null;return k.dir==='down'?(t-a)/t:(a-t)/t}
+function kvar(k){const a=num(k.actual),t=ktarget(k);if(a===null||t===null||t===0||k.dir==='ms')return null;return k.dir==='down'?(t-a)/t:(a-t)/t}
+function stat(att){if(att===null)return['s-na','لم يُدخل'];if(att>=.95)return['s-good','على المسار'];if(att>=.8)return['s-warn','يحتاج انتباه'];return['s-bad','متأخر']}
+function pfc(p,extra){const base=num(p.base)||0,st=Math.max(1,Math.min(12,num(p.start)||1)),d=(num(p.delay)||0)+(extra&&!p.started?extra:0);
+  if(p.kind==='deal')return st+d<=12?base:0;
+  const P=13-st,M=Math.max(0,13-st-d);return base*M/P}
+function shtGP(arr){const L=S.budget.filter(b=>b.year===2027&&b.ent==='sht');const g=t=>L.filter(b=>b.type===t).reduce((s,b)=>s+(b[arr]||[]).slice(0,arr==='x'?Math.floor(m()/3):4).reduce((x,y)=>x+(num(y)||0),0),0);return g('rev')-g('cost')}
+function pbase(p){return p.link==='sht'&&S.budget.some(b=>b.ent==='sht')?shtGP('a'):num(p.base)||0}
+function model(extra){let base=0,fc=0,act=0;const rows=S.projects.map(p0=>{const p=p0.link==='sht'?{...p0,base:pbase(p0),actual:S.budget.some(b=>b.ent==='sht'&&(b.x||[]).some(v=>num(v)!==null))?shtGP('x'):p0.actual}:p0;const b=num(p.base)||0,f=pfc(p,extra);base+=b;fc+=f;act+=num(p.actual)||0;return{p,b,f,imp:b-f}});
+  const ex=S.budget.filter(b=>b.year===2027&&['ga','sell','fin','zakat'].includes(b.type));
+  const exA=ex.reduce((s,b)=>s+(b.a||[]).reduce((x,y)=>x+(num(y)||0),0),0);
+  const exX=ex.reduce((s,b)=>s+(b.x||[]).reduce((x,y)=>x+(num(y)||0),0),0);
+  return{rows,base,fc,act,exA,exX,net:fc-exA,netBase:base-exA,netAct:act-exX,imp:base-fc}}
+function objAtt(n,key){const ks=S.kpis.filter(k=>String(k[key])===String(n)||k[key]==='all');const at=ks.map(katt).filter(v=>v!==null);
+  return{n:ks.length,filled:at.length,att:at.length?at.reduce((a,b)=>a+Math.min(1,b),0)/at.length:null,ks}}
+function bsum(b,arr){const q=Math.floor(m()/3);return(b[arr]||[]).slice(0,arr==='a'&&mode==='appr'?4:q).reduce((s,v)=>s+(num(v)||0),0)}
+function btot(year,ent){const L=S.budget.filter(b=>b.year===year&&(!ent||ent==='all'||(ent==='sht'?b.ent==='sht':!b.ent)));const g=(t,arr,ytd)=>L.filter(b=>t.includes(b.type)).reduce((s,b)=>s+(b[arr]||[]).slice(0,ytd?Math.floor(m()/3):4).reduce((x,y)=>x+(num(y)||0),0),0);
+  const calc=(arr,ytd)=>{const gp=g(['rev','gp'],arr,ytd)-g(['cost'],arr,ytd);const op=gp+g(['inv'],arr,ytd)-g(['ga','sell'],arr,ytd);const pre=op-g(['fin'],arr,ytd);return{gp,op,pre,net:pre-g(['zakat'],arr,ytd)}};
+  return{A:calc('a',false),Ay:calc('a',true),X:calc('x',true)}}
+
+/* ---------- writes ---------- */
+const q={};
+async function write(col,id,data){if(!db)return;const key=col+'/'+id;const prev=q[key]||Promise.resolve();
+  q[key]=prev.then(()=>db.collection(col).doc(id).update(data)).then(()=>{$('#sync').textContent='حُفظ'}).catch(e=>{$('#sync').textContent=e&&e.code==='invalid_argument'?'لا تملك صلاحية التعديل':'تعذّر الحفظ، أعد المحاولة';if(e&&e.code==='invalid_argument'){canWrite=false;render()}});
+  return q[key]}
+function local(col,id,field,val){const L=col==='settings'?null:S[col];const o=L&&L.find(x=>x.id===id);if(!o)return;
+  const mm=field.match(/^(\w+)\.(\d+)$/);if(mm){const arr=[...(o[mm[1]]||[])];arr[+mm[2]]=val;o[mm[1]]=arr;return{[mm[1]]:arr}}
+  o[field]=val;return{[field]:val}}
+document.addEventListener('click',e=>{if(!markMode)return;const u=e.target.closest('[data-uvk]');if(!u)return;e.preventDefault();u.blur();const[c,id,f]=u.dataset.uvk.split('|');const d=c==='settings'?S.settings:(S[c]||[]).find(x=>x.id===id);if(!d)return;d.uv={...(d.uv||{}),[f]:!(d.uv&&d.uv[f])};write(c,id,{uv:d.uv});render()},true);
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-c]');if(!el)return;
+  const t=el.dataset.t||'n';let v=el.value;if(t==='n')v=num(v);if(t==='b')v=el.checked;
+  const col=el.dataset.c,id=el.dataset.id,f=el.dataset.f;
+  if(col==='initiatives'&&/^ms\.\d+\.\w+$/.test(f)){const o=S.initiatives.find(x=>x.id===id);if(!o)return;const ms=(o.ms||[]).map(x=>({...x}));const[,i,k]=f.split('.');ms[+i][k]=v;o.ms=ms;write('initiatives',id,{ms})}
+  else if(col==='objectives'&&f.startsWith('m.')){const o=S.objectives.find(x=>x.id===id);if(!o)return;const M=JSON.parse(JSON.stringify(o.m||[]));const[,i,k,j]=f.split('.');if(j===undefined)M[+i][k]=v;else{M[+i][k]=M[+i][k]||[null,null,null];M[+i][k][+j]=v}o.m=M;write('objectives',id,{m:M})}
+  else if(col==='settings'&&f.startsWith('bridge.')){const B=(S.settings.bridge||[]).map(x=>({...x}));const[,i,k]=f.split('.');B[+i][k]=v;S.settings.bridge=B;write('settings','main',{bridge:B})}
+  else if(col==='settings'&&f.startsWith('model.')){const M=JSON.parse(JSON.stringify(S.settings.model||{}));const[,k,i]=f.split('.');if(i===undefined)M[k]=v;else{M[k]=[...(M[k]||[])];M[k][+i]=v}S.settings.model=M;write('settings','main',{model:M})}
+  else if(col==='pipeline'){oSet(id,f,v)}
+  else if(col==='settings'){if(f.startsWith('hist.')){const hist={...(S.settings.hist||{}),[f.slice(5)]:v};S.settings.hist=hist;write('settings','main',{hist})}else{S.settings[f]=v;write('settings','main',{[f]:v})}}
+  else if(col==='requests'){const r=S.requests.find(x=>x.id===id);if(!r)return;const items=(r.items||[]).map(x=>({...x}));const[i,k]=f.split('.');items[+i][k]=v;r.items=items;write('requests',id,{items});}
+  else{const data=local(col,id,f,v);if(data)write(col,id,data)}
+  $('#sync').textContent='يُحفظ…';later()});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!busy()){pend=false;render()}},50));
+const busy=()=>{const a=document.activeElement;return(a&&a.matches('input,select,textarea')&&a.closest('#view'))||(sigDirty&&location.hash==='#approval')};
+function later(){if(LANG==='en'&&RT)RT.learn(S,TR).then(n=>{if(n)tnode(document.body)});if(busy()){pend=true;return}render()}
+
+/* ---------- inputs ---------- */
+function uvOn(col,id,f){const d=col==='settings'?S.settings:(S[col]||[]).find(x=>x.id===id);return!!(d&&d.uv&&d.uv[f])}
+function uvCount(){let n=0;const L=[];['kpis','projects','budget','plines','cash','bs','risks','objectives','pipeline'].forEach(c=>(S[c]||[]).forEach(d=>Object.entries(d.uv||{}).forEach(([f,v])=>{if(v){n++;L.push([c,d,f])}})));Object.entries(S.settings.uv||{}).forEach(([f,v])=>{if(v){n++;L.push(['settings',S.settings,f])}});return{n,L}}
+const inp=(col,id,f,v,o={})=>{const num_=o.t!=='s'&&!o.nouv;const on=num_&&uvOn(col,id,f);
+  return`<input class="${o.t==='s'?'t':'n'}${on?' uvx':''}${num_&&markMode?' mk':''}" ${o.t==='s'?'':'inputmode="decimal"'} data-c="${col}" data-id="${esc(id)}" data-f="${f}" data-t="${o.t||'n'}" ${num_?`data-uvk="${col}|${esc(id)}|${f}"`:''} value="${esc(v??'')}" aria-label="${esc((o.l||'')+(on?' · غير دقيق':''))}" ${on?'title="مُعلَّم: غير دقيق"':''} ${num_&&markMode?'readonly':o.dis?'disabled':''}>`};
+const sel=(col,id,f,v,opts,l,dis)=>`<select data-c="${col}" data-id="${esc(id)}" data-f="${f}" data-t="${typeof opts[0][0]==='number'?'n':'s'}" aria-label="${esc(l)}" ${dis?'disabled':''}>${opts.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const vcell=v=>`<td class="num ${v===null?'':v>=0?'pos':'neg'}">${pct(v)}</td>`;
+
+/* ---------- views ---------- */
+
+const BST=[['مقترح','مقترح'],['قيد التنفيذ','قيد التنفيذ'],['مؤكد','مؤكد'],['ملغى','ملغى']];
+function gapCalc(){const{M,r}=mcalc();const plan=num((M.planP||[])[1])||0;const gap=Math.max(0,plan-r[1].real);const B=(S.settings.bridge||[]);
+  const sum=st=>B.filter(b=>st.includes(b.st)).reduce((s,b)=>s+(num(b.v)||0),0);return{plan,est:r[1].real,gap,B,prop:sum(['مقترح','قيد التنفيذ','مؤكد']),conf:sum(['مؤكد'])}}
+function gapBanner(full){const G=gapCalc();if(G.gap<0.5)return'';const left=Math.max(0,G.gap-G.prop),cov=G.gap?Math.min(1,G.conf/G.gap):1;const L=lockd();const ok=left<0.5;const cl=ok?'var(--warn)':'var(--bad)';
+  return`<section class="card" style="border:2px solid ${cl};background:${ok?'#fffaf0':'#fff6f5'};margin-bottom:16px">
+   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 style="margin:0;color:${cl}">فجوة 2028: ${f1(G.gap)} مليون — ${ok?'مغطاة بخطة سد معتمدة، تُتابع حتى التحقق':'أولوية المعالجة من الآن'}</h2><span class="pill s-bad">الربح المتوقع ${f1(G.est)} مقابل ${f1(G.plan)}</span></div>
+   <p style="margin:8px 0">أرباح العقود الكبرى تبدأ بعد 18–24 شهراً من التوقيع، فلا تسهم عقود 2027 في ربح 2028. دون معالجة ينخفض الربح في 2028 عن 2027 قبل سنة من الطرح.</p>
+   <div class="grid g4"><div class="tile" style="background:var(--card)"><div class="l">الفجوة</div><div class="v neg">${f1(G.gap)}</div></div><div class="tile" style="background:var(--card)"><div class="l">مصادر سد مخططة</div><div class="v">${f1(G.prop)}</div><div class="l">المتبقي بلا مصدر ${f1(left)}</div></div><div class="tile" style="background:var(--card)"><div class="l">المؤكد منها</div><div class="v ${cov>=.5?'pos':'neg'}">${f1(G.conf)}</div><div class="l">${Math.round(cov*100)}% من الفجوة · المطلوب 50% بنهاية الربع الثاني 2027</div></div></div>
+   ${full?`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>مصدر السد</th><th class="num">الأثر في 2028 (مليون)</th><th>المسؤول</th><th>الموعد</th><th>الحالة</th></tr></thead><tbody>${G.B.map((b,i)=>`<tr><td>${esc(b.n)}</td><td class="num">${inp('settings','main','bridge.'+i+'.v',b.v,{l:'الأثر',dis:L})}</td><td class="st">${esc(b.o||'')}</td><td class="st">${esc(b.d||'')}</td><td>${sel('settings','main','bridge.'+i+'.st',b.st||'مقترح',BST,'الحالة')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note" style="margin:8px 0 0"><a href="#risks">خطة سد الفجوة وحالتها في قسم المخاطر والمحترزات</a></p>'}</section>`}
+
+function vOverview(){const M=model(0),W=what?model(what):null,T=S.settings.target||120,A=S.settings.alarm||90;
+  const fc=(W||M).net;const max=Math.max(T*1.4,fc*1.1,M.netBase*1.1);const w=v=>Math.max(0,Math.min(100,v/max*100));
+  const [cls,lab]=fc>=T?['s-good','عند المستهدف أو أعلى']:fc>=A?['s-warn','بين الإنذار والمستهدف']:['s-bad','تحت حد الإنذار'];
+  const ks=S.kpis.map(katt);const ok=ks.filter(a=>a!==null&&a>=.95).length,fil=ks.filter(a=>a!==null).length;
+  const bt=btot(2027);const hasX=S.budget.some(b=>b.year===2027&&(b.x||[]).some(v=>num(v)!==null));const bv=hasX&&bt.Ay.net?(bt.X.net-bt.Ay.net)/Math.abs(bt.Ay.net):null;
+  const top=[...M.rows].filter(r=>r.imp>0.05).sort((a,b)=>b.imp-a.imp).slice(0,5);
+  const rq=S.requests.map(r=>{const it=r.items||[];const d=it.filter(x=>x.st==='مكتمل').length+it.filter(x=>x.st==='جزئي').length*.5;return{r,p:it.length?d/it.length:0}});
+  const risks=[...S.risks].map(r=>({r,s:(num(r.prob)||0)*(num(r.imp)||0)})).sort((a,b)=>b.s-a.s).slice(0,4);
+  return`<section class="card"><h2>الربح المحقق المتوقع لعام 2027</h2>
+   <div class="grid g4" style="align-items:end">
+    <div><div class="tile"><div class="l">المتوقع وفق المدخلات الحالية${W?' مع سيناريو التأخير':''}</div><div class="v">${f1(fc)} مليون</div><span class="pill ${cls}">${lab}</span></div></div>
+    <div class="tile"><div class="l">المستهدف المعتمد</div><div class="v">${f1(T)}</div><div class="l">إنذار المخاطرة عند ${f1(A)}</div></div>
+    <div class="tile"><div class="l">أثر تأخر المشاريع على 2027</div><div class="v ${M.imp>0.05?'neg':''}">−${f1((W||M).imp)}</div><div class="l">ربح ينتقل إلى 2028 أو يُفقد</div></div>
+    <div class="tile"><div class="l">الربح المحقق فعلياً حتى نهاية ${MONTHS[m()-1]}</div><div class="v">${f1(M.netAct)}</div><div class="l">من أرباح المشاريع ناقص المصاريف المدخلة</div></div>
+   </div>
+   <div class="meter" role="img" aria-label="الربح المتوقع ${f1(fc)} مقابل المستهدف ${f1(T)}"><div class="f" style="width:${w(fc)}%"></div>
+    <div class="mk" style="inset-inline-start:${w(T)}%"><span>المستهدف ${f1(T)}</span></div><div class="mk alarm" style="inset-inline-start:${w(A)}%"><span>الإنذار ${f1(A)}</span></div></div>
+   <label class="inl" style="display:flex;flex-wrap:wrap">سيناريو: تأخير إضافي لكل المشاريع غير المنطلقة
+    <input type="range" min="0" max="12" step="1" value="${what}" id="what" aria-label="أشهر التأخير الإضافي" style="flex:1;min-width:160px"> <b id="whatv">${what} أشهر</b></label>
+   <p class="note">السيناريو للعرض فقط ولا يُحفظ. التأخير الفعلي لكل مشروع يُدخَل في قسم أرباح المشاريع.</p></section>
+  <div class="minirow">
+   ${(()=>{const G=gapCalc();return G.gap<0.5?'':`<a class="tile" href="#risks" style="text-decoration:none;color:inherit;border:1px solid var(--bad)"><div class="l">خطر: فجوة ربح 2028</div><div class="v neg">${f1(G.gap)}</div><div class="l">المؤكد من خطة السد ${f1(G.conf)} مليون</div></a>`})()}
+   <div class="tile"><div class="l">مؤشرات على المسار</div><div class="v">${ok} / ${S.kpis.length}</div><div class="l">${S.kpis.length-fil} مؤشراً لم تُدخل قيمته الفعلية</div></div>
+   <div class="tile"><div class="l">انحراف صافي ربح موازنة 2027 حتى تاريخه</div><div class="v ${bv===null?'':bv>=0?'pos':'neg'}">${pct(bv)}</div><div class="l">المعتمد ${f1(bt.Ay.net)} · الفعلي ${hasX?f1(bt.X.net):'لم يُدخل'}</div></div>
+   <div class="tile"><div class="l">أرقام مؤشَّر عليها «غير دقيق»</div><div class="v ${uvCount().n?'neg':''}">${uvCount().n}</div><div class="l">تحتاج تحقق قبل اعتماد الخطة</div></div>
+   <div class="tile"><div class="l">إجراءات تصحيحية ناقصة</div><div class="v">${S.kpis.filter(k=>{const a=katt(k);return a!==null&&a<.95&&!(k.reason&&k.action)}).length}</div><div class="l">مؤشرات منحرفة بلا سبب أو إجراء</div></div>
+   <div class="tile"><div class="l">المبادرات</div><div class="v">${Math.round(S.initiatives.reduce((s,i)=>s+iprog(i),0)/(S.initiatives.length||1)*100)}%</div><div class="l">متوسط التقدم · ${S.initiatives.filter(i=>i.status==='متأخرة').length} متأخرة</div></div>
+   <div class="tile"><div class="l">فحوص جودة موازنة 2027</div><div class="v">${bchecks(2027).filter(c=>c.ok).length} / 6</div><div class="l">بنود المشاريع، الهوامش، النقد، الميزانية العمومية</div></div>
+   <div class="tile"><div class="l">اكتمال طلبات البيانات</div><div class="v">${Math.round(rq.reduce((s,x)=>s+x.p,0)/(rq.length||1)*100)}%</div><div class="l">من ${rq.length} قطاعات</div></div>
+  </div>
+  <section class="card" style="margin-top:16px"><h2>الأهداف السنوية 2027</h2><div class="grid g2">${S.objectives.map(o=>{const a=objAtt(o.n,'ann');const[c,l]=stat(a.att);
+    return`<div><div style="display:flex;justify-content:space-between;gap:10px"><h3>${esc(o.n)}. ${esc(o.annual)}</h3><span class="pill ${c}">${l}</span></div>
+    <div class="hbar" style="margin:8px 0"><i style="width:${a.att===null?0:Math.min(100,a.att*100)}%"></i></div>
+    <div class="st">${a.att===null?'—':Math.round(a.att*100)+'%'} تحقق · ${a.filled} من ${a.n} مؤشرات مُدخلة · يخدم: ${esc(o.name)}</div><div style="margin-top:8px">${gBlock(o)}</div></div>`}).join('')}</div></section>
+  <div class="grid g2" style="margin-top:16px">
+   <section class="card"><h2>أكبر أثر للتأخير</h2>${top.length?`<table><tbody>${top.map(r=>`<tr><td>${esc(r.p.name)}</td><td class="st">تأخير ${f1(num(r.p.delay)||0)} أشهر</td><td class="num neg">−${f1(r.imp)}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">لا تأخير مسجّل حالياً. أدخل أشهر التأخير في قسم أرباح المشاريع.</p>'}</section>
+   <section class="card"><h2>أعلى المخاطر</h2><table><tbody>${risks.map(x=>`<tr><td>${esc(x.r.name)}</td><td class="num"><span class="pill ${x.s>=15?'s-bad':x.s>=8?'s-warn':'s-good'}">${x.s}</span></td></tr>`).join('')}</tbody></table></section>
+  </div>`}
+
+function vProjects(){const M=model(what);const L=lockd();
+  return`<section class="card"><h2>أرباح المشاريع 2027 وأثر التأخير</h2>
+  <p class="note" style="margin-top:0">لكل مشروع: الربح المعتمد، وشهر بدء الاعتراف، وطريقته. «مستمر» يُعترف بالتساوي من شهر البدء حتى ديسمبر، فكل شهر تأخير يُنقص الربح. «صفقة» يُعترف كاملاً عند الإقفال، فإن تأخر الإقفال إلى ما بعد ديسمبر انتقل الربح كله إلى 2028. أشهر البدء افتراضات أولية يصححها قطاع المشاريع.</p>
+  <div class="scroll"><table><thead><tr><th>المشروع</th><th>النوع</th><th>الاعتراف${qm('kind')}</th><th>شهر البدء</th><th>منطلق؟</th><th>التأخير (أشهر)</th>
+   ${show('appr')?'<th class="num">المعتمد</th>':''}<th class="num">المتوقع</th>${show('act')?'<th class="num">الفعلي حتى تاريخه</th>':''}${show('var')?'<th class="num">المتوقع − المعتمد</th><th class="num">الانحراف</th>':''}<th>المالك</th></tr></thead><tbody>
+  ${M.rows.map(({p,b,f})=>`<tr><td><b>${esc(p.name)}</b>${p.help?qm(p.help):''}<div class="st">${esc(p.cert||'')} اليقين · النطاق ${esc(p.range||'')}</div></td><td class="st">${esc(p.type||'')}</td>
+   <td>${sel('projects',p.id,'kind',p.kind,[['spread','مستمر'],['deal','صفقة']],'طريقة الاعتراف',L)}</td>
+   <td>${sel('projects',p.id,'start',p.start,MONTHS.map((x,i)=>[i+1,x]),'شهر البدء',L)}</td>
+   <td><input type="checkbox" data-c="projects" data-id="${esc(p.id)}" data-f="started" data-t="b" ${p.started?'checked':''} aria-label="المشروع منطلق"></td>
+   <td>${inp('projects',p.id,'delay',p.delay,{l:'أشهر التأخير'})}</td>
+   ${show('appr')?`<td class="num">${p.link==='sht'?`<b>${f1(b)}</b><div class="st">من موازنة شاطبة</div>`:inp('projects',p.id,'base',p.base,{l:'الربح المعتمد',dis:L})}</td>`:''}
+   <td class="num"><b>${f1(f)}</b></td>
+   ${show('act')?`<td class="num">${p.link==='sht'?f1(num(p.actual)):inp('projects',p.id,'actual',p.actual,{l:'الفعلي'})}</td>`:''}
+   ${show('var')?`<td class="num ${f-b<-0.05?'neg':''}">${f1(f-b)}</td>${vcell(b?(f-b)/b:null)}`:''}
+   <td class="st">${esc(SECT[p.owner]||'')}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="6">مجموع أرباح المشاريع</td>${show('appr')?`<td class="num">${f1(M.base)}</td>`:''}<td class="num">${f1(M.fc)}</td>${show('act')?`<td class="num">${f1(M.act)}</td>`:''}${show('var')?`<td class="num">${f1(M.fc-M.base)}</td>${vcell(M.base?(M.fc-M.base)/M.base:null)}`:''}<td></td></tr>
+  <tr><td colspan="6">ناقص المصاريف (عمومية، بيعية، تمويل، زكاة) من موازنة 2027</td>${show('appr')?`<td class="num">(${f1(M.exA)})</td>`:''}<td class="num">(${f1(M.exA)})</td>${show('act')?`<td class="num">(${f1(M.exX)})</td>`:''}${show('var')?'<td></td><td></td>':''}<td></td></tr>
+  <tr class="tot"><td colspan="6">الربح المحقق</td>${show('appr')?`<td class="num">${f1(M.netBase)}</td>`:''}<td class="num">${f1(M.net)}</td>${show('act')?`<td class="num">${f1(M.netAct)}</td>`:''}${show('var')?`<td class="num">${f1(M.net-M.netBase)}</td>${vcell(M.netBase?(M.net-M.netBase)/Math.abs(M.netBase):null)}`:''}<td></td></tr>
+  </tbody></table></div>${what?`<p class="note">يشمل سيناريو تأخير إضافي ${what} أشهر للمشاريع غير المنطلقة (من شريط الملخص).</p>`:''}</section>`}
+
+const CAT={units:'بيع وحدات',build:'تطوير ومقاولات',fee:'أتعاب تطوير وإدارة',sup:'إشراف وإدارة مشاريع',say:'سعي وتسويق',rent:'إيجارات',land:'بيع أراضٍ',inv:'استثمارات'};
+let bsub='pl';
+function pcalc(p){const H=S.settings.hist||{},tol=num(S.settings.tol)??3;const rA=num(p.revA),cA=num(p.costA),rX=num(p.revX),cX=num(p.costX);
+  const gA=rA!==null&&cA!==null?rA-cA:num(p.gpA),gX=rX!==null&&cX!==null?rX-cX:null;const mA=rA?gA/rA:null,mX=rX?gX/rX:null;const h=num(H[p.cat]);
+  let ck;if(mA===null)ck=['s-na','أدخل الإيراد والتكلفة'];else if(h===null)ck=['s-na','لا هامش تاريخي'];else if(mA*100>h+tol)ck=p.just?['s-warn','أعلى من التاريخ بمبرر']:['s-bad','أعلى من التاريخ بلا مبرر'];else ck=['s-good','ضمن التاريخ'];
+  return{rA,cA,rX,cX,gA,gX,mA,mX,h,ck}}
+function cashq(year,arr){const L=S.cash.filter(c=>c.year===year);const op=L.find(c=>c.sec==='open');let bal=num((op&&op[arr]||[])[0]);const out=[];
+  for(let i=0;i<4;i++){const inn=L.filter(c=>c.sec==='in').reduce((s,c)=>s+(num((c[arr]||[])[i])||0),0),ot=L.filter(c=>c.sec==='out').reduce((s,c)=>s+(num((c[arr]||[])[i])||0),0);
+   const o=bal;bal=(bal===null?0:bal)+inn-ot;out.push({open:o,inn,ot,close:bal})}return out}
+function bsq(year,arr){const L=S.bs.filter(b=>b.year===year);const cq=cashq(year,arr==='a'?'a':'x');
+  const val=b=>b.link==='cash'?(cq[3]&&cq[3].close):num(b[arr]);const sum=sec=>L.filter(b=>b.sec===sec).reduce((s,b)=>s+(val(b)||0),0);
+  const A=sum('asset'),Li=sum('liab'),E=sum('eq'),loans=L.filter(b=>b.loan).reduce((s,b)=>s+(val(b)||0),0);return{L,val,A,Li,E,loans,diff:A-Li-E,de:E?loans/E:null}}
+function bchecks(year){const P=S.plines.filter(p=>p.year===year).map(pcalc);const noM=P.filter(x=>x.mA===null).length,hi=P.filter(x=>x.ck[1]==='أعلى من التاريخ بلا مبرر').length;
+  const cq=cashq(year,'a');const floor=num(S.settings.floor)??22;const minC=Math.min(...cq.map(q=>q.close));const B=bsq(year,'a');
+  const gpP=P.reduce((s,x)=>s+(x.gA||0),0);const gpS=btot(year).A.gp;
+  return[{ok:P.length>0&&noM===0,t:'كل بند إيراد مرتبط بمشروع وبإيراد وتكلفة',d:P.length?`${P.length-noM} من ${P.length} بنود مكتملة`:'لا بنود'},
+   {ok:hi===0&&noM<P.length,t:'الهوامش ضمن التاريخ أو بمبرر معتمد',d:`${hi} بنود أعلى من التاريخ بلا مبرر`},
+   {ok:Math.abs(gpP-gpS)<1,t:'مجمل الربح في القائمة = مجموع المشاريع',d:`القائمة ${f1(gpS)} · المشاريع ${f1(gpP)}`},
+   {ok:S.cash.some(c=>c.year===year&&(c.a||[]).some(v=>num(v)!==null))&&minC>=floor,t:'موازنة نقدية لا تنزل تحت حد النقد الحر',d:`أدنى رصيد ربعي ${f1(minC)} مقابل حد ${f1(floor)}`},
+   {ok:B.L.some(b=>num(b.a)!==null)&&Math.abs(B.diff)<1,t:'ميزانية عمومية متوقعة متوازنة',d:B.L.some(b=>num(b.a)!==null)?`فرق ${f1(B.diff)}`:'غير معبأة'},
+   {ok:B.de!==null&&B.de<=1,t:'الدين إلى حقوق الملكية ضمن السقف 1.0',d:B.de===null?'—':`${(Math.round(B.de*100)/100)} مرة`}]}
+function vBudget(){const head=`<section class="card" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><h2 style="margin:0">الموازنة ${byear}</h2>
+   <div class="seg" role="group" aria-label="سنة الموازنة"><button data-y="2026" aria-pressed="${byear===2026}">2026</button><button data-y="2027" aria-pressed="${byear===2027}">2027</button></div></div>
+   <div class="grid g2" style="margin-top:12px">${bchecks(byear).map(c=>`<div style="display:flex;gap:10px;align-items:flex-start"><span class="pill ${c.ok?'s-good':'s-bad'}">${c.ok?'سليم':'ناقص'}</span><div><b>${c.t}</b><div class="st">${esc(c.d)}</div></div></div>`).join('')}</div>
+   ${byear===2026?'<p class="note">مشكلات موازنة 2026 المعتمدة: بُنيت على السنة الممددة (أُعيد ترتيبها هنا على الأرباع الميلادية)، ولا بنود فيها حسب المشروع في الملخص، ولا موازنة نقدية ولا ميزانية عمومية متوقعة، وهوامشها أعلى من التاريخ (مجمل 27% مقابل 18–19% في 2024–2025). المعالجة: تعبّئ المالية الفعلي المتوقع لنهاية 2026 في الأقسام الأربعة، فيصبح أساس موازنة 2027.</p>':'<p class="note">قواعد موازنة 2027: سنة ميلادية، كل إيراد بمشروع، هامش كل مشروع لا يتجاوز الهامش التاريخي لفئته بأكثر من '+f1(num(S.settings.tol)??3)+' نقاط إلا بمبرر مكتوب، موازنة نقدية ربعية مقابل حد النقد الحر، ميزانية عمومية متوقعة متوازنة، وتكاليف تمويل من جدول القروض.</p>'}
+   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--soft)"><span class="pill ${ylock(byear)?'s-bad':'s-good'}">${ylock(byear)?'مقفلة':'مفتوحة للإدخال'}</span>
+    <span class="st">${ylock(byear)?'اعتُمدت الأرقام المعتمدة لموازنة '+byear+' وأُقفلت في '+esc((S.settings.blk||{})[byear].at||'')+'، وحُفظت نسخة منها. الفعلي يبقى مفتوحاً للإدخال.':'المالية تُدخل الأرقام المعتمدة. بعد الانتهاء يعتمدها مالك اللوحة ويقفلها فتُحفظ نسخة ثابتة منها.'}</span>
+    ${isOwner?`<button class="btn ${ylock(byear)?'ghost':''}" type="button" data-lockb="${byear}" data-on="${ylock(byear)?0:1}">${ylock(byear)?'فتح الموازنة للتعديل':'اعتماد وإقفال موازنة '+byear}</button>`:''}</div>
+   <div class="seg" role="group" aria-label="قسم الموازنة" id="bsub" style="margin-top:12px;flex-wrap:wrap">${[['pl','قائمة الدخل'],['proj','حسب المشروع والهامش'],['cash','الموازنة النقدية'],['bs','الميزانية العمومية']].map(([k,t])=>`<button data-b="${k}" aria-pressed="${bsub===k}">${t}</button>`).join('')}</div></section>`;
+  return head+({pl:vBPL,proj:vBProj,cash:vBCash,bs:vBBS}[bsub])()}
+function vBProj(){const L=S.plines.filter(p=>p.year===byear);const lk=lockd()||ylock(byear);const H=S.settings.hist||{};let t={rA:0,cA:0,gA:0,rX:0,cX:0,gX:0,gR:0,gRX:0};
+  const rows=L.map(p=>{const c=pcalc(p);t.rA+=c.rA||0;t.cA+=c.cA||0;t.gA+=c.gA||0;t.rX+=c.rX||0;t.cX+=c.cX||0;t.gX+=c.gX||0;if(c.rA)t.gR+=c.gA;if(c.rX)t.gRX+=c.gX;
+   return`<tr><td><b>${esc(p.name)}</b>${p.help?qm(p.help):''}${p.hint?`<div class="st">${esc(p.hint)}</div>`:''}</td><td>${sel('plines',p.id,'cat',p.cat,Object.entries(CAT),'الفئة',lk)}</td>
+   ${show('appr')?`<td class="num">${inp('plines',p.id,'revA',p.revA,{l:'الإيراد المعتمد',dis:lk})}</td><td class="num">${inp('plines',p.id,'costA',p.costA,{l:'التكلفة المعتمدة',dis:lk})}</td><td class="num">${f1(c.gA)}</td><td class="num"><b>${c.mA===null?'—':Math.round(c.mA*100)+'%'}</b></td>`:''}
+   <td class="num st">${c.h===null?'—':c.h+'%'}</td><td><span class="pill ${c.ck[0]}">${c.ck[1]}</span></td>
+   ${show('act')?`<td class="num">${inp('plines',p.id,'revX',p.revX,{l:'الإيراد الفعلي'})}</td><td class="num">${inp('plines',p.id,'costX',p.costX,{l:'التكلفة الفعلية'})}</td><td class="num">${c.mX===null?'—':Math.round(c.mX*100)+'%'}</td>`:''}
+   ${show('var')?`<td class="num">${f1(c.gX)}</td>${vcell(c.gX!==null&&c.gA?(c.gX-c.gA)/Math.abs(c.gA):null)}`:''}
+   <td style="min-width:170px">${inp('plines',p.id,'just',p.just,{t:'s',l:'مبرر الهامش'})}</td></tr>`}).join('');
+  return`<section class="card"><h2>الإيراد والتكلفة والهامش حسب المشروع</h2>
+   <p class="note" style="margin-top:0">${byear===2026?'أرقام المعتمد من الموازنة التفصيلية المعتمدة للفترة أبريل 2026 – مارس 2027 (الوحيدة المتاحة حسب المشروع)، بالمليون. الفعلي: نتائج 2026 الميلادية من المالية.':'مجمل الربح المعتمد من تفكيك أرباح 2027 في الخطة. تعبّئ المالية الإيراد والتكلفة لكل مشروع فيُحسب الهامش ويُفحص مقابل التاريخ.'}</p>
+   <div class="scroll" style="margin-bottom:14px"><table><thead><tr><th>الهامش التاريخي لكل فئة (2024–2025 مدقق)</th>${Object.entries(CAT).map(([k,v])=>`<th class="num">${v}</th>`).join('')}</tr></thead><tbody><tr><td class="st">مجمل الربح ÷ الإيراد</td>${Object.keys(CAT).map(k=>`<td class="num">${inp('settings','main','hist.'+k,(H||{})[k],{l:'هامش '+CAT[k],dis:lk})}</td>`).join('')}</tr></tbody></table></div>
+   <div class="scroll"><table><thead><tr><th>المشروع</th><th>الفئة</th>${show('appr')?'<th class="num">الإيراد المعتمد</th><th class="num">التكلفة المعتمدة</th><th class="num">مجمل الربح</th><th class="num">الهامش</th>':''}<th class="num">التاريخي</th><th>فحص الهامش${qm('margin')}</th>${show('act')?'<th class="num">الإيراد الفعلي</th><th class="num">التكلفة الفعلية</th><th class="num">الهامش الفعلي</th>':''}${show('var')?'<th class="num">مجمل الربح الفعلي</th><th class="num">الانحراف</th>':''}<th>مبرر الهامش</th></tr></thead><tbody>${rows}
+   <tr class="tot"><td colspan="2">المجموع</td>${show('appr')?`<td class="num">${f1(t.rA)}</td><td class="num">${f1(t.cA)}</td><td class="num">${f1(t.gA)}</td><td class="num">${t.rA?Math.round(t.gR/t.rA*100)+'%':'—'}</td>`:''}<td></td><td></td>${show('act')?`<td class="num">${f1(t.rX)}</td><td class="num">${f1(t.cX)}</td><td class="num">${t.rX?Math.round(t.gRX/t.rX*100)+'%':'—'}</td>`:''}${show('var')?`<td class="num">${f1(t.gX)}</td>${vcell(t.gA?(t.gX-t.gA)/Math.abs(t.gA):null)}`:''}<td></td></tr></tbody></table></div>
+   <p class="note">الهامش التاريخي من القوائم المدققة: بيع الوحدات 17% (2025) و15% (2024)، والتطوير العقاري 6% و3%، والإشراف 59%، ومجمل الشركة 18% و19%. البند الذي يتجاوز تاريخه بأكثر من ${f1(num(S.settings.tol)??3)} نقاط يحتاج مبرراً مكتوباً يعتمده المدير المالي.</p></section>`}
+function vBCash(){const L=S.cash.filter(c=>c.year===byear);const lk=lockd()||ylock(byear);const A=cashq(byear,'a'),X=cashq(byear,'x');const hx=L.some(c=>(c.x||[]).some(v=>num(v)!==null));const fx=v=>hx?f1(v):'—';const floor=num(S.settings.floor)??22;
+  const cols=(c,i)=>`${show('appr')||mode==='var'?`<td class="num">${mode==='var'?f1((num((c.x||[])[i])??0)-(num((c.a||[])[i])??0)):inp('cash',c.id,'a.'+i,(c.a||[])[i],{l:'معتمد ربع '+(i+1),dis:lk})}</td>`:''}${show('act')&&mode!=='var'?`<td class="num">${inp('cash',c.id,'x.'+i,(c.x||[])[i],{l:'فعلي ربع '+(i+1)})}</td>`:''}`;
+  const hdr=[1,2,3,4].map(i=>`${show('appr')||mode==='var'?`<th class="num">${mode==='var'?'فرق':'معتمد'} Q${i}</th>`:''}${show('act')&&mode!=='var'?`<th class="num">فعلي Q${i}</th>`:''}`).join('');
+  const row=c=>`<tr><td>${esc(c.name)}${c.hint?`<div class="st">${esc(c.hint)}</div>`:''}</td>${[0,1,2,3].map(i=>c.sec==='open'&&i>0?(show('appr')||mode==='var'?'<td></td>':'')+(show('act')&&mode!=='var'?'<td></td>':''):cols(c,i)).join('')}</tr>`;
+  const tr=(l,k,cls)=>`<tr class="${cls||'tot'}"><td>${l}</td>${[0,1,2,3].map(i=>`${show('appr')||mode==='var'?`<td class="num">${mode==='var'?(hx?f1(X[i][k]-A[i][k]):'—'):f1(A[i][k])}</td>`:''}${show('act')&&mode!=='var'?`<td class="num">${fx(X[i][k])}</td>`:''}`).join('')}</tr>`;
+  const st=`<tr><td>مقابل حد النقد الحر (${f1(floor)})</td>${[0,1,2,3].map(i=>`${show('appr')||mode==='var'?`<td class="num">${mode==='var'?'':`<span class="pill ${A[i].close>=floor?'s-good':'s-bad'}">${A[i].close>=floor?'سليم':'عجز '+f1(floor-A[i].close)}</span>`}</td>`:''}${show('act')&&mode!=='var'?`<td class="num">${X.some(q=>q.inn||q.ot)?`<span class="pill ${X[i].close>=floor?'s-good':'s-bad'}">${X[i].close>=floor?'سليم':'عجز '+f1(floor-X[i].close)}</span>`:''}</td>`:''}`).join('')}</tr>`;
+  return`<section class="card"><h2>الموازنة النقدية الربعية</h2><p class="note" style="margin-top:0">${byear===2026?'لم تتضمن موازنة 2026 المعتمدة موازنة نقدية. تعبّئ المالية الفعلي لعام 2026 ليُبنى عليه رصيد أول 2027.':'أرقام تقريبية مبنية على الخطة (تحصيل صفقتي جاردن فيو وواجهة الحمراء، بيع المخزون، تسييل سدكو، الأقساط، التوزيعات، المسار الرشيق)، تعدّلها المالية.'} حد النقد الحر: ${inp('settings','main','floor',S.settings.floor??22,{l:'حد النقد الحر',dis:lk})} مليون.</p>
+   <div class="scroll"><table><thead><tr><th>البند</th>${hdr}</tr></thead><tbody>
+   ${L.filter(c=>c.sec==='open').map(row).join('')}<tr class="grp"><td colspan="9">التدفقات الداخلة</td></tr>${L.filter(c=>c.sec==='in').map(row).join('')}${tr('مجموع الداخل','inn')}
+   <tr class="grp"><td colspan="9">التدفقات الخارجة</td></tr>${L.filter(c=>c.sec==='out').map(row).join('')}${tr('مجموع الخارج','ot')}${tr('رصيد آخر الربع','close')}${st}</tbody></table></div></section>`}
+function vBBS(){const lk=lockd()||ylock(byear);const A=bsq(byear,'a'),X=bsq(byear,'x');const secs=[['asset','الأصول'],['liab','الالتزامات'],['eq','حقوق الملكية']];
+  const row=b=>`<tr><td>${esc(b.name)}${b.loan?' <span class="tag">دين</span>':''}${b.hint?`<div class="st">${esc(b.hint)}</div>`:''}</td>
+   ${show('appr')?`<td class="num">${b.link==='cash'?f1(A.val(b)):inp('bs',b.id,'a',b.a,{l:'المعتمد',dis:lk})}</td>`:''}${show('act')?`<td class="num">${b.link==='cash'?f1(X.val(b)):inp('bs',b.id,'x',b.x,{l:'الفعلي'})}</td>`:''}${show('var')?vcell(A.val(b)?((X.val(b)??0)-A.val(b))/Math.abs(A.val(b)):null):''}</tr>`;
+  const tot=(l,a,x)=>`<tr class="tot"><td>${l}</td>${show('appr')?`<td class="num">${f1(a)}</td>`:''}${show('act')?`<td class="num">${f1(x)}</td>`:''}${show('var')?vcell(a?(x-a)/Math.abs(a):null):''}</tr>`;
+  return`<section class="card"><h2>الميزانية العمومية المتوقعة في 31 ديسمبر ${byear}</h2><p class="note" style="margin-top:0">${byear===2026?'لم تتضمن موازنة 2026 المعتمدة ميزانية عمومية متوقعة. تعبّئ المالية الأرصدة الفعلية في 31 ديسمبر 2026 (الرصيد الافتتاحي لعام 2027).':'أرصدة تقريبية من الخطة: حقوق الملكية 314، ورأس المال 200، وبيع نصف المخزون، وتسييل نصف سدكو، وسداد الروابي ولي أنجلو. النقد مأخوذ تلقائياً من الموازنة النقدية. تعدّلها المالية حتى تتوازن.'}</p>
+   <div class="scroll"><table><thead><tr><th>البند</th>${show('appr')?'<th class="num">المعتمد</th>':''}${show('act')?'<th class="num">الفعلي</th>':''}${show('var')?'<th class="num">الانحراف</th>':''}</tr></thead><tbody>
+   ${secs.map(([k,t])=>`<tr class="grp"><td colspan="4">${t}</td></tr>${A.L.filter(b=>b.sec===k).map(row).join('')}${tot('مجموع '+t,k==='asset'?A.A:k==='liab'?A.Li:A.E,k==='asset'?X.A:k==='liab'?X.Li:X.E)}`).join('')}
+   ${tot('الفرق (الأصول − الالتزامات − حقوق الملكية)',A.diff,X.diff)}${tot('الدين إلى حقوق الملكية (مرة)',A.de===null?null:Math.round(A.de*100)/100,X.de===null?null:Math.round(X.de*100)/100)}
+   </tbody></table></div><p class="note">الميزانية متوازنة حين يكون الفرق صفراً. الدين يشمل القروض والتزامات الإيجار الطويل (المعيار 16)، وسقفه مثل حقوق الملكية.</p></section>`}
+function vBPL(){const hasS=S.budget.some(b=>b.year===byear&&b.ent==='sht');const E=hasS?bent:'all';const L=S.budget.filter(b=>b.year===byear&&(E==='all'||(E==='sht'?b.ent==='sht':!b.ent))).sort((a,b)=>(a.ent?1:0)-(b.ent?1:0)||(a.order||0)-(b.order||0));const lk=lockd()||ylock(byear);const q=Math.floor(m()/3);
+  const T=btot(byear,E);const types={rev:'الإيرادات',cost:'تكلفة الإيرادات',gp:'مجمل ربح (تقديري)',inv:'الدخل من الاستثمارات وتقييم الحصص',ga:'المصاريف العمومية والإدارية',sell:'المصاريف البيعية والتسويقية',fin:'تكاليف التمويل',zakat:'الزكاة'};
+  const sumA=b=>(b.a||[]).reduce((s,v)=>s+(num(v)||0),0),ytdA=b=>(b.a||[]).slice(0,q).reduce((s,v)=>s+(num(v)||0),0),ytdX=b=>(b.x||[]).slice(0,q).reduce((s,v)=>s+(num(v)||0),0);
+  const costy=t=>['cost','ga','sell','fin','zakat'].includes(t);
+  const vr=(a,x,t)=>a?((costy(t)?a-x:x-a)/Math.abs(a)):null;
+  const qh=[1,2,3,4].map(i=>`${show('appr')?`<th class="num">معتمد Q${i}</th>`:''}${show('act')?`<th class="num">فعلي Q${i}</th>`:''}`).join('');
+  const row=b=>`<tr><td>${esc(b.name)}${b.ent==='sht'&&E==='all'?' <span class="tag">شاطبة</span>':''}<div class="st">${esc(types[b.type]||'')}</div></td>
+   ${mode==='var'?'':[0,1,2,3].map(i=>`${show('appr')?`<td class="num">${inp('budget',b.id,'a.'+i,(b.a||[])[i],{l:'معتمد ربع '+(i+1),dis:lk})}</td>`:''}${show('act')?`<td class="num">${inp('budget',b.id,'x.'+i,(b.x||[])[i],{l:'فعلي ربع '+(i+1)})}</td>`:''}`).join('')}
+   <td class="num">${f1(sumA(b))}</td><td class="num">${f1(ytdA(b))}</td><td class="num">${f1(ytdX(b))}</td><td class="num">${f1(ytdX(b)-ytdA(b))}</td>${vcell(vr(ytdA(b),ytdX(b),b.type))}</tr>`;
+  const cr=(l,k)=>`<tr class="tot"><td>${l}</td>${mode==='var'?'':`<td colspan="${(show('appr')?4:0)+(show('act')?4:0)}"></td>`}<td class="num">${f1(T.A[k])}</td><td class="num">${f1(T.Ay[k])}</td><td class="num">${f1(T.X[k])}</td><td class="num">${f1(T.X[k]-T.Ay[k])}</td>${vcell(T.Ay[k]?(T.X[k]-T.Ay[k])/Math.abs(T.Ay[k]):null)}</tr>`;
+  const part=ts=>L.filter(b=>ts.includes(b.type)).map(row).join('');
+  return`<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">قائمة الدخل: المعتمد مقابل الفعلي</h2>${hasS?`<div class="seg" role="group" aria-label="الكيان">${[['all','موحّدة (رصف + شاطبة)'],['rasf','رصف'],['sht','شاطبة']].map(([k,l])=>`<button data-bent="${k}" aria-pressed="${E===k}">${l}</button>`).join('')}</div>`:''}</div>
+   <p class="note" style="margin-top:0">${byear===2026?'موازنة 2026 المعتمدة من المجلس (محضر 7 يناير 2026) بعد إعادة ترتيبها على الأرباع الميلادية بعد إلغاء تمديد السنة المالية: الربع الأول من عمود السنة الممددة، والأرباع 2–4 من عمود 2026. بالمليون، تعدّلها المالية.':'موازنة 2027 تقريبية من تفكيك أرباح المشاريع في الخطة، تُستبدل بالموازنة المعتمدة 2027 عند صدورها. الإيرادات والتكاليف التفصيلية تعبّئها المالية.'} «حتى تاريخه» = الأرباع المنتهية حتى ${MONTHS[m()-1]} (${q} من 4).</p>
+   <div class="scroll"><table><thead><tr><th>البند</th>${mode==='var'?'':qh}<th class="num">المعتمد السنوي</th><th class="num">المعتمد حتى تاريخه</th><th class="num">الفعلي حتى تاريخه</th><th class="num">الفرق</th><th class="num">الانحراف</th></tr></thead><tbody>
+   ${part(['rev','cost','gp'])}${cr('مجمل الربح','gp')}${part(['inv','ga','sell'])}${cr('الربح التشغيلي','op')}${part(['fin'])}${cr('صافي الربح قبل الزكاة','pre')}${part(['zakat'])}${cr('صافي الربح','net')}
+   </tbody></table></div><p class="note">الانحراف موجب = في صالح الشركة (إيراد أعلى أو تكلفة أقل من المعتمد).</p></section>`}
+
+function matt(ms,i){const t=num((ms.y||[])[i]),a=num((ms.x||[])[i]);if(t===null||a===null)return null;if(ms.dir==='down')return a<=t?1:(a?t/a:1);return t?Math.max(0,Math.min(1.5,a/t)):null}
+function gBlock(o){return`<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="ico" type="button" data-guide="${esc(o.id)}" aria-expanded="${!!GOPEN[o.id]}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>دليل التنفيذ</button>${SMP?`<button class="ico" type="button" data-ai="${esc(o.id)}" ${AI[o.id]&&AI[o.id].busy?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>${AI[o.id]&&AI[o.id].busy?'يحلل البيانات…':'اقترح عليّ من الأرقام الحالية'}</button>`:''}</div>
+   ${GOPEN[o.id]&&o.guide?`<div class="guide"><h4>ثلاث روافع</h4><ol style="margin:0;padding-inline-start:20px;font-size:14px;line-height:1.8">${(o.guide.levers||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h4 style="margin-top:10px">فخ شائع</h4><div style="font-size:14px">${esc(o.guide.trap||'')}</div><h4 style="margin-top:10px">علامة الإنذار المبكر</h4><div style="font-size:14px">${esc(o.guide.signal||'')}</div></div>`:''}
+   ${AI[o.id]&&AI[o.id].text?`<div class="guide"><h4>توصيات مبنية على الأرقام الحالية</h4><div class="ai">${esc(AI[o.id].text)}</div><p class="note">مولّدة آلياً من بيانات اللوحة وقت الطلب؛ راجعها قبل اعتمادها.</p></div>`:''}`}
+function vObjectives(){const L=lockd();const Y=['2027','2028','2029'];const yi=oyear;
+  const scale=`<div class="grid g4" style="margin-top:10px">${[['s-good','على المسار','95% فأكثر من المستهدف'],['s-warn','يحتاج انتباه','من 80% إلى أقل من 95%'],['s-bad','متأخر','أقل من 80%، يُرفع للمجلس'],['s-na','لم يُقس','لم تُدخل القيمة الفعلية']].map(([c,l,d])=>`<div style="display:flex;gap:8px;align-items:center"><span class="pill ${c}">${l}</span><span class="st">${d}</span></div>`).join('')}</div>`;
+  return`${S.settings.vision?`<section class="card" style="margin-bottom:16px;border:1.5px solid var(--sand)"><div class="st" style="color:var(--gold);font-weight:700">التطلع</div><div style="font-size:clamp(18px,2.4vw,24px);font-weight:700;color:var(--brand);line-height:1.5;margin-top:4px">${esc(S.settings.vision)}</div><div class="st" style="margin-top:6px">كل الأهداف والمستهدفات أدناه مبنية على هذا التاريخ. التقييم المؤشّر يُقاس سنوياً ضمن الهدف الرابع.</div></section>`:''}<section class="card" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><h2 style="margin:0">الأهداف الاستراتيجية الكبرى ومستوى قياسها</h2>
+   <div class="seg" role="group" aria-label="سنة القياس">${Y.map((y,i)=>`<button data-oy="${i}" aria-pressed="${yi===i}">${y}</button>`).join('')}</div></div>
+   <p class="note" style="margin-top:6px">لكل هدف مقاييس حاكمة بمستهدف لكل سنة، وتُدخل المالية القيمة الفعلية في نهاية السنة (أو آخر قيمة متاحة). مستوى الهدف = متوسط تحقق مقاييسه للسنة المختارة.</p>${scale}</section>
+  `+S.objectives.map(o=>{const ms=o.m||[];const at=ms.map(x=>matt(x,yi)).filter(v=>v!==null);const lv=at.length?at.reduce((a,b)=>a+Math.min(1,b),0)/at.length:null;const[cl,ll]=stat(lv);
+   const s=objAtt(o.n,'strat'),a=objAtt(o.n,'ann');const[c2,l2]=stat(a.att);
+   return`<section class="card" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">${esc(o.n)}. ${esc(o.name)}</h2>
+    <div style="display:flex;gap:8px;align-items:center"><span class="st">مستوى الهدف ${Y[yi]} ${qm('level')}</span><span class="pill ${cl}" style="font-size:14px">${ll}${lv===null?'':' · '+Math.round(lv*100)+'%'}</span></div></div>
+   <div class="hbar" style="margin:10px 0"><i style="width:${lv===null?0:Math.min(100,lv*100)}%"></i></div><div style="margin-bottom:10px">${who('objectives',o,o.role)}</div>
+   <div class="scroll"><table><thead><tr><th>المقياس الحاكم</th><th>طريقة الحساب ومصدرها</th>${Y.map((y,i)=>`<th class="num" style="${i===yi?'color:var(--brand);font-weight:700':''}">مستهدف ${y}</th><th class="num" style="${i===yi?'color:var(--brand);font-weight:700':''}">فعلي ${y}</th>`).join('')}<th>مستوى ${Y[yi]}</th></tr></thead><tbody>
+   ${ms.map((x,i)=>{const t=matt(x,yi);const[c,l]=stat(t);return`<tr><td><b>${esc(x.name)}</b><div class="st">${esc(x.unit||'')}${x.dir==='down'?' · حد أقصى':''}${x.owner?' · '+esc(x.owner):''}</div></td><td class="st" style="min-width:200px">${esc(x.formula||'')}</td>
+    ${[0,1,2].map(j=>`<td class="num">${inp('objectives',o.id,'m.'+i+'.y.'+j,(x.y||[])[j],{l:'مستهدف '+Y[j],dis:L})}</td><td class="num">${inp('objectives',o.id,'m.'+i+'.x.'+j,(x.x||[])[j],{l:'فعلي '+Y[j]})}</td>`).join('')}
+    <td><span class="pill ${c}">${l}${t===null?'':' '+Math.round(t*100)+'%'}</span></td></tr>`}).join('')}
+   </tbody></table></div>
+   <div class="grid g2" style="margin-top:12px">
+    <div class="tile"><div class="l">مستهدف 2029</div>${L?`<div><b>${esc(o.t29)}</b></div>`:inp('objectives',o.id,'t29',o.t29,{t:'s',l:'مستهدف 2029'})}</div>
+    <div class="tile"><div class="l">الهدف السنوي 2027: ${esc(o.annual)} <span class="pill ${c2}">${l2}${a.att===null?'':' '+Math.round(a.att*100)+'%'}</span></div>${L?`<div><b>${esc(o.t27)}</b></div>`:inp('objectives',o.id,'t27',o.t27,{t:'s',l:'مستهدف 2027'})}<div class="st">من ${a.filled} مؤشرات قطاعات مُدخلة من ${a.n}</div></div>
+   </div>
+   <details style="margin-top:10px"><summary class="st" style="cursor:pointer">مؤشرات القطاعات المرتبطة (${s.ks.length})</summary>
+   <div class="scroll" style="margin-top:8px"><table><thead><tr><th>المؤشر المرتبط</th><th>القطاع</th>${show('appr')?'<th class="num">المستهدف حتى تاريخه</th>':''}${show('act')?'<th class="num">الفعلي</th>':''}${show('var')?'<th class="num">الانحراف</th>':''}<th>الحالة</th></tr></thead><tbody>
+   ${s.ks.map(k=>{const[c,l]=stat(katt(k));return`<tr><td>${esc(k.name)}</td><td class="st">${esc(SECT[k.sec]||'')}</td>${show('appr')?`<td class="num">${f1(ktarget(k))} ${esc(k.unit||'')}</td>`:''}${show('act')?`<td class="num">${f1(num(k.actual))}</td>`:''}${show('var')?vcell(kvar(k)):''}<td><span class="pill ${c}">${l}</span></td></tr>`}).join('')}
+   </tbody></table></div></details></section>`}).join('')}
+
+function vKpis(){const L=lockd();const ks=S.kpis.filter(k=>sector==='all'||k.sec===sector);
+  return`<section class="card"><h2>مؤشرات الأداء حسب القطاعات</h2>
+  <div class="chips" role="group" aria-label="القطاع"><button data-s="all" aria-pressed="${sector==='all'}">كل القطاعات</button>${Object.entries(SECT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${sector===k}">${v}</button>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>المؤشر</th><th>الهدف س/ا</th><th>الوحدة</th>${show('appr')?'<th class="num">المعتمد 2027</th><th class="num">حتى تاريخه'+qm('ytd')+'</th>':''}${show('act')?'<th class="num">الفعلي</th><th class="num">آخر تقدير لنهاية السنة'+qm('fc')+'</th>':''}${show('var')?'<th class="num">الانحراف'+qm('var')+'</th><th class="num">فجوة التقدير'+qm('fcgap')+'</th>':''}<th>الحالة${qm('status')}</th><th>الدورية</th><th>المسؤول والمساهمون</th><th>ملاحظة القطاع</th></tr></thead><tbody>
+  ${ks.map(k=>{const at=katt(k);const[c,l]=stat(at);const bad=at!==null&&at<.95;const cols=8+(show('appr')?2:0)+(show('act')?2:0)+(show('var')?2:0);return`<tr><td><b>${esc(k.name)}</b>${k.prop?' <span class="tag">مقترح</span>':''}<div class="st">${esc(k.dept||'')}${sector==='all'?' · '+esc(SECT[k.sec]||''):''}${k.hint?' · '+esc(k.hint):''}</div></td>
+   <td class="st">${esc(k.ann==='all'?'1–4':k.ann)}${String(k.ann)!==String(k.strat)?' ← '+esc(k.strat==='all'?'1–4':k.strat):''}</td><td class="st">${esc(k.dir==='ms'?'إنجاز (1 = تم)':k.unit||'')}${k.dir==='down'?' · حد أقصى':''}</td>
+   ${show('appr')?`<td class="num">${inp('kpis',k.id,'target',k.target,{l:'المعتمد',dis:L})}</td><td class="num">${f1(ktarget(k))}</td>`:''}
+   ${show('act')?`<td class="num">${inp('kpis',k.id,'actual',k.actual,{l:'الفعلي'})}</td><td class="num">${inp('kpis',k.id,'fc',k.fc,{l:'آخر تقدير'})}</td>`:''}${show('var')?vcell(kvar(k))+vcell(kfcvar(k)):''}
+   <td><span class="pill ${c}">${l}</span></td><td class="st">${esc(k.freq||'')}</td><td style="min-width:170px">${who('kpis',k)}</td><td style="min-width:180px">${inp('kpis',k.id,'note',k.note,{t:'s',l:'ملاحظة'})}</td></tr>${bad?`<tr class="fix"><td colspan="${cols}"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 140px;gap:8px;align-items:center"><label class="st">سبب الانحراف ${k.reason?'':'<span class="pill s-bad">مطلوب</span>'}${inp('kpis',k.id,'reason',k.reason,{t:'s',l:'سبب الانحراف'})}</label><label class="st">الإجراء التصحيحي ${k.action?'':'<span class="pill s-bad">مطلوب</span>'}${inp('kpis',k.id,'action',k.action,{t:'s',l:'الإجراء التصحيحي'})}</label><label class="st">موعد الإجراء${inp('kpis',k.id,'due',k.due,{t:'s',l:'موعد الإجراء'})}</label></div></td></tr>`:''}`}).join('')}
+  </tbody></table></div><p class="note">«مقترح»: مستهدف من الممارسات الشائعة يُضبط مع مدير القطاع. المؤشرات التراكمية (أرباح، مبيعات، عقود) تُقارن بالمستهدف حتى الشهر المختار. مؤشرات الإنجاز تُدخل 1 عند الإتمام.</p></section>`}
+
+function vRisks(){const M=model(0);const sc=r=>(num(r.prob)||0)*(num(r.imp)||0);const R=[...S.risks].sort((a,b)=>sc(b)-sc(a));
+  const cell=(p,i)=>{const n=S.risks.filter(r=>num(r.prob)===p&&num(r.imp)===i).length;const s=p*i;return`<div style="background:${s>=15?'#f3c7c3':s>=8?'#f6e2b3':'#d7eedf'}">${n||''}</div>`};
+  const lv=[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']];const stt=[['مفتوح','مفتوح'],['تحت المعالجة','تحت المعالجة'],['مغلق','مغلق']];
+  return gapBanner(true)+`<div class="warnbox"><b>تأخر انطلاق المشاريع.</b> أثر التأخير المسجّل حالياً على ربح 2027: <b>−${f1(M.imp)} مليون</b>. أغلب ربح 2027 (69%) في بنود متوسطة اليقين يتوقف توقيتها على التنفيذ، وصفقتا جاردن فيو وواجهة الحمراء وأرض رصف رايز تنتقلان كاملتين إلى 2028 إن تأخر إقفالهما بعد ديسمبر.</div>
+  <section class="card" style="margin-top:16px"><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end"><div><h2>سجل المخاطر والمحترزات</h2><p class="note" style="margin:0">الدرجة = الاحتمال × الأثر (1–5). 15 فأكثر: يُرفع للمجلس.</p></div>
+   <div><div class="st">الأثر ← · الاحتمال ↓</div><div class="rmx" role="img" aria-label="مصفوفة المخاطر">${[5,4,3,2,1].map(p=>[1,2,3,4,5].map(i=>cell(p,i)).join('')).join('')}</div></div></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>الخطر</th><th>الاحتمال</th><th>الأثر</th><th>الدرجة${qm('score')}</th><th class="num">الأثر المالي (مليون)</th><th>مؤشر الإنذار المبكر</th><th>الإجراء الوقائي</th><th>المالك</th><th>الحالة</th></tr></thead><tbody>
+  ${R.map(r=>{const s=sc(r);return`<tr><td><b>${esc(r.name)}</b><div class="st">${esc(r.desc||'')}</div></td><td>${sel('risks',r.id,'prob',r.prob,lv,'الاحتمال')}</td><td>${sel('risks',r.id,'imp',r.imp,lv,'الأثر')}</td>
+   <td><span class="pill ${s>=15?'s-bad':s>=8?'s-warn':'s-good'}">${s}</span></td><td class="num">${r.link==='gap'?`<b class="neg">−${f1(gapCalc().gap)}</b>`:r.link==='delay'?`<b class="neg">−${f1(M.imp)}</b>`:inp('risks',r.id,'value',r.value,{l:'الأثر المالي'})}</td>
+   <td class="st" style="min-width:160px">${esc(r.indicator||'')}</td><td class="st" style="min-width:180px">${esc(r.mitigation||'')}</td><td class="st">${esc(SECT[r.owner]||r.owner||'')}</td><td>${sel('risks',r.id,'status',r.status,stt,'الحالة')}</td></tr>`}).join('')}
+  </tbody></table></div></section>`}
+
+function vRequests(){const stt=[['لم يُسلَّم','لم يُسلَّم'],['جزئي','جزئي'],['مكتمل','مكتمل']];
+  return`<p class="sub">قائمة البيانات الدقيقة المطلوبة من كل قطاع لضبط الخطة والموازنة والمؤشرات. يحدّث القطاع حالة كل بند ويكتب ملاحظته، و«نسخ الطلب» ينسخ القائمة لإرسالها.</p><div class="grid g2">
+  ${S.requests.map(r=>{const it=r.items||[];const d=it.filter(x=>x.st==='مكتمل').length;return`<section class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">${esc(SECT[r.sec]||r.sec)}</h2><button class="btn ghost" type="button" data-copy="${esc(r.id)}">نسخ الطلب</button></div>
+   <div class="st">التسليم: ${esc(r.due||'')} · مكتمل ${d} من ${it.length}</div><div style="margin:8px 0">${who('requests',r,'منسّق القطاع')}</div><div class="hbar" style="margin:8px 0"><i style="width:${it.length?d/it.length*100:0}%"></i></div>
+   <ul class="req">${it.map((x,i)=>`<li><div>${esc(x.t)}</div><div>${sel('requests',r.id,i+'.st',x.st||'لم يُسلَّم',stt,'الحالة')}</div>${inp('requests',r.id,i+'.note',x.note,{t:'s',l:'ملاحظة'})}</li>`).join('')}</ul></section>`}).join('')}</div>`}
+
+
+const pname=id=>(PROF[id]&&PROF[id].name)||'…';
+function needProfiles(){if(!U)return;const ids=new Set();const add=o=>{if(o.owner)ids.add(o.owner);(o.team||[]).forEach(x=>ids.add(x))};
+  ['objectives','kpis','initiatives','requests','pipeline'].forEach(c=>S[c].forEach(add));((S.approval||{}).seats||[]).forEach(x=>x.uid&&ids.add(x.uid));if(ME)ids.add(ME);const miss=[...ids].filter(i=>!PROF[i]);
+  if(miss.length)U.profiles(miss).then(ps=>{Object.assign(PROF,ps);later()})}
+function who(col,o,role){const ow=o.owner;const tm=o.team||[];
+  return`<div class="who">${ow?`<span class="chip own" title="المسؤول">${esc(pname(ow))}<button type="button" data-un="${col}|${esc(o.id)}|owner|${esc(ow)}" aria-label="إزالة المسؤول">×</button></span>`:`<button class="add" type="button" data-as="${col}|${esc(o.id)}|owner">+ المسؤول${role?' ('+esc(role)+')':''}</button>`}
+  ${tm.map(t=>`<span class="chip">${esc(pname(t))}<button type="button" data-un="${col}|${esc(o.id)}|team|${esc(t)}" aria-label="إزالة">×</button></span>`).join('')}<button class="add" type="button" data-as="${col}|${esc(o.id)}|team">+ مساهم</button></div>`}
+const mineOf=o=>ME&&(o.owner===ME||(o.team||[]).includes(ME));
+const IST=[['لم تبدأ','لم تبدأ'],['جارية','جارية'],['متأخرة','متأخرة'],['منجزة','منجزة']];
+const iprog=i=>{const ms=i.ms||[];return ms.length?ms.filter(x=>x.done).length/ms.length:0};
+function vInitiatives(){const O=S.objectives;
+  return`<p class="sub">المبادرات الاثنتا عشرة: ثلاث لكل هدف سنوي. لكل مبادرة مسؤول واحد ومساهمون، ومعالم بتواريخ تُعلَّم عند الإنجاز فتُحسب نسبة التقدم. المعالم والتواريخ مقترحة ويعدّلها المسؤول.</p>`+O.map(o=>{const L=S.initiatives.filter(i=>i.obj===o.n);
+   return`<section class="card" style="margin-bottom:16px"><h2>${esc(o.n)}. ${esc(o.annual)}</h2><div class="grid g2">${L.map(i=>{const pr=iprog(i);const late=i.status==='متأخرة';
+    return`<div class="tile" style="background:var(--card);border:1px solid ${late?'var(--bad)':'var(--line)'}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(i.name)}</h3>${sel('initiatives',i.id,'status',i.status||'لم تبدأ',IST,'حالة المبادرة')}</div>
+     <div class="st" style="margin:4px 0">${esc(i.desc||'')}</div><div class="st">${esc(i.period||'')}${num(i.budget)!==null?' · الموازنة '+f1(num(i.budget))+' مليون':''}</div>
+     <div class="hbar" style="margin:8px 0"><i style="width:${pr*100}%"></i></div><div class="st">التقدم ${Math.round(pr*100)}%</div>
+     <div style="margin:8px 0">${who('initiatives',i,i.role)}</div>
+     <ul class="req">${(i.ms||[]).map((x,k)=>`<li class="msr"><input type="checkbox" data-c="initiatives" data-id="${esc(i.id)}" data-f="ms.${k}.done" data-t="b" ${x.done?'checked':''} aria-label="أُنجز"><div style="${x.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(x.t)}</div>${inp('initiatives',i.id,'ms.'+k+'.due',x.due,{t:'s',l:'الموعد'})}</li>`).join('')}</ul></div>`}).join('')}</div></section>`}).join('')}
+function vMine(){if(!ME)return'<section class="card"><h2>مهامي</h2><p class="sub">لا تظهر مهامك لأن هويتك غير متاحة في هذا العرض. افتح اللوحة من claude.ai وأنت مسجّل الدخول.</p></section>';
+  const O=S.objectives.filter(mineOf),K=S.kpis.filter(mineOf),I=S.initiatives.filter(mineOf),Q=S.requests.filter(mineOf);
+  const role=o=>o.owner===ME?'<span class="pill s-good">مسؤول</span>':'<span class="pill s-na">مساهم</span>';
+  const need=K.filter(k=>{const a=katt(k);return a!==null&&a<.95&&!(k.reason&&k.action)}).length;
+  if(!O.length&&!K.length&&!I.length&&!Q.length)return`<section class="card"><h2>مهامي</h2><p class="sub">لم تُكلَّف بعد بأي هدف أو مؤشر أو مبادرة. يكلّفك المسؤول من زر «+ المسؤول» أو «+ مساهم» في الأقسام.</p></section>`;
+  return`<section class="card"><h2>مهامي · ${esc(pname(ME))}</h2><div class="grid g4"><div class="tile"><div class="l">أهداف</div><div class="v">${O.length}</div></div><div class="tile"><div class="l">مؤشرات</div><div class="v">${K.length}</div><div class="l">${K.filter(k=>num(k.actual)===null).length} بلا قيمة فعلية</div></div><div class="tile"><div class="l">مبادرات</div><div class="v">${I.length}</div><div class="l">${I.filter(i=>i.status==='متأخرة').length} متأخرة</div></div><div class="tile"><div class="l">إجراءات تصحيحية مطلوبة</div><div class="v ${need?'neg':''}">${need}</div></div></div></section>
+  ${K.length?`<section class="card" style="margin-top:16px"><h2>مؤشراتي</h2><div class="scroll"><table><thead><tr><th>المؤشر</th><th>دوري</th><th class="num">المستهدف حتى تاريخه</th><th class="num">الفعلي</th><th>الحالة</th></tr></thead><tbody>${K.map(k=>{const[c,l]=stat(katt(k));return`<tr><td><b>${esc(k.name)}</b><div class="st">${esc(SECT[k.sec]||'')}</div></td><td>${role(k)}</td><td class="num">${f1(ktarget(k))}</td><td class="num">${inp('kpis',k.id,'actual',k.actual,{l:'الفعلي'})}</td><td><span class="pill ${c}">${l}</span></td></tr>`}).join('')}</tbody></table></div></section>`:''}
+  ${I.length?`<section class="card" style="margin-top:16px"><h2>مبادراتي</h2><table><tbody>${I.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${role(i)}</td><td>${sel('initiatives',i.id,'status',i.status||'لم تبدأ',IST,'الحالة')}</td><td class="num">${Math.round(iprog(i)*100)}%</td></tr>`).join('')}</tbody></table><p class="note"><a href="#initiatives">تحديث المعالم في قسم المبادرات</a></p></section>`:''}
+  ${O.length?`<section class="card" style="margin-top:16px"><h2>أهدافي</h2><table><tbody>${O.map(o=>`<tr><td><b>${esc(o.n)}. ${esc(o.name)}</b><div class="st">${esc(o.annual)}</div></td><td>${role(o)}</td></tr>`).join('')}</tbody></table></section>`:''}
+  ${Q.length?`<section class="card" style="margin-top:16px"><h2>طلبات البيانات المطلوبة مني</h2><table><tbody>${Q.map(r=>{const it=r.items||[];return`<tr><td><b>${esc(SECT[r.sec]||'')}</b><div class="st">التسليم ${esc(r.due||'')}</div></td><td>${role(r)}</td><td class="num">${it.filter(x=>x.st==='مكتمل').length} / ${it.length}</td></tr>`}).join('')}</tbody></table><p class="note"><a href="#requests">تحديث الطلبات</a></p></section>`:''}`}
+
+
+async function askAI(oid){const o=S.objectives.find(x=>x.id===oid);if(!o||!SMP)return;AI[oid]={busy:true,text:''};render();
+  const ks=objAtt(o.n,'ann').ks.map(k=>({مؤشر:k.name,مستهدف_حتى_تاريخه:ktarget(k),فعلي:num(k.actual),آخر_تقدير:num(k.fc),حالة:stat(katt(k))[1]}));
+  const ini=S.initiatives.filter(i=>i.obj===o.n).map(i=>({مبادرة:i.name,حالة:i.status,تقدم:Math.round(iprog(i)*100)+'%'}));
+  const M=model(0);const extra=o.n===1?{ربح_متوقع_2027:M.net,مستهدف:S.settings.target||120,أثر_التأخير:M.imp,مشاريع_متأخرة:M.rows.filter(r=>r.imp>0).map(r=>({مشروع:r.p.name,تأخير_أشهر:r.p.delay,أثر:r.imp}))}:o.n===3?{أدنى_نقد_ربعي:Math.min(...cashq(2027,'a').map(x=>x.close)),حد_النقد:num(S.settings.floor)??22}:{};
+  const data={الهدف:o.name,الهدف_السنوي:o.annual,المقاييس:(o.m||[]).map(x=>({اسم:x.name,مستهدفات:x.y,فعلي:x.x})),المؤشرات:ks,المبادرات:ini,...extra,حتى_شهر:m()};
+  const prompt='أنت مستشار استراتيجي لشركة رصف للاستثمار (تطوير عقاري سعودي). من البيانات التالية لهدف واحد، اكتب 3 توصيات عملية محددة للتسعين يوماً القادمة. كل توصية سطران كحد أقصى، تبدأ بفعل، وتذكر الرقم الذي تستند إليه. إن كانت القيم الفعلية ناقصة فاجعل أولى التوصيات جمع البيانات الناقصة بالاسم. لا مقدمات ولا خاتمة. '+(LANG==='en'?'اكتب الإجابة بالإنجليزية.':'بالعربية.')+'\n\nالبيانات:\n'+JSON.stringify(data);
+  try{const r=await SMP(prompt,{modelTier:'default',onText:({text})=>{AI[oid].text=text;later()}});AI[oid]={busy:false,text:r.text}}catch(e){AI[oid]={busy:false,text:e&&e.code==='not_granted'?'الاقتراح غير متاح في هذا العرض.':'تعذّر الحصول على اقتراح الآن، حاول لاحقاً.'}}render()}
+/* ---------- opportunity study workflow ---------- */
+const OSEC=[
+ ['bd','الصياغة ودراسة السوق والمنتج',[['loc','الموقع والمساحة','s'],['type','نوع العلاقة (صندوق، شراكة، تطوير لصالح الغير)','s'],['partner','الشريك أو الصندوق','s'],['desc','وصف الفرصة والمنتج والمزيج','x'],['dur','مدة المشروع (شهر)','n']]],
+ ['ops','دراسة التنفيذ والتكلفة',[['cost','تكلفة التنفيذ التقديرية (مليون)','n'],['shtp','قيمة عقد شاطبة (مليون)','n'],['exec','أتعاب التنفيذ لرصف (مليون)','n'],['sched','مدة التنفيذ (شهر)','n'],['orisk','مخاطر التنفيذ والجدول الزمني','x']]],
+ ['com','الدراسة التجارية والتسويقية',[['price','متوسط سعر البيع (ريال/م²)','n'],['sales','المبيعات المتوقعة (مليون)','n'],['abs','مدة البيع المتوقعة (شهر)','n'],['mfee','رسوم التسويق لرصف (مليون)','n'],['comp','الطلب والمنافسون','x']]],
+ ['fin','الدراسة المالية والتمويل',[['fee','أتعاب التطوير (مليون)','n'],['irr','العائد الداخلي للمستثمر %','n'],['fund','المساهمة المطلوبة من رصف (مليون)','n'],['cashi','أثرها على نقد رصف 2027 (مليون)','n'],['frisk','الرأي المالي ومطابقة المعايير','x']]],
+ ['corp','المراجعة النظامية (عند الحاجة)',[['legal','هيكل العقد والملاحظات النظامية','x']]]];
+const OREQ=['bd','ops','com','fin'];
+const ONUM=new Set(OSEC.flatMap(s=>s[2].filter(x=>x[2]==='n').map(x=>x[0])));
+const OTOP={name:'اسم الفرصة',client:'الجهة',value:'القيمة (مليون)',margin:'الهامش المبدئي %',cash:'الأتعاب النقدية %',month:'شهر التوقيع',stage:'المرحلة التجارية',prob:'الاحتمال %'};
+const RVO=[['','— لم تُرفع بعد'],['موافق','موافق'],['موافق بشروط','موافق بشروط'],['غير موافق','غير موافق']];
+const CEOO=[['','— لم تُرفع بعد'],['أوصي بالمصادقة','أوصي بالمصادقة'],['إعادة للدراسة','إعادة للدراسة'],['رفض','لا أوصي بها']];
+const BRDO=[['','— لم يُبتّ بعد'],['مصادق','مصادق'],['مصادق بشروط','مصادق بشروط'],['إعادة للدراسة','إعادة للدراسة'],['مرفوض','مرفوض']];
+let OPP=null;
+function oLabel(f){if(OTOP[f])return OTOP[f];const p=f.split('.');
+ if(p[0]==='d'){for(const s of OSEC)for(const x of s[2])if(x[0]===p[1])return x[1]}
+ if(p[0]==='rv')return'رأي '+(SECT[p[1]]||p[1])+(p[2]==='n'?' (المبررات والشروط)':'');
+ if(p[0]==='ap')return(p[1]==='ceo'?'توصية الرئيس التنفيذي':'قرار المصادقة')+(p[2]==='no'?' (رقم القرار)':p[2]==='n'?' (الملاحظات)':'');return f}
+const oKey=f=>['value','margin','cash'].includes(f)||(f.startsWith('d.')&&ONUM.has(f.slice(2)));
+function oSet(id,f,v){const o=S.pipeline.find(x=>x.id===id);if(!o)return;const p=f.split('.');let old;const data={};
+ if(p.length===1){old=o[f];o[f]=v;data[f]=v;if(f==='stage'){const pr=(STG.find(x=>x[0]===v)||[])[1];o.prob=pr;data.prob=pr}}
+ else{const top=p[0];const obj=JSON.parse(JSON.stringify(o[top]||{}));let cur=obj;for(let i=1;i<p.length-1;i++){cur[p[i]]=cur[p[i]]||{};cur=cur[p[i]]}
+  const k=p[p.length-1];old=cur[k];cur[k]=v;if((top==='rv'&&k==='r')||(top==='ap'&&k==='d')){cur.u=ME||null;cur.t=Date.now();cur.rev=o.rev||0}o[top]=obj;data[top]=obj}
+ if(String(old??'')===String(v??''))return;
+ if(oKey(f)){o.rev=(o.rev||0)+1;data.rev=o.rev}
+ o.log=[...(o.log||[]),{t:Date.now(),u:ME||null,f:oLabel(f),a:old??null,b:v??null}].slice(-400);data.log=o.log;
+ write('pipeline',id,data)}
+function oCalc(o){const d=o.d||{},g=k=>num(d[k]);const v=num(o.value);const sp=g('shtp')!==null&&g('cost')!==null?g('shtp')-g('cost'):null;
+ const parts=[g('fee'),g('exec'),sp,g('mfee')];const any=parts.some(x=>x!==null);const inc=parts.reduce((s,x)=>s+(x||0),0);
+ return{sp,inc:any?inc:null,mg:any&&v?inc/v*100:null}}
+const omg=o=>{const c=oCalc(o);return c.mg!==null?c.mg:(num(o.margin)??20)};
+const ook=o=>omg(o)>=20&&(num(o.cash)??30)>=30;
+function ost(o){const rv=o.rv||{},ap=o.ap||{},R=o.rev||0;
+ const sec={};OSEC.forEach(([k])=>{const r=rv[k]||{};sec[k]=!r.r?'none':(r.rev??0)<R?'stale':r.r});
+ const ready=OREQ.every(k=>sec[k]!=='none'&&sec[k]!=='stale');
+ const fresh=a=>a&&a.d&&(a.rev??0)>=R?a.d:null;const ceo=fresh(ap.ceo),brd=fresh(ap.board);
+ let step,lab,cls;
+ if(brd==='مصادق'||brd==='مصادق بشروط'){step=4;lab=brd==='مصادق'?'مصادق عليها':'مصادق عليها بشروط';cls='s-good'}
+ else if(brd==='مرفوض'){step=4;lab='مرفوضة';cls='s-bad'}
+ else if(ceo==='أوصي بالمصادقة'&&brd!=='إعادة للدراسة'){step=3;lab='بانتظار المصادقة';cls='s-warn'}
+ else if(ceo==='رفض'){step=3;lab='لم يوصِ بها الرئيس التنفيذي';cls='s-bad'}
+ else if(ceo==='إعادة للدراسة'||brd==='إعادة للدراسة'){step=1;lab='أعيدت للدراسة';cls='s-warn'}
+ else if(ready){step=2;lab='بانتظار توصية الرئيس التنفيذي';cls='s-warn'}
+ else if(OSEC.some(([k])=>k!=='bd'&&sec[k]!=='none')||sec.bd!=='none'){step=1;lab='قيد الدراسة لدى القطاعات';cls='s-na'}
+ else{step=0;lab='صياغة';cls='s-na'}
+ return{sec,ready,ceo,brd,step,lab,cls,ok:brd==='مصادق'||brd==='مصادق بشروط'}}
+const odt=t=>{if(!t)return'';try{return new Date(t).toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){return''}};
+const SDOT={none:['s-na','لم يُبدِ رأيه'],stale:['s-warn','تغيّرت الأرقام بعد رأيه'],'موافق':['s-good','موافق'],'موافق بشروط':['s-warn','موافق بشروط'],'غير موافق':['s-bad','غير موافق']};
+const ta=(id,f,v,l,dis)=>`<textarea data-c="pipeline" data-id="${esc(id)}" data-f="${f}" data-t="s" rows="3" style="width:100%" aria-label="${esc(l)}" ${dis?'disabled':''}>${esc(v??'')}</textarea>`;
+function oDots(o){const s=ost(o);return`<div style="display:flex;gap:4px;flex-wrap:wrap">${OSEC.filter(([k])=>OREQ.includes(k)||s.sec[k]!=='none').map(([k])=>{const[c,l]=SDOT[s.sec[k]];return`<span class="pill ${c}" title="${esc(SECT[k]+': '+l)}" style="font-size:11px;padding:2px 7px">${esc(SECT[k].replace('القطاع ','').replace('قطاع ',''))}</span>`}).join('')}</div>`}
+function vOpp(){const o=S.pipeline.find(x=>x.id===OPP);if(!o)return`<section class="card"><p class="sub">لم أجد هذه الفرصة، ربما حُذفت. <a href="#pipeline">العودة لقائمة الفرص</a></p></section>`;
+ const s=ost(o),c=oCalc(o),d=o.d||{},rv=o.rv||{},ap=o.ap||{},L=s.ok,id=o.id;const mg=omg(o),cs=num(o.cash)??30;
+ const STEPS=['الصياغة','دراسة القطاعات','توصية الرئيس التنفيذي','المصادقة','معتمدة'];
+ const stepper=`<ol class="steps">${STEPS.map((t,i)=>`<li class="${i<s.step||(s.ok&&i===4)?'done':i===s.step?'cur':''}">${t}</li>`).join('')}</ol>`;
+ const stOpts=STG.map(a=>`<option value="${esc(a[0])}" ${a[0]===(o.stage||'فرصة')?'selected':''} ${!s.ok&&(a[0]==='شروط نهائية'||a[0]==='موقّع')?'disabled':''}>${esc(a[0])}${!s.ok&&(a[0]==='شروط نهائية'||a[0]==='موقّع')?' (بعد المصادقة)':''}</option>`).join('');
+ const head=`<section class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><a class="st" href="#pipeline">→ قائمة الفرص</a><div style="display:flex;gap:8px;align-items:center"><span class="st">النسخة ${(o.rev||0)+1}</span><span class="pill ${s.cls}">${esc(s.lab)}</span></div></div>
+  <div class="grid g2" style="margin-top:10px"><label class="st">اسم الفرصة ${inp('pipeline',id,'name',o.name,{t:'s',l:'اسم الفرصة',dis:L})}</label><label class="st">الجهة ${inp('pipeline',id,'client',o.client,{t:'s',l:'الجهة',dis:L})}</label></div>
+  <div class="grid g4" style="margin-top:8px"><label class="st">القيمة (مليون) ${inp('pipeline',id,'value',o.value,{l:'القيمة',dis:L})}</label><label class="st">الهامش المبدئي % ${inp('pipeline',id,'margin',o.margin,{l:'الهامش المبدئي',dis:L})}</label><label class="st">الأتعاب النقدية % ${inp('pipeline',id,'cash',o.cash,{l:'الأتعاب النقدية',dis:L})}</label><label class="st">شهر التوقيع ${sel('pipeline',id,'month',o.month||12,MONTHS.map((m,i)=>[i+1,m]),'شهر التوقيع',L)}</label></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px"><label class="st">المرحلة التجارية <select data-c="pipeline" data-id="${esc(id)}" data-f="stage" data-t="s" aria-label="المرحلة التجارية">${stOpts}</select></label><div style="min-width:220px">${who('pipeline',o,'تطوير الأعمال')}</div></div>
+  ${stepper}</section>`;
+ const tiles=`<div class="minirow">${[['القيمة',f1(num(o.value))],['إيرادات رصف المحسوبة',f1(c.inc)],['الهامش المحسوب',c.mg===null?'—':Math.round(c.mg)+'%'],['ربح شاطبة المباشر',f1(c.sp)],['الأتعاب النقدية',cs+'%'],['معايير القبول',ook(o)?'ضمن':'خارج']].map(([l,v],i)=>`<div class="tile"><div class="l">${l}</div><div class="v ${i===5?(ook(o)?'pos':'neg'):''}">${v}</div></div>`).join('')}</div>
+  <p class="note">الهامش المحسوب = (أتعاب التطوير + أتعاب التنفيذ + ربح شاطبة المباشر + رسوم التسويق) ÷ القيمة، ويحل محل الهامش المبدئي في القائمة ونموذج 2027–2029 متى أُدخلت أرقامه. المعيار: هامش 20% فأكثر، وأتعاب نقدية 30% فأكثر.${c.mg===null?' لم تُدخل أرقام الدراسة بعد، فيُستخدم الهامش المبدئي '+mg+'%.':''}</p>`;
+ const secCards=OSEC.map(([k,t,F],i)=>{const r=rv[k]||{};const st=s.sec[k];const[dc,dl]=SDOT[st];
+  return`<section class="card" style="margin-top:12px;${st==='stale'?'border-color:var(--warn)':''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">${i+1}. ${esc(t)}</h2><div style="display:flex;gap:6px;align-items:center"><span class="st">${esc(SECT[k])}${OREQ.includes(k)?'':' · اختياري'}</span><span class="pill ${dc}">${dl}</span></div></div>
+   <div class="grid g2" style="margin-top:8px">${F.map(([f,l,ty])=>ty==='x'?`<label class="st" style="grid-column:1/-1">${esc(l)} ${ta(id,'d.'+f,d[f],l,L)}</label>`:`<label class="st">${esc(l)} ${inp('pipeline',id,'d.'+f,d[f],{t:ty==='s'?'s':'n',l,dis:L,nouv:true})}</label>`).join('')}</div>
+   <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>رأي القطاع</b>${sel('pipeline',id,'rv.'+k+'.r',r.r||'',RVO,'رأي '+SECT[k],L)}${r.r?`<span class="st">${r.u?esc(pname(r.u)):'غير معروف'} · ${odt(r.t)} · على النسخة ${(r.rev||0)+1}</span>`:''}</div>
+   ${st==='stale'?`<p class="note" style="color:var(--warn);margin:6px 0">تغيّرت أرقام الفرصة بعد رأيكم (النسخة الحالية ${(o.rev||0)+1}). راجعوا سجل التعديلات أدناه، ثم أعيدوا اختيار رأيكم لتأكيده.</p>`:''}
+   <div style="margin-top:6px">${ta(id,'rv.'+k+'.n',r.n,'المبررات والشروط',L)}</div></div></section>`}).join('');
+ const ceoDis=L||!s.ready,brdDis=L||s.ceo!=='أوصي بالمصادقة';const a1=ap.ceo||{},a2=ap.board||{};
+ const appr=`<section class="card" style="margin-top:12px"><h2>${OSEC.length+1}. التوصية والمصادقة</h2>
+  <p class="note" style="margin-top:0">تُفتح توصية الرئيس التنفيذي بعد أن تُبدي القطاعات الأربع (تطوير الأعمال، المشاريع، التجاري، المالية) رأيها على النسخة الحالية، ويُفتح قرار المصادقة بعد التوصية. أي تعديل على الأرقام بعدها يُسقط الرأي والتوصية حتى يُعاد تأكيدها. بعد المصادقة تُقفل الفرصة، ولا تنتقل إلى «شروط نهائية» أو «موقّع» قبلها.</p>
+  <div class="grid g2"><div><b>توصية الرئيس التنفيذي</b><div style="margin:6px 0">${sel('pipeline',id,'ap.ceo.d',a1.d||'',CEOO,'توصية الرئيس التنفيذي',ceoDis)}</div>${a1.d?`<div class="st">${a1.u?esc(pname(a1.u)):''} · ${odt(a1.t)}${(a1.rev??0)<(o.rev||0)?' · <b style="color:var(--warn)">تغيّرت الأرقام بعدها</b>':''}</div>`:s.ready?'':'<div class="st">بانتظار آراء القطاعات</div>'}${ta(id,'ap.ceo.n',a1.n,'ملاحظات التوصية',L)}</div>
+  <div><b>قرار المصادقة (مجلس الإدارة أو اللجنة التنفيذية حسب مصفوفة الصلاحيات)</b><div style="margin:6px 0;display:flex;gap:8px;flex-wrap:wrap">${sel('pipeline',id,'ap.board.d',a2.d||'',BRDO,'قرار المصادقة',brdDis)}${inp('pipeline',id,'ap.board.no',a2.no,{t:'s',l:'رقم القرار',dis:L})}</div>${a2.d?`<div class="st">${a2.u?esc(pname(a2.u)):''} · ${odt(a2.t)}</div>`:''}${ta(id,'ap.board.n',a2.n,'شروط المصادقة أو ملاحظاتها',L)}</div></div>
+  ${L?`<div style="margin-top:10px"><button class="btn ghost" type="button" data-oreopen="${esc(id)}">إعادة فتح الفرصة للتعديل</button> <span class="st">يُسجَّل في السجل، ويُسقط المصادقة حتى تُعاد.</span></div>`:''}</section>`;
+ const cm=(o.cm||[]).slice().reverse();
+ const disc=`<section class="card" style="margin-top:12px"><h2>${OSEC.length+2}. النقاش بين القطاعات</h2><div style="display:flex;gap:8px;align-items:flex-start"><textarea id="ocm" rows="2" style="flex:1" aria-label="أضف تعليقاً"></textarea><button class="btn" type="button" data-ocm="${esc(id)}">إضافة</button></div>
+  ${cm.length?`<ul class="req" style="margin-top:10px">${cm.map(x=>`<li><div><b>${x.u?esc(pname(x.u)):'غير معروف'}</b> <span class="st">${odt(x.t)}</span><div style="white-space:pre-wrap">${esc(x.x)}</div></div></li>`).join('')}</ul>`:'<p class="st">لا تعليقات بعد.</p>'}</section>`;
+ const lg=(o.log||[]).slice().reverse();const fv=v=>v===null||v===undefined||v===''?'—':esc(String(v).length>80?String(v).slice(0,80)+'…':v);
+ const log=`<section class="card" style="margin-top:12px"><h2>${OSEC.length+3}. سجل التعديلات (${lg.length})</h2><p class="note" style="margin-top:0">كل تغيير على الفرصة يُسجَّل بمن عدّله ومتى، والقيمة قبله وبعده. لا يُحذف السجل من اللوحة.</p>
+  ${lg.length?`<div class="scroll" style="max-height:360px;overflow:auto"><table><thead><tr><th>الوقت</th><th>من</th><th>البند</th><th>قبل</th><th>بعد</th></tr></thead><tbody>${lg.map(x=>`<tr><td class="st" style="white-space:nowrap">${odt(x.t)}</td><td>${x.u?esc(pname(x.u)):'—'}</td><td>${esc(x.f)}</td><td class="st">${fv(x.a)}</td><td>${fv(x.b)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="st">لا تعديلات بعد.</p>'}</section>`;
+ return head+tiles+secCards+appr+disc+log}
+const STG=[['فرصة',10],['تأهيل',25],['تفاوض',50],['شروط نهائية',75],['موقّع',100],['خسرت',0]];
+function pipeSum(){const P=S.pipeline;const val=x=>num(x.value)||0,mg=x=>omg(x)/100;
+  const signed=P.filter(x=>x.stage==='موقّع');const open=P.filter(x=>x.stage!=='موقّع'&&x.stage!=='خسرت');
+  return{n:P.length,sv:signed.reduce((s,x)=>s+val(x),0),sp:signed.reduce((s,x)=>s+val(x)*mg(x),0),ov:open.reduce((s,x)=>s+val(x),0),wv:open.reduce((s,x)=>s+val(x)*(num(x.prob)||0)/100,0)}}
+function vPipeline(){const T=pipeSum();const tgt=num((S.settings.model||{}).contracts?.[0])??2000;
+  const rows=S.pipeline.map(x=>{const v=num(x.value),mg=omg(x),cs=num(x.cash)??30;const ok=ook(x);const s=ost(x);const lk=!s.ok;
+   const stOpts=STG.map(a=>`<option value="${esc(a[0])}" ${a[0]===(x.stage||'فرصة')?'selected':''} ${lk&&(a[0]==='شروط نهائية'||a[0]==='موقّع')?'disabled':''}>${esc(a[0])}</option>`).join('');
+   return`<tr><td style="min-width:190px"><a href="#opp-${esc(x.id)}"><b>${esc(x.name||'فرصة بلا اسم')}</b></a><div class="st">${esc(x.client||'')}</div></td>
+   <td class="num">${f1(v)}</td><td class="num">${Math.round(mg)}%${oCalc(x).mg!==null?'<div class="st">محسوب</div>':''}</td><td class="num">${cs}%</td>
+   <td><select data-c="pipeline" data-id="${esc(x.id)}" data-f="stage" data-t="s" aria-label="المرحلة التجارية">${stOpts}</select></td>
+   <td style="min-width:170px">${oDots(x)}</td><td><span class="pill ${s.cls}">${esc(s.lab)}</span></td>
+   <td class="num">${f1(v===null?null:v*(num(x.prob)||0)/100)}</td>
+   <td><span class="pill ${ok?'s-good':'s-bad'}">${ok?'ضمن المعايير':'خارج المعايير'}</span></td>
+   <td style="white-space:nowrap"><a class="btn ghost" href="#opp-${esc(x.id)}">ملف الفرصة</a> <button class="add" type="button" data-del="${esc(x.id)}">حذف</button></td></tr>`}).join('');
+  const W=S.pipeline.map(ost);const cnt=k=>W.filter(k).length;
+  return`<section class="card"><h2>قائمة الفرص والعقود الكبرى 2027</h2><p class="note" style="margin-top:0">أهم مؤشر سابق للنتائج في الخطة: هل نصل إلى ${f1(tgt)} مليون عقوداً موقّعة (حد أدنى 1,500)؟ القيمة المرجّحة = القيمة × احتمال المرحلة. معايير القبول: هامش 20% فأكثر محسوباً على أتعاب التطوير والتنفيذ وربح شاطبة المباشر ورسوم التسويق، وأتعاب نقدية 30% فأكثر.</p>
+   <div class="grid g4"><div class="tile"><div class="l">العقود الموقّعة</div><div class="v">${f1(T.sv)}</div><div class="l">من ${f1(tgt)} مليون · ${tgt?Math.round(T.sv/tgt*100):0}%</div></div>
+   <div class="tile"><div class="l">أرباحها المتوقعة</div><div class="v">${f1(T.sp)}</div><div class="l">من 400 مليون</div></div>
+   <div class="tile"><div class="l">قائمة الفرص المفتوحة</div><div class="v">${f1(T.ov)}</div><div class="l">المطلوب 4,000–6,000 بنهاية الربع الأول</div></div>
+   <div class="tile"><div class="l">تغطية الهدف (الموقّع + المرجّح)</div><div class="v ${(T.sv+T.wv)>=tgt?'pos':'neg'}">${tgt?Math.round((T.sv+T.wv)/tgt*100):0}%</div><div class="l">المرجّح ${f1(T.wv)} مليون</div></div></div>
+   <div class="minirow"><div class="tile"><div class="l">قيد الدراسة</div><div class="v">${cnt(s=>s.step<=1)}</div></div><div class="tile"><div class="l">بانتظار التوصية</div><div class="v">${cnt(s=>s.step===2)}</div></div><div class="tile"><div class="l">بانتظار المصادقة</div><div class="v">${cnt(s=>s.step===3&&!s.ok)}</div></div><div class="tile"><div class="l">مصادق عليها</div><div class="v pos">${cnt(s=>s.ok)}</div></div></div>
+   <p class="note"><b>مسار الفرصة:</b> يصوغها تطوير الأعمال ← تدرسها المشاريع (التكلفة وتسعير شاطبة وأتعاب التنفيذ) والتجاري (السعر وسرعة البيع ورسوم التسويق) والمالية (الأتعاب والعائد والتمويل والمعايير)، ويُبدي كل قطاع رأيه ← توصية الرئيس التنفيذي ← المصادقة. كل تعديل مسجّل، وأي تغيير في الأرقام بعد إبداء الرأي يُعيده للقطاع لتأكيده. افتح «ملف الفرصة» للدراسة.</p>
+   <div style="margin:14px 0"><button class="btn" type="button" id="addopp">+ صياغة فرصة جديدة</button></div>
+   ${S.pipeline.length?`<div class="scroll"><table><thead><tr><th>الفرصة والجهة</th><th class="num">القيمة (مليون)</th><th class="num">الهامش</th><th class="num">نقدي</th><th>المرحلة التجارية</th><th>آراء القطاعات</th><th>حالة المصادقة</th><th class="num">المرجّح${qm('weighted')}</th><th>المعايير</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="sub">لا فرص مسجلة بعد. يصوغها قطاع تطوير الأعمال من الزر أعلاه، ولم أعبئها لأن أسماء الفرص وقيمها لا تتوفر في ملفات رصف.</p>'}</section>`}
+const MD={contracts:[2000,2500,3000],margin:20,prof:[0,20,30,30,20],exist:[139.5,138,111],recur:[24,24,24],agile:[0,15,30],over:[43.5,55,70],fv:[10,45,49],dist:[14,21,21],eq0:198,planP:[120,132,152],planE:[314,470,650]};
+function mcalc(){const M={...MD,...(S.settings.model||{})};const g=(k,i)=>num((M[k]||[])[i])??0;const r=[];let eq=num(M.eq0)??198;
+  for(let y=0;y<3;y++){let rec=0;for(let s0=0;s0<=y;s0++){const k=y-s0-1;if(k>=0)rec+=g('contracts',s0)*(num(M.margin)??20)/100*g('prof',k)/100}
+   const br=y===1?(S.settings.bridge||[]).filter(b=>b.st!=='ملغى').reduce((s,b)=>s+(num(b.v)||0),0):0;const real=g('exist',y)+g('recur',y)+rec+g('agile',y)-g('over',y),realB=real+br,acc=realB+g('fv',y);const e0=eq;eq=eq+acc-g('dist',y);r.push({rec,real,br,realB,acc,e0,eq,roe:acc/((e0+eq)/2)})}
+  const tot=[0,1,2].reduce((s,i)=>s+g('contracts',i)*(num(M.margin)??20)/100,0),recd=r.reduce((s,x)=>s+x.rec,0);return{M,r,later:tot-recd,tot}}
+function vModel(){const{M,r,later:lt,tot}=mcalc();const L=lockd();const Y=['2027','2028','2029'];
+  const row=(lab,k,hint)=>`<tr><td>${lab}${hint?`<div class="st">${hint}</div>`:''}</td>${[0,1,2].map(i=>`<td class="num">${inp('settings','main','model.'+k+'.'+i,(M[k]||[])[i],{l:lab+' '+Y[i],dis:L})}</td>`).join('')}</tr>`;
+  const out=(lab,f,cls)=>`<tr class="${cls||''}"><td>${lab}</td>${r.map(x=>`<td class="num">${f(x)}</td>`).join('')}</tr>`;
+  const T=pipeSum();const mx=Math.max(...r.map(x=>x.realB),...(M.planP||[]).map(Number),1);
+  return gapBanner(false)+`<section class="card"><h2>نموذج 2027–2029: من العقود إلى الربح وحقوق الملكية</h2><p class="note" style="margin-top:0">يربط العقود الموقّعة كل سنة بسنوات الاعتراف بأرباحها، ثم بالربح المحقق وحقوق الملكية، ويقارنها بالخطة. يبدأ الاعتراف من السنة التالية للتوقيع وفق نسب التوزيع أدناه.</p>
+   <div class="grid g2"><div><h3>الافتراضات</h3><div class="scroll"><table><thead><tr><th>البند (مليون)</th>${Y.map(y=>`<th class="num">${y}</th>`).join('')}</tr></thead><tbody>
+   ${row('عقود موقّعة','contracts',`الموقّع فعلياً في قائمة الفرص: ${f1(T.sv)}`)}${row('ربح المشاريع القائمة','exist')}${row('الدخل المتكرر (إيجارات، إشراف، مرافق)','recur')}${row('المسار الرشيق','agile')}${row('المصاريف (عمومية، بيعية، تمويل، زكاة)','over')}${row('أرباح تقييم الحصص','fv')}${row('التوزيعات','dist')}
+   </tbody></table></div>
+   <div style="display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px" class="st"><label class="inl">هامش العقود % ${inp('settings','main','model.margin',M.margin,{l:'هامش العقود',dis:L})}</label><label class="inl">حقوق أول 2027 ${inp('settings','main','model.eq0',M.eq0,{l:'حقوق الملكية أول 2027',dis:L})}</label></div>
+   <div class="st" style="margin-top:10px">توزيع الاعتراف بأرباح العقد على السنوات 1–5 بعد سنة التوقيع (%). الأرباح تبدأ عادة بعد 18–24 شهراً، فالسنة الأولى صفر: ${qm('recog')}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${[0,1,2,3,4].map(i=>inp('settings','main','model.prof.'+i,(M.prof||[])[i],{l:'سنة '+(i+1),dis:L})).join('')}</div></div>
+   <div><h3>النتيجة مقابل الخطة</h3><div class="scroll"><table><thead><tr><th>(مليون)</th>${Y.map(y=>`<th class="num">${y}</th>`).join('')}</tr></thead><tbody>
+   ${out('أرباح معترف بها من العقود الجديدة',x=>f1(x.rec))}${out('الربح دون خطة السد',x=>f1(x.real))}${out('خطة سد فجوة 2028',x=>x.br?'+'+f1(x.br):'—')}${out('الربح المحقق وفق النموذج',x=>`<b>${f1(x.realB)}</b>`,'tot')}
+   <tr><td>الربح المحقق في الخطة</td>${[0,1,2].map(i=>`<td class="num">${f1(num((M.planP||[])[i]))}</td>`).join('')}</tr>
+   <tr><td>الفرق عن الخطة</td>${r.map((x,i)=>{const d=x.realB-(num((M.planP||[])[i])||0);return`<td class="num ${d>=0?'pos':'neg'}">${d>=0?'+':''}${f1(d)}</td>`}).join('')}</tr>
+   ${out('صافي الربح المحاسبي',x=>f1(x.acc))}${out('حقوق الملكية آخر السنة',x=>`<b>${f1(x.eq)}</b>`,'tot')}
+   <tr><td>حقوق الملكية في الخطة</td>${[0,1,2].map(i=>`<td class="num">${f1(num((M.planE||[])[i]))}</td>`).join('')}</tr>
+   ${out('العائد على حقوق الملكية',x=>Math.round(x.roe*100)+'%')}</tbody></table></div>
+   <div style="margin-top:14px">${r.map((x,i)=>`<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0"><span class="st">${Y[i]}</span><div><div class="hbar" style="height:14px"><i style="width:${x.realB/mx*100}%;background:var(--brand)"></i></div><div class="hbar" style="height:8px;margin-top:3px"><i style="width:${(num((M.planP||[])[i])||0)/mx*100}%"></i></div></div></div>`).join('')}<div class="st">الشريط الداكن: النموذج · الفاتح: الخطة</div></div>
+   <p class="note">أرباح العقود الموقّعة 2027–2029 = ${f1(tot)} مليون، يُعترف منها ${f1(tot-lt)} حتى 2029، ويبقى ${f1(lt)} لما بعد 2029. ${(()=>{const g8=r[1].realB-(num((M.planP||[])[1])||0),g9=r[2].realB-(num((M.planP||[])[2])||0);return`أرباح العقود الكبرى تبدأ بعد 18–24 شهراً من التوقيع، لذلك يعتمد ربح 2028 على المشاريع القائمة والمسار الرشيق والدخل المتكرر. الفجوة عن الخطة: 2028 ${g8>=0?'+':''}${f1(g8)}، و2029 ${g9>=0?'+':''}${f1(g9)} مليون.${g8<0?' مطلوب خطة لسد فجوة 2028 حتى لا ينخفض الربح عن 2027.':''}`})()}</p></div></div></section>`}
+const FL={actual:'الفعلي',target:'المعتمد',fc:'آخر تقدير',base:'الربح المعتمد',delay:'التأخير',revA:'الإيراد المعتمد',costA:'التكلفة المعتمدة',revX:'الإيراد الفعلي',costX:'التكلفة الفعلية',value:'القيمة',a:'المعتمد',x:'الفعلي',floor:'حد النقد الحر'};
+const CL={kpis:'مؤشر',projects:'مشروع',budget:'موازنة',plines:'موازنة مشروع',cash:'موازنة نقدية',bs:'ميزانية عمومية',risks:'خطر',objectives:'هدف',pipeline:'فرصة',settings:'إعدادات'};
+const fl=f=>{const m=f.match(/^(\w+)\.(\d+)$/);if(m)return(FL[m[1]]||m[1])+' Q'+(+m[2]+1);const m2=f.match(/^model\.(\w+)(?:\.(\d+))?$/);if(m2)return'النموذج: '+m2[1]+(m2[2]?' '+(2027+ +m2[2]):'');const m3=f.match(/^m\.(\d+)\.(\w)\.(\d)$/);if(m3)return(m3[2]==='y'?'مستهدف ':'فعلي ')+(2027+ +m3[3]);return FL[f]||f};
+function reportBody(){const M=model(0),T=S.settings.target||120,A=S.settings.alarm||90,q=Math.ceil(m()/3);const ks=S.kpis.map(k=>({k,a:katt(k)}));
+  const bad=ks.filter(x=>x.a!==null&&x.a<.95);const cnt=c=>ks.filter(x=>stat(x.a)[0]===c).length;const bt=btot(2027);const cq=cashq(2027,'a'),cx=cashq(2027,'x');const floor=num(S.settings.floor)??22;const P=pipeSum();const U=uvCount();const hx=S.budget.some(b=>b.year===2027&&(b.x||[]).some(v=>num(v)!==null));const hc=S.cash.some(c=>c.year===2027&&(c.x||[]).some(v=>num(v)!==null));
+  const risks=[...S.risks].map(r=>({r,s:(num(r.prob)||0)*(num(r.imp)||0)})).sort((a,b)=>b.s-a.s).slice(0,5);
+  const tb=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${h.length}" class="st">لا يوجد</td></tr>`}</tbody></table>`;
+  return`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="st">شركة رصف للاستثمار · سري</div><h1 style="margin:4px 0">تقرير الأداء الربعي لمجلس الإدارة</h1><div class="sub">الربع ${['الأول','الثاني','الثالث','الرابع'][q-1]} 2027 · البيانات حتى نهاية ${MONTHS[m()-1]} 2027</div></div><img src="logo.png" alt="شعار رصف" style="height:52px"></div>
+  <h2>1. الخلاصة التنفيذية</h2><ul style="line-height:1.9">
+   <li>الربح المحقق المتوقع لعام 2027: <b>${f1(M.net)} مليون</b> مقابل مستهدف ${f1(T)} وإنذار ${f1(A)}${M.net<A?' — <b class="neg">تحت حد الإنذار: مطلوب تفعيل خطة الطوارئ</b>':M.net<T?' — بين الإنذار والمستهدف':' — عند المستهدف أو أعلى'}. أثر تأخر المشاريع: −${f1(M.imp)} مليون.</li>
+   <li>المؤشرات: ${cnt('s-good')} على المسار، ${cnt('s-warn')} تحتاج انتباه، ${cnt('s-bad')} متأخرة، ${cnt('s-na')} لم تُدخل.</li>
+   <li>المبادرات: متوسط التقدم ${Math.round(S.initiatives.reduce((s,i)=>s+iprog(i),0)/(S.initiatives.length||1)*100)}%، منها ${S.initiatives.filter(i=>i.status==='متأخرة').length} متأخرة.</li>
+   <li>العقود الموقّعة: ${f1(P.sv)} مليون من ${f1(num((S.settings.model||{}).contracts?.[0])??2000)}، وقائمة الفرص المفتوحة ${f1(P.ov)} مليون.</li>
+   <li>أرقام مؤشَّر عليها «غير دقيق»: ${U.n}.</li>${(()=>{const G=gapCalc();return G.gap<0.5?'':`<li><b class="neg">فجوة 2028: ${f1(G.gap)} مليون</b>؛ مصادر سد مخططة ${f1(G.prop)} والمؤكد ${f1(G.conf)}.</li>`})()}</ul>
+  <h2>2. الأهداف الاستراتيجية</h2>${tb(['الهدف','الهدف السنوي','تحقق مؤشرات القطاعات','المقياس الحاكم: مستهدف 2027 / الفعلي'],S.objectives.map(o=>{const a=objAtt(o.n,'ann');const m0=(o.m||[])[0];return`<tr><td><b>${esc(o.n)}. ${esc(o.name)}</b></td><td>${esc(o.annual)}</td><td>${stat(a.att)[1]}${a.att===null?'':' '+Math.round(a.att*100)+'%'}</td><td>${m0?esc(m0.name)+': '+f1(num((m0.y||[])[0]))+' / '+f1(num((m0.x||[])[0])):'—'}</td></tr>`}).join(''))}
+  <h2>3. أهم المؤشرات</h2>${tb(['المؤشر','المستهدف السنوي','المستهدف حتى تاريخه','الفعلي','التحقق'],S.kpis.filter(k=>k.key).sort((a,b)=>(a.order||0)-(b.order||0)).map(k=>{const a=katt(k);const[c,l]=stat(a);return`<tr><td>${esc(k.name)}<div class="st">${esc(SECT[k.sec]||'')}${k.unit?' · '+esc(k.unit):''}</div></td><td>${k.dir==='ms'?'إنجاز':f1(num(k.target))}</td><td>${k.dir==='ms'?'—':f1(ktarget(k))}</td><td>${num(k.actual)===null?'لم يُدخل':f1(num(k.actual))}</td><td><span class="pill ${c}">${l}${a===null?'':' '+Math.round(a*100)+'%'}</span></td></tr>`}).join(''))}
+  <h2>4. المؤشرات المنحرفة والإجراءات التصحيحية</h2>${tb(['المؤشر','المستهدف حتى تاريخه','الفعلي','السبب','الإجراء والموعد','المسؤول'],bad.map(({k,a})=>`<tr><td>${esc(k.name)}<div class="st">${esc(SECT[k.sec]||'')}</div></td><td>${f1(ktarget(k))}</td><td>${f1(num(k.actual))} (${Math.round(a*100)}%)</td><td>${esc(k.reason||'— لم يُكتب')}</td><td>${esc(k.action||'— لم يُكتب')} ${k.due?'· '+esc(k.due):''}</td><td>${k.owner?esc(pname(k.owner)):'—'}</td></tr>`).join(''))}
+  <h2>5. المبادرات</h2>${tb(['المبادرة','الحالة','التقدم','المسؤول'],S.initiatives.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.status||'')}</td><td>${Math.round(iprog(i)*100)}%</td><td>${i.owner?esc(pname(i.owner)):esc(i.role||'')}</td></tr>`).join(''))}
+  <h2>6. الموازنة والسيولة</h2>${tb(['البند (مليون، حتى تاريخه)','المعتمد','الفعلي','الانحراف'],[['مجمل الربح','gp'],['الربح التشغيلي','op'],['صافي الربح','net']].map(([l,k])=>`<tr><td>${l}</td><td>${f1(bt.Ay[k])}</td><td>${hx?f1(bt.X[k]):'لم يُدخل'}</td><td>${hx?pct(bt.Ay[k]?(bt.X[k]-bt.Ay[k])/Math.abs(bt.Ay[k]):null):'—'}</td></tr>`).join(''))}
+   ${tb(['الرصيد النقدي آخر الربع','Q1','Q2','Q3','Q4'],`<tr><td>المعتمد (حد ${f1(floor)})</td>${cq.map(x=>`<td>${f1(x.close)}${x.close<floor?' <b class="neg">عجز</b>':''}</td>`).join('')}</tr><tr><td>الفعلي</td>${cx.map(x=>`<td>${hc?f1(x.close):'—'}</td>`).join('')}</tr>`)}
+  <h2>7. أعلى المخاطر</h2>${tb(['الخطر','الدرجة','الإجراء الوقائي','الحالة'],risks.map(x=>`<tr><td>${esc(x.r.name)}</td><td>${x.s}</td><td>${esc(x.r.mitigation||'')}</td><td>${esc(x.r.status||'')}</td></tr>`).join(''))}
+  <h2>8. أرقام لم يُتحقق منها</h2>${tb(['النوع','البند','الحقل'],U.L.slice(0,60).map(([c,d,f])=>`<tr><td>${CL[c]||c}</td><td>${esc(d.name||d.id||'')}</td><td>${esc(fl(f))}</td></tr>`).join(''))}
+  <h2>9. القرارات المطلوبة من المجلس</h2><div style="white-space:pre-line;line-height:1.9">${decHTML(S.settings.decisions||'—')}</div>`}
+function vReport(){return`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="sub" style="margin:0">يُولَّد التقرير من بيانات اللوحة لحظة فتحه. اختر الشهر من أعلى الصفحة لتحديد الربع.</p>
+   <div style="display:flex;gap:8px">${DL?'<button class="btn" type="button" id="dlrep">تنزيل التقرير</button>':''}</div></div>
+   <div class="rep">${reportBody()}</div>
+   <section class="card" style="margin-top:16px"><h2>القرارات المطلوبة من المجلس (قابلة للتعديل)</h2><p class="sub" style="margin:0 0 6px">لتظليل رقم لم يُتحقق منه، ضعه بين قوسين مزدوجين هكذا: [[77–80 مليوناً]]</p><textarea data-c="settings" data-id="main" data-f="decisions" data-t="s" rows="7" style="width:100%" aria-label="القرارات المطلوبة">${esc(S.settings.decisions||'')}</textarea></section>`}
+
+
+function decHTML(t){return esc(t).replace(/\[\[(.+?)\]\]/g,'<mark class="uvt" title="غير متحقق منه">$1</mark>')}
+function planHash(){const d=JSON.stringify([S.objectives.map(o=>[o.name,o.annual,o.t27,o.t29,(o.m||[]).map(x=>[x.name,x.y])]),S.kpis.map(k=>[k.name,k.target]),S.projects.map(p=>[p.name,p.base]),S.initiatives.map(i=>i.name),S.budget.filter(b=>b.year===2027).map(b=>b.a),S.settings.model&&S.settings.model.planP]);let h=5381;for(let i=0;i<d.length;i++)h=((h<<5)+h+d.charCodeAt(i))|0;return(h>>>0).toString(16)}
+const okImg=v=>typeof v==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(v);
+function summaryBody(){const M=model(0);const{r}=mcalc();const MM={...MD,...(S.settings.model||{})};const T=pipeSum();const P=S.projects;
+  const byType={};P.forEach(p=>{byType[p.type]=(byType[p.type]||0)+(num(p.base)||0)});
+  const secN=Object.keys(SECT).map(k=>[SECT[k],S.kpis.filter(x=>x.sec===k).length]);
+  const top=[...S.risks].map(x=>({x,s:(num(x.prob)||0)*(num(x.imp)||0)})).sort((a,b)=>b.s-a.s).slice(0,5);
+  const tb=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  return`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div class="st">شركة رصف للاستثمار · وثيقة للاعتماد</div><h1 style="margin:4px 0">ملخص الخطة الاستراتيجية 2027–2029 والخطة السنوية 2027</h1><div class="sub">مقدَّم لمجلس الإدارة للاعتماد · رمز النسخة ${planHash()} ${qm('hash')}</div></div><img src="logo.png" alt="شعار رصف" style="height:52px"></div>
+  <h2>1. التطلع</h2><p>الانتقال من ربح نحو 70 مليوناً في 2026 إلى شركة ربحية متنامية بدخل متكرر وميزانية متينة، جاهزة للإدراج بنهاية 2029.</p>
+  <h2>2. الأهداف الاستراتيجية ومقاييسها</h2>${tb(['الهدف','المقياس الحاكم','2027','2028','2029'],S.objectives.map(o=>(o.m||[]).map((x,i)=>`<tr>${i===0?`<td rowspan="${(o.m||[]).length}"><b>${esc(o.n)}. ${esc(o.name)}</b></td>`:''}<td>${esc(x.name)}<div class="st">${esc(x.unit||'')}${x.dir==='down'?' · حد أقصى':''}</div></td>${[0,1,2].map(j=>`<td>${f1(num((x.y||[])[j]))}</td>`).join('')}</tr>`).join('')).join(''))}
+  <h2>3. الأهداف السنوية 2027</h2>${tb(['الهدف السنوي','المستهدف','الجهة المسؤولة'],S.objectives.map(o=>`<tr><td><b>${esc(o.n)}. ${esc(o.annual)}</b></td><td>${esc(o.t27||'')}</td><td>${esc(o.role||'')}</td></tr>`).join(''))}
+  <h2>4. مسار الربح وحقوق الملكية</h2>${tb(['(مليون)','2027','2028','2029'],`<tr><td>الربح المحقق المستهدف</td>${(MM.planP||[]).map(v=>`<td><b>${f1(num(v))}</b></td>`).join('')}</tr><tr><td>الربح وفق النموذج بعد خطة السد</td>${r.map(x=>`<td>${f1(x.realB)}</td>`).join('')}</tr><tr><td>حقوق الملكية المستهدفة</td>${(MM.planE||[]).map(v=>`<td>${f1(num(v))}</td>`).join('')}</tr><tr><td>عقود مستهدف توقيعها</td>${(MM.contracts||[]).map(v=>`<td>${f1(num(v))}</td>`).join('')}</tr>`)}
+   ${(()=>{const G=gapCalc();return G.gap<0.5?'':`<div class="warnbox" style="margin-top:10px"><b>فجوة 2028: ${f1(G.gap)} مليون.</b> أرباح العقود الكبرى تبدأ بعد 18–24 شهراً من التوقيع، فربح 2028 المتوقع ${f1(G.est)} مقابل مستهدف ${f1(G.plan)}. خطة السد: ${G.B.map(b=>esc(b.n.split(':')[0])+' ('+f1(num(b.v))+')').join('، ')}؛ المؤكد منها ${f1(G.conf)} مليون.</div>`})()}
+  <h2>5. مصادر ربح 2027</h2>${tb(['المصدر','الربح (مليون)'],Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${f1(v)}</td></tr>`).join('')+`<tr><td><b>مجمل أرباح المشاريع</b></td><td><b>${f1(M.base)}</b></td></tr><tr><td>ناقص المصاريف (عمومية، بيعية، تمويل، زكاة)</td><td>(${f1(M.exA)})</td></tr><tr><td><b>الربح المحقق</b> (إنذار عند ${f1(S.settings.alarm||90)})</td><td><b>${f1(M.netBase)}</b></td></tr>`)}
+  <h2>6. الضوابط المالية</h2><ul style="line-height:1.9"><li>الدين لا يتجاوز مثل حقوق الملكية، وتغطية تكاليف التمويل 3 مرات فأكثر، وكل تمويل مرتبط بمشروع ومصدر سداد.</li><li>نقد حر لا يقل عن ستة أضعاف المصاريف الثابتة الشهرية (${f1(num(S.settings.floor)??22)} مليون حالياً).</li><li>رفع رأس المال إلى 200 مليون وتوزيع 7% منه سنوياً.</li><li>هامش كل مشروع في الموازنة لا يتجاوز الهامش التاريخي لفئته بأكثر من ${f1(num(S.settings.tol)??3)} نقاط إلا بمبرر معتمد.</li><li>معايير قبول العقود: هامش 20% فأكثر، وأتعاب نقدية 50% على الأقل.</li></ul>
+  <h2>7. المبادرات</h2>${tb(['المبادرة','الهدف','الفترة','المسؤول'],S.initiatives.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.obj)}</td><td>${esc(i.period||'')}</td><td>${i.owner?esc(pname(i.owner)):esc(i.role||'')}</td></tr>`).join(''))}
+  <h2>8. مؤشرات الأداء</h2><p>${S.kpis.length} مؤشراً موزعة على القطاعات: ${secN.map(([n,c])=>`${esc(n)} ${c}`).join('، ')}. لكل مؤشر مسؤول ومستهدف ودورية، ويُلزم المؤشر المنحرف بسبب وإجراء تصحيحي.</p>
+  <h2>9. أهم المخاطر</h2>${tb(['الخطر','الدرجة','الإجراء الوقائي'],top.map(t=>`<tr><td>${esc(t.x.name)}</td><td>${t.s}</td><td>${esc(t.x.mitigation||'')}</td></tr>`).join(''))}
+  <h2>10. الحوكمة والمتابعة</h2><p>متابعة أسبوعية للسيولة، وشهرية للمؤشرات والمبادرات في الإدارة التنفيذية، وربعية لمجلس الإدارة عبر تقرير المجلس الربعي، وسنوية للقوائم المدققة والتوزيعات.</p>
+  <h2>11. القرارات المطلوبة</h2><div style="white-space:pre-line;line-height:1.9">${decHTML(S.settings.decisions||'')}</div>`}
+function sigBlock(){const A=S.approval;if(!A)return'<p class="sub">لم تُجهَّز مقاعد التوقيع بعد.</p>';const h=planHash();
+  const seats=(A.seats||[]).map((st,i)=>{const sg=st.uid?S.signs.find(x=>x.id===st.uid):null;const mine=ME&&st.uid===ME;const stale=sg&&sg.hash!==h;
+   return`<div class="tile" style="background:var(--card);border:1px solid ${sg&&!stale?'var(--good)':'var(--line)'}"><div class="st">${esc(st.title)}</div><h3 style="margin:2px 0 8px">${esc(st.name)}</h3>
+   ${sg?`<div style="height:90px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;border:1px solid var(--line)">${okImg(sg.img)?`<img src="${esc(sg.img)}" alt="توقيع ${esc(st.name)}" style="max-height:84px;max-width:100%">`:'<span class="st">موقّع</span>'}</div><div class="st" style="margin-top:6px">وُقّع في ${esc(new Date(sg.at).toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory'))}</div>${stale?'<span class="pill s-warn">وُقّع على نسخة سابقة — يلزم إعادة التوقيع</span>':'<span class="pill s-good">معتمد</span>'}`:`<span class="pill s-na">بانتظار التوقيع</span>`}
+   ${isOwner?`<div style="margin-top:8px" class="st">الحساب المرتبط: ${st.uid?esc(pname(st.uid)):'غير مرتبط'} <button class="add" type="button" data-as="approval|plan|${i}">${st.uid?'تغيير':'ربط بحساب العضو'}</button></div>`:''}
+   ${mine&&(!sg||stale)&&!B7.ok()?B7.box('اعتماد المجلس يحتاج رمز مجلس الإدارة'):''}${mine&&(!sg||stale)&&B7.ok()?`<div style="margin-top:10px"><div class="st">وقّع داخل المربع:</div><canvas id="sigpad" width="360" height="120" style="width:100%;max-width:360px;height:120px;background:#fff;border:1px dashed var(--sand);border-radius:8px;touch-action:none"></canvas>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" type="button" id="sigok" data-seat="${esc(st.key)}">أعتمد الخطة وأوقّع</button><button class="btn ghost" type="button" id="sigclr">مسح</button></div></div>`:''}
+   ${mine&&sg&&!stale?'<button class="add" type="button" id="sigdel" style="margin-top:8px">سحب توقيعي</button>':''}</div>`}).join('');
+  const all=(A.seats||[]).length&&(A.seats||[]).every(st=>{const sg=st.uid&&S.signs.find(x=>x.id===st.uid);return sg&&sg.hash===h});
+  return`${all?`<div class="warnbox" style="border-color:var(--good);background:#eef8f2"><b>اعتُمدت الخطة من مجلس الإدارة بالإجماع.</b> رمز النسخة ${h}.</div>`:''}<div class="grid g4" style="margin-top:12px">${seats}</div>
+   <p class="note">كل عضو يوقّع من حسابه فقط، ولا يستطيع غيره التوقيع عنه. أي تعديل لاحق على أرقام الخطة يغيّر رمز النسخة ويُظهر التوقيعات السابقة على أنها لنسخة سابقة.</p>`}
+function vApproval(){return`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="sub" style="margin:0">ملخص كامل للخطة يُولَّد من بيانات اللوحة، ويعتمده أعضاء مجلس الإدارة بالتوقيع أدناه.</p>${DL?'<button class="btn" type="button" id="dlsum">تنزيل الملخص الموقّع</button>':''}</div>
+  <div class="rep">${summaryBody()}<h2>اعتماد مجلس الإدارة</h2>${sigBlock()}</div>`}
+
+const HELP={
+ exec:['أتعاب التنفيذ','تعتبر أرباح التنفيذ هي أرباح رصف من إشرافها على أعمال المقاول. وهي غير «ربح شاطبة المباشر»، أي ربح شركة المقاولات نفسها من تنفيذ الأعمال.'],
+ sht:['ربح شاطبة المباشر','ربح شركة شاطبة للمقاولات من تنفيذ الأعمال. يُحسب تلقائياً من موازنة شاطبة (الإيرادات ناقص تكلفة الإيرادات) التي تعبّئها شاطبة في صفحة طلب البيانات، ويُجمَّع ضمن موازنة رصف الموحّدة.'],
+ mode:['طريقة العرض','«المعتمد» يعرض المستهدفات فقط، و«الفعلي» ما أدخلته القطاعات، و«الانحراف» الفرق بينهما، و«الكل» يعرضها معاً.'],
+ status:['ألوان الحالة','أخضر «على المسار»: 95% فأكثر من المستهدف حتى تاريخه. أصفر «يحتاج انتباه»: 80% إلى أقل من 95%. أحمر «متأخر»: أقل من 80% ويُرفع للمجلس. رمادي: لم تُدخل القيمة الفعلية.'],
+ ytd:['المستهدف حتى تاريخه','المؤشرات التراكمية (الأرباح والمبيعات والعقود) تُقارن بجزء المستهدف السنوي حتى الشهر المختار أعلى الصفحة: مستهدف 120 في نهاية يونيو = 60. المؤشرات غير التراكمية (النسب والأرصدة) تُقارن بمستهدفها كاملاً.'],
+ var:['الانحراف','الفرق بين الفعلي والمستهدف حتى تاريخه كنسبة. الموجب في صالح الشركة دائماً: فعلي أعلى في الأرباح، أو أقل في المصاريف والدين.'],
+ fc:['آخر تقدير لنهاية السنة','تقدير صاحب المؤشر لما سينتهي إليه في ديسمبر بناءً على ما يعرفه اليوم. يكشف الفجوة قبل وقوعها بأشهر.'],
+ fcgap:['فجوة التقدير','الفرق بين آخر تقدير لنهاية السنة والمستهدف السنوي كاملاً. السالب يعني أن المؤشر لن يبلغ هدفه في ديسمبر ما لم يُتخذ إجراء.'],
+ uv:['الأرقام الملوّنة بالبرتقالي','رقم لم يُتحقق منه بالكامل أثناء إعداد الخطة. فعّل زر «تعليم الأرقام غير الدقيقة» ثم المس أي رقم لتلوينه أو إلغاء تلوينه. القائمة كاملة في تقرير المجلس.'],
+ lock:['قفل الأرقام المعتمدة','المستهدفات والموازنة المعتمدة مقفلة حتى لا تُغيَّر بالخطأ. الفعلي والتقديرات والملاحظات تبقى مفتوحة للإدخال دائماً.'],
+ kind:['طريقة الاعتراف بالربح','«مستمر»: يُعترف بالربح بالتساوي من شهر البدء حتى ديسمبر، فكل شهر تأخير يُنقصه. «صفقة»: يُعترف به كاملاً عند الإقفال، فإن تأخر إلى ما بعد ديسمبر انتقل كله إلى 2028.'],
+ margin:['فحص الهامش','يقارن هامش كل مشروع في الموازنة بالهامش التاريخي لفئته من القوائم المدققة. ما يتجاوزه بأكثر من 3 نقاط يحتاج مبرراً مكتوباً يعتمده المدير المالي.'],
+ weighted:['القيمة المرجّحة','قيمة الفرصة × احتمال مرحلتها: فرصة 10%، تأهيل 25%، تفاوض 50%، شروط نهائية 75%، موقّع 100%. مجموعها يقدّر ما سيُوقَّع فعلاً.'],
+ score:['درجة الخطر','الاحتمال × الأثر، كل منهما من 1 إلى 5. 15 فأكثر أحمر ويُرفع للمجلس، ومن 8 إلى 14 أصفر.'],
+ recog:['الاعتراف بأرباح العقود','نسبة أرباح العقد التي تظهر في كل سنة بعد سنة توقيعه. لأن أرباح العقود الكبرى تبدأ بعد 18–24 شهراً، فالسنة الأولى صفر، ولذلك لا تسهم عقود 2027 في ربح 2028.'],
+ level:['مستوى الهدف','متوسط تحقق المقاييس الحاكمة للهدف في السنة المختارة، بسقف 100% لكل مقياس.'],
+ hash:['رمز النسخة','بصمة لأرقام الخطة وقت التوقيع. أي تعديل لاحق على المستهدفات أو الموازنة المعتمدة يغيّره، فتظهر التوقيعات السابقة على أنها لنسخة سابقة.']};
+const qm=k=>`<button type="button" class="qm" data-help="${k}" aria-label="شرح: ${HELP[k]?HELP[k][0]:''}">؟</button>`;
+function askContext(){const M=model(0);const{r}=mcalc();const G=gapCalc();const bt=btot(2027);
+  return{الصفحة_الحالية:route(),حتى_شهر:m(),المستخدم:ME?pname(ME):null,
+   الربح_2027:{متوقع:M.net,مستهدف:S.settings.target||120,إنذار:S.settings.alarm||90,أثر_التأخير:M.imp},
+   النموذج:r.map((x,i)=>({سنة:2027+i,ربح_دون_سد:Math.round(x.real),ربح_بعد_السد:Math.round(x.realB),حقوق:Math.round(x.eq)})),فجوة_2028:{فجوة:G.gap,مؤكد:G.conf,مخطط:G.prop},
+   المؤشرات:S.kpis.map(k=>({م:k.name,قطاع:SECT[k.sec],مستهدف_حتى_تاريخه:ktarget(k),فعلي:num(k.actual),تقدير:num(k.fc),حالة:stat(katt(k))[1],مسؤول:k.owner?pname(k.owner):null,سبب:k.reason||null})),
+   المشاريع:S.projects.map(p=>({م:p.name,معتمد:pbase(p),متوقع:Math.round(pfc({...p,base:pbase(p)},0)*10)/10,تأخير:num(p.delay)})),
+   المبادرات:S.initiatives.map(i=>({م:i.name,حالة:i.status,تقدم:Math.round(iprog(i)*100)})),
+   الموازنة_2027:{مجمل_معتمد:bt.A.gp,صافي_معتمد:bt.A.net},المخاطر:S.risks.map(x=>({م:x.name,درجة:(num(x.prob)||0)*(num(x.imp)||0)})),
+   أرقام_غير_دقيقة:uvCount().n,الأهداف:S.objectives.map(o=>({م:o.name,سنوي:o.annual,مستهدف_2027:o.t27}))}}
+const ASKH=[];
+async function ask(q){if(!SMP)return;ASKH.push({role:'user',content:q});renderAsk(true);
+  const sys='أنت مساعد لوحة «متابعة خطة رصف 2027» لشركة رصف للاستثمار. أجب '+(LANG==='en'?'بالإنجليزية':'بالعربية')+' باختصار (3–6 أسطر)، واستند إلى بيانات اللوحة أدناه وحدها واذكر الأرقام. إن لم تكن الإجابة في البيانات فقل ذلك واقترح أين يجدها المستخدم في اللوحة. اشرح المصطلحات ببساطة. لا تخترع أرقاماً.\n\nبيانات اللوحة الآن:\n'+JSON.stringify(askContext());
+  const hist=ASKH.slice(-7,-1).filter(x=>x.content);const msgs=[...hist,{role:'user',content:sys+'\n\nالسؤال: '+q}];if(msgs[0].role!=='user')msgs.shift();
+  ASKH.push({role:'assistant',content:''});
+  try{const r=await SMP(msgs,{modelTier:'default',onText:({text})=>{ASKH[ASKH.length-1].content=text;renderAsk(true)}});ASKH[ASKH.length-1].content=r.text}catch(e){ASKH[ASKH.length-1].content=e&&e.code==='not_granted'?'المساعد غير متاح في هذا العرض.':'تعذّر الرد الآن، حاول بعد قليل.'}
+  renderAsk(false)}
+function renderAsk(busy){const b=document.getElementById('askb');if(!b)return;b.innerHTML=ASKH.length?ASKH.map(x=>`<div class="msg ${x.role==='user'?'me':''}">${esc(x.content||'…')}</div>`).join(''):'<p class="st">أمثلة: لماذا مؤشري أحمر؟ ما معنى فجوة التقدير؟ كم بقي من فجوة 2028؟ أي المشاريع تؤخر الربح؟</p>';b.scrollTop=b.scrollHeight;document.getElementById('asks').disabled=!!busy}
+function vSector(){const sc=sector;
+ const chips=`<div class="chips" role="group" aria-label="القطاع">${Object.entries(SECT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${sc===k}">${v}</button>`).join('')}</div>`;
+ if(sc==='all'||!SECT[sc])return`<section class="card"><h2>طلب البيانات</h2><p class="sub">اختر قطاعك، فتظهر لك كل البيانات والخانات المطلوبة منه في صفحة واحدة، مرتبة بالأولوية.</p>${chips}</section>`;
+ const KW={fin:['المالي','المالية','علاقات المستثمرين','الخزينة'],com:['التجاري','التسويق'],bd:['تطوير الأعمال','المسار الرشيق'],ops:['المشاريع والعمليات','قطاع المشاريع'],opr:['قطاع العمليات','المشتريات','المرافق','الرشيقة','الإجراءات الحكومية'],str:['الاستراتيجية','تقنية'],corp:['الشؤون المؤسسية','التطوير التنظيمي','الموارد البشرية'],board:['لجنة','المجلس','الرئيس التنفيذي'],sht:['شاطبة']};
+ const ks=S.kpis.filter(k=>k.sec===sc);const rq=S.requests.find(r=>r.sec===sc);const it=rq?(rq.items||[]):[];
+ const ps=S.projects.filter(p=>p.owner===sc);const rk=S.risks.filter(r=>r.owner===sc);const ins=S.initiatives.filter(i=>(KW[sc]||[]).some(w=>(i.role||'').includes(w)));
+ const kmiss=ks.filter(k=>num(k.actual)===null).length;const kfix=ks.filter(k=>{const a=katt(k);return a!==null&&a<.95&&!(k.reason&&k.action)}).length;
+ const rmiss=it.filter(x=>x.st!=='مكتمل').length;const pmiss=ps.filter(p=>p.started&&num(p.actual)===null).length;
+ const total=kmiss+kfix+rmiss+pmiss;
+ const badge=(m,tot)=>tot?`<span class="pill ${m?'s-warn':'s-good'}">${m?m+' متبقية من '+tot:'مكتمل'}</span>`:'';
+ const card=(n,t,b,body,link)=>`<section class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">${n}. ${t}</h2><div style="display:flex;gap:8px;align-items:center">${b}${link?`<a class="st" href="${link}">فتح القسم الكامل</a>`:''}</div></div>${body}</section>`;
+ const stt=[['لم يُسلَّم','لم يُسلَّم'],['جزئي','جزئي'],['مكتمل','مكتمل']];let n=0;const out=[];
+ out.push(`<section class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">طلب البيانات: ${esc(SECT[sc])}</h2><div class="sub" style="margin-top:4px">${total?`متبقٍ عليكم <b>${total}</b> خانة حتى نهاية ${MONTHS[m()-1]}`:'كل المطلوب حتى الآن مكتمل'}${rq&&rq.due?' · موعد تسليم البيانات: '+esc(rq.due):''}</div></div></div>${chips}</section>`);
+ if(it.length)out.push(card(++n,'البيانات المطلوبة من القطاع',`${badge(rmiss,it.length)}<button class="btn ghost" type="button" data-copy="${esc(rq.id)}">نسخ الطلب</button>`,`<div style="margin:8px 0">${who('requests',rq,'منسّق القطاع')}</div><div class="hbar" style="margin:8px 0"><i style="width:${it.length?(it.length-rmiss)/it.length*100:0}%"></i></div><ul class="req">${it.map((x,i)=>`<li><div>${esc(x.t)}</div><div>${sel('requests',rq.id,i+'.st',x.st||'لم يُسلَّم',stt,'الحالة')}</div>${inp('requests',rq.id,i+'.note',x.note,{t:'s',l:'ملاحظة'})}</li>`).join('')}</ul>`,''));
+ if(ks.length)out.push(card(++n,'مؤشرات القطاع: القيمة الفعلية وآخر تقدير',badge(kmiss+kfix,ks.length),`<p class="note" style="margin-top:0">أدخل الفعلي حتى نهاية ${MONTHS[m()-1]}، وآخر تقدير لنهاية السنة. إذا انحرف المؤشر يظهر تحته طلب السبب والإجراء التصحيحي.</p><div class="scroll"><table><thead><tr><th>المؤشر</th><th class="num">المستهدف حتى تاريخه</th><th class="num">الفعلي</th><th class="num">آخر تقدير</th><th>الحالة</th><th></th></tr></thead><tbody>${ks.map(k=>{const a=katt(k);const[c,l]=stat(a);const bad=a!==null&&a<.95;return`<tr><td>${k.added?`${inp('kpis',k.id,'name',k.name,{t:'s',l:'اسم المؤشر'})}<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">${inp('kpis',k.id,'unit',k.unit,{t:'s',l:'الوحدة'})}${sel('kpis',k.id,'ann',String(k.ann??1),[['1','الهدف 1'],['2','الهدف 2'],['3','الهدف 3'],['4','الهدف 4']],'الهدف المرتبط')}${sel('kpis',k.id,'dir',k.dir||'up',[['up','أعلى أفضل'],['down','حد أقصى'],['ms','إنجاز']],'الاتجاه')}</div><span class="tag">أضافه القطاع</span>`:`<b>${esc(k.name)}</b><div class="st">${esc(k.dept||'')}${k.dir==='ms'?' · أدخل 1 عند الإتمام':k.unit?' · '+esc(k.unit):''}</div>`}</td><td class="num">${k.added?inp('kpis',k.id,'target',k.target,{l:'المستهدف السنوي'}):k.dir==='ms'?'—':f1(ktarget(k))}</td><td class="num">${inp('kpis',k.id,'actual',k.actual,{l:'الفعلي'})}</td><td class="num">${inp('kpis',k.id,'fc',k.fc,{l:'آخر تقدير'})}</td><td><span class="pill ${c}">${l}</span></td><td><button class="add" type="button" data-kdel="${esc(k.id)}">حذف</button></td></tr>${bad?`<tr class="fix"><td colspan="6"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 140px;gap:8px;align-items:center"><label class="st">سبب الانحراف ${k.reason?'':'<span class="pill s-bad">مطلوب</span>'}${inp('kpis',k.id,'reason',k.reason,{t:'s',l:'سبب الانحراف'})}</label><label class="st">الإجراء التصحيحي ${k.action?'':'<span class="pill s-bad">مطلوب</span>'}${inp('kpis',k.id,'action',k.action,{t:'s',l:'الإجراء التصحيحي'})}</label><label class="st">موعد الإجراء${inp('kpis',k.id,'due',k.due,{t:'s',l:'موعد الإجراء'})}</label></div></td></tr>`:''}`}).join('')}</tbody></table></div><button class="btn ghost" type="button" data-kadd="${sc}" style="margin-top:10px">+ إضافة مؤشر للقطاع</button><p class="note">المؤشر المضاف يظهر بعلامة «أضافه القطاع» ويُعتمد مع المجلس في المراجعة الربعية. الحذف يحتاج ضغطتين للتأكيد.</p>`,'#kpis'));
+ if(ps.length)out.push(card(++n,'المشاريع التي يملكها القطاع: الانطلاق والتأخير والربح الفعلي',badge(pmiss,ps.length),`<div class="scroll"><table><thead><tr><th>المشروع</th><th>منطلق؟</th><th>التأخير (أشهر)</th><th class="num">المعتمد</th><th class="num">المتوقع</th><th class="num">الفعلي حتى تاريخه</th></tr></thead><tbody>${ps.map(p=>`<tr><td><b>${esc(p.name)}</b>${p.help?qm(p.help):''}<div class="st">${esc(p.type||'')}</div></td><td><input type="checkbox" data-c="projects" data-id="${esc(p.id)}" data-f="started" data-t="b" ${p.started?'checked':''} aria-label="المشروع منطلق"></td><td>${inp('projects',p.id,'delay',p.delay,{l:'أشهر التأخير'})}</td><td class="num">${f1(pbase(p))}</td><td class="num">${f1(pfc({...p,base:pbase(p)},0))}</td><td class="num">${p.link==='sht'?'من الموازنة':inp('projects',p.id,'actual',p.actual,{l:'الفعلي'})}</td></tr>`).join('')}</tbody></table></div>`,'#projects'));
+ if(sc==='sht'){const BL=S.budget.filter(b=>b.year===2027&&b.ent==='sht').sort((a,b)=>(a.order||0)-(b.order||0));const T=btot(2027,'sht');const lk=lockd()||ylock(2027);
+  out.push(card(++n,'موازنة شاطبة 2027: المعتمد والفعلي ربعياً','',`<p class="note" style="margin-top:0">تُجمَّع تلقائياً في موازنة رصف الموحّدة، ومجمل ربحها (الإيرادات ناقص التكلفة) هو «ربح شاطبة المباشر» في أرباح المشاريع. أعمال شاطبة لمشاريع رصف الذاتية تُستبعد عند التوحيد حتى تُباع الوحدات.</p><div class="scroll"><table><thead><tr><th>البند</th>${[1,2,3,4].map(i=>`<th class="num">معتمد Q${i}</th><th class="num">فعلي Q${i}</th>`).join('')}<th class="num">المعتمد السنوي</th></tr></thead><tbody>${BL.map(b=>`<tr><td>${esc(b.name)}</td>${[0,1,2,3].map(i=>`<td class="num">${inp('budget',b.id,'a.'+i,(b.a||[])[i],{l:'معتمد Q'+(i+1),dis:lk})}</td><td class="num">${inp('budget',b.id,'x.'+i,(b.x||[])[i],{l:'فعلي Q'+(i+1)})}</td>`).join('')}<td class="num">${f1((b.a||[]).reduce((s,v)=>s+(num(v)||0),0))}</td></tr>`).join('')}<tr class="tot"><td>مجمل الربح (ربح شاطبة المباشر)</td><td colspan="8"></td><td class="num">${f1(T.A.gp)}</td></tr><tr class="tot"><td>صافي ربح شاطبة</td><td colspan="8"></td><td class="num">${f1(T.A.net)}</td></tr></tbody></table></div>`,'#budget'))}
+ if(sc==='fin'){const bx=S.budget.filter(b=>b.year===2027).length,cx=S.cash.filter(c=>c.year===2027).length,sx=S.bs.filter(b=>b.year===2027).length;
+  out.push(card(++n,'الموازنة والنقد والميزانية العمومية','',`<p style="margin:0;line-height:1.9">أدخل الفعلي ربعياً في <a href="#budget">الموازنة</a>: قائمة الدخل (${bx} بنداً)، والموازنة النقدية (${cx} بنداً)، والميزانية العمومية (${sx} بنداً). وحدّث القيم المعلّمة بالبرتقالي «غير دقيق» بعد التحقق منها.</p>`,'#budget'))}
+ {const OK=OSEC.find(x=>x[0]===sc);if(OK){const P=S.pipeline.filter(o=>{const w=ost(o);return!w.ok&&w.brd!=='مرفوض'&&(OREQ.includes(sc)||w.sec[sc]!=='none'||(o.d||{}).legal!==undefined)});const due=P.filter(o=>{const w=ost(o).sec[sc];return w==='none'||w==='stale'});
+  if(P.length||sc==='bd')out.push(card(++n,'الفرص المطلوب دراستها من القطاع',due.length?`<span class="pill s-warn">${due.length} بانتظار رأيكم</span>`:P.length?'<span class="pill s-good">أبديتم رأيكم في الكل</span>':'',P.length?`<p class="note" style="margin-top:0">املؤوا قسم «${esc(OK[1])}» في ملف كل فرصة، ثم اختاروا رأيكم. إذا تغيّرت الأرقام بعد رأيكم تعود الفرصة هنا لتأكيده.</p><ul style="margin:0;padding-inline-start:20px;line-height:2">${P.map(o=>{const w=ost(o).sec[sc];const[c,l]=SDOT[w];return`<li><a href="#opp-${esc(o.id)}"><b>${esc(o.name||'فرصة')}</b></a> · ${f1(num(o.value))} مليون <span class="pill ${c}">${l}</span></li>`}).join('')}</ul>`:'<p class="st" style="margin:0">لا فرص مسجلة بعد.</p>','#pipeline'))}}
+ if(sc==='bd')out.push(card(++n,'قائمة الفرص والعقود الموقّعة','',`<p style="margin:0;line-height:1.9">حدّث كل فرصة: المرحلة، والاحتمال، والقيمة، وتاريخ التوقيع المتوقع، ونسبة الأتعاب النقدية. القيمة المرجّحة تُحسب تلقائياً وتغذي نموذج 2027–2029.</p>`,'#pipeline'));
+ {const ex=S.extras.filter(x=>x.sec===sc);out.push(card(++n,'بيانات إضافية يضيفها القطاع','',`<p class="note" style="margin-top:0">أي رقم أو معلومة يرى القطاع أنها تؤثر في الخطة ولم تُطلب أعلاه: اكتب البيان وقيمته وملاحظتك.</p>${ex.length?`<div class="scroll"><table><thead><tr><th>البيان</th><th>القيمة</th><th>ملاحظة</th><th></th></tr></thead><tbody>${ex.map(x=>`<tr><td style="min-width:200px">${inp('extras',x.id,'t',x.t,{t:'s',l:'البيان'})}</td><td>${inp('extras',x.id,'v',x.v,{t:'s',l:'القيمة'})}</td><td style="min-width:200px">${inp('extras',x.id,'note',x.note,{t:'s',l:'ملاحظة'})}</td><td><button class="add" type="button" data-xdel="${esc(x.id)}">حذف</button></td></tr>`).join('')}</tbody></table></div>`:''}<button class="btn ghost" type="button" data-xadd="${sc}" style="margin-top:10px">+ إضافة بيان</button>`,''))}
+ if(ins.length)out.push(card(++n,'المبادرات: تحديث المراحل والحالة','',`<ul style="margin:0;padding-inline-start:20px;line-height:2">${ins.map(i=>`<li><b>${esc(i.name)}</b> · ${esc(i.status||'')} · ${Math.round(iprog(i)*100)}% <span class="st">(${(i.ms||[]).filter(x=>!x.done).length} مراحل متبقية)</span></li>`).join('')}</ul>`,'#initiatives'));
+ if(rk.length)out.push(card(++n,'المخاطر التي يملكها القطاع: مراجعة شهرية','',`<ul style="margin:0;padding-inline-start:20px;line-height:2">${rk.map(r=>`<li><b>${esc(r.name)}</b> · ${esc(r.status||'')} <span class="st">· مؤشر الإنذار: ${esc(r.indicator||'')}</span></li>`).join('')}</ul>`,'#risks'));
+ return out.join('')}
+
+const MOVED=k=>k==='min'?`<section class="card"><h2>انتقلت محاضر الاجتماعات إلى منصة مستقلة</h2><p class="sub">تُكتب المحاضر وتُتابع إجراءاتها الآن في منصة «محاضر الاجتماعات» ضمن منصات العمل في البوابة الجامعة لدام ورصف.</p><p><a class="btn" href="../tasks/index.html" target="_blank" rel="noopener">فتح منصة محاضر الاجتماعات</a></p></section>`:`<section class="card"><h2>انتقل مشروع الهيكلة والحوكمة إلى منصة مستقلة</h2><p class="sub">الهيكل التنظيمي والمصفوفات والأدلة وخطة التنفيذ ومهامها وقراراتها تُدار الآن في منصة «مشروع الهيكلة والحوكمة» ضمن منصات العمل في البوابة الجامعة لدام ورصف.</p><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="../gov/index.html" target="_blank" rel="noopener">فتح منصة الهيكلة والحوكمة</a><button class="btn ghost" type="button" id="gexp">تنزيل بيانات الهيكلة</button></p><p class="st" id="gexpm">لنقل البيانات: نزّل الملف هنا، ثم ارفعه في المنصة الجديدة عند فتحها أول مرة.</p></section>`;
+const VIEWS={min:()=>MOVED('min'),decisions:()=>MOVED('gov'),gov:()=>MOVED('gov'),opp:vOpp,requests:vSector,sector:vSector,approval:vApproval,pipeline:vPipeline,model:vModel,report:vReport,mine:vMine,initiatives:vInitiatives,overview:vOverview,projects:vProjects,budget:vBudget,objectives:vObjectives,kpis:vKpis,risks:vRisks};
+const GRP=[['overview',[['overview','الملخص']]],['objectives',[['objectives','الأهداف الاستراتيجية'],['approval','ملخص الخطة واعتماد المجلس']]],['model',[['model','نموذج 2027–2029'],['budget','الموازنة']]],['kpis',[['kpis','مؤشرات القطاعات'],['initiatives','المبادرات']]],['pipeline',[['pipeline','قائمة الفرص'],['projects','أرباح المشاريع والتأخير']]],['risks',[['risks','المخاطر والمحترزات']]]];
+const grpOf=r=>GRP.find(g=>g[1].some(s=>s[0]===(r==='opp'?'pipeline':r)));
+function route(){const h=(location.hash||'#overview').slice(1);if(h==='min'||h.startsWith('min-'))return'min';if(h.startsWith('opp-')){OPP=h.slice(4);return'opp'}if(h.startsWith('gov'))return'gov';return VIEWS[h]?h:'overview'}
+function render(){const r=route();const G=grpOf(r);document.querySelectorAll('nav.tabs:not(.gtabs) a').forEach(a=>a.setAttribute('aria-current',(r!=='gov'&&G&&a.getAttribute('href')==='#'+G[0])?'page':'false'));
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  $('#asof').value=m();{const t=lockd()?'تعديل الأرقام المعتمدة (مقفلة الآن)':'قفل الأرقام المعتمدة (مفتوحة للتعديل)';$('#lock').title=t;$('#lock').setAttribute('aria-label',t);$('#lock').classList.toggle('open',!lockd());$('#lockic path').setAttribute('d',lockd()?'M8 11V7a4 4 0 0 1 8 0v4':'M8 11V7a4 4 0 0 1 7.5-2')}$('#lock').classList.toggle('hide',!canWrite);
+  if(!S.kpis.length&&!S.projects.length){$('#view').innerHTML='<p class="sub">لا توجد بيانات بعد.</p>';return}
+  needProfiles();$('#govb')&&$('#govb').setAttribute('aria-current',r==='gov'?'page':'false');$('#minb')&&$('#minb').setAttribute('aria-current',r==='min'?'page':'false');$('#view').innerHTML=(G&&G[1].length>1?`<nav class="subtabs" aria-label="أقسام البند">${G[1].map(([k,n])=>`<a href="#${k}" aria-current="${k===(r==='opp'?'pipeline':r)?'page':'false'}">${n}</a>`).join('')}</nav>`:'')+VIEWS[r]();if(r==='gov'&&window.__gov)window.__gov();if(r==='decisions'&&window.__govdec)window.__govdec();if(r==='min'&&window.__min)window.__min();const ac=document.querySelector('nav.tabs:not(.gtabs) a[aria-current=page]');if(ac){const n=ac.parentElement;n.scrollLeft+=0;try{const R=ac.getBoundingClientRect(),N=n.getBoundingClientRect();if(R.left<N.left||R.right>N.right)n.scrollBy({left:R.left-N.left-(N.width-R.width)/2})}catch(_){}}}
+
+/* ---------- language (AR/EN) ---------- */
+const LANG=(()=>{try{return localStorage.getItem('rlang')||'ar'}catch(_){return'ar'}})();
+const ARX=/[؀-ۿ]/;const NUMX=/[0-9٠-٩]+(?:[.,٫٬][0-9٠-٩]+)*/g;
+const TR=new Map(Object.entries({
+'منصة الإستراتيجية المتكاملة':'Integrated Strategy Platform','المعتمد مقابل الفعلي ونسبة الانحراف · تعبّئه القطاعات وتُحسب النتائج تلقائياً':'Approved vs actual and variance · filled in by sectors, results calculated automatically',
+'الكل':'All','المعتمد':'Approved','الفعلي':'Actual','الانحراف':'Variance','حتى نهاية':'As of end of','طلب البيانات':'Data request','تقرير المجلس الربعي':'Quarterly board report','الهيكل والحوكمة':'Structure & Governance',
+'الملخص والقرارات':'Summary & decisions','الهيكل والأدلة':'Structure & manuals','الصلاحيات والمسؤوليات':'Authorities & responsibilities','العمل بين الجهات':'Cross-unit work','التنفيذ':'Execution','المتابعة':'Monitoring','ERP والأنظمة':'ERP & systems','محاضر الاجتماعات':'Meeting minutes','الخطة والأهداف':'Plan & objectives','المالية':'Finance','الأداء والتنفيذ':'Performance & execution','المحفظة':'Portfolio','أقسام البند':'Section parts','الأهداف الاستراتيجية':'Strategic objectives','الملخص':'Summary','الموازنة':'Budget','مؤشرات القطاعات':'Sector KPIs','المبادرات':'Initiatives','أرباح المشاريع والتأخير':'Project profits & delays','قائمة الفرص':'Opportunity pipeline','نموذج #–#':'Model #–#','المخاطر والمحترزات':'Risks & safeguards','ملخص الخطة واعتماد المجلس':'Plan summary & board approval',
+'قطاع المالية':'Finance','قطاع المشاريع':'Projects','قطاع العمليات':'Operations','الهيكل والحوكمة':'Structure & Governance','القطاع التجاري':'Commercial','قطاع تطوير الأعمال':'Business Development','قطاع المشاريع والعمليات':'Projects & Operations','قطاع الاستراتيجية والتحول':'Strategy & Transformation','قطاع الشؤون المؤسسية':'Corporate Affairs','مجلس الإدارة ولجانه':'Board & committees','شاطبة للمقاولات':'Shatiba Contracting',
+'تعليم الأرقام غير الدقيقة':'Mark unverified figures','تعديل الأرقام المعتمدة':'Edit approved figures','غير دقيق':'Unverified','متصل · التعديلات تُحفظ للجميع':'Connected · changes are saved for everyone','حُفظ':'Saved','يُحفظ…':'Saving…','جارٍ تحميل البيانات…':'Loading data…','جارٍ التحميل…':'Loading…','اسألني':'Ask me','إغلاق':'Close','حذف':'Delete','إضافة':'Add','على المسار':'On track','متأخرة':'Late','منجزة':'Done','جارية':'In progress','لم تبدأ':'Not started','ديسمبر #':'December #',
+'يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December','مليون':'million','ريال':'SAR','؟':'?'}));
+const TPEND=new Set();let ttimer=null,tbusy=false,I18N=false;
+const RT=LANG==='en'?window.RASF_TR:null;const tpend=k=>{TPEND.add(k);tqueue()};const tall=s=>RT?RT.text(s,TR):s;const thtml=h=>RT?RT.html(h.replace('RASF رصف','RASF'),TR):h;
+const tkey=s=>s.replace(NUMX,'#');
+function tfill(t,src){const n=src.match(NUMX)||[];let i=0;return t.replace(/#/g,()=>n[i++]??'#')}
+function tstr(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];if(!ARX.test(core))return null;const k=tkey(core);const t=TR.get(k);if(t==null){TPEND.add(k);tqueue();return null}const o=tfill(t,core);const ok=tkey(o);if(ARX.test(o)&&!TR.has(ok))TR.set(ok,ok);return m[1]+o+m[3]}
+function tnode(root){if(LANG!=='en'||!root)return;if(RT){RT.node(root,TR,tpend);return}
+  if(root.nodeType===3){const p=root.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('[translate=no]')))return;const v=tstr(root.nodeValue);if(v!==null&&v!==root.nodeValue)root.nodeValue=v;return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.nodeName))return;
+  for(const a of['title','aria-label','placeholder']){const x=root.getAttribute&&root.getAttribute(a);if(x&&ARX.test(x)){const v=tstr(x);if(v!==null&&v!==x)root.setAttribute(a,v)}}
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n=w.nextNode();while(n){if(n.nodeType===3)tnode(n);else if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)){n=w.nextSibling()||nextOut(w);continue}else for(const a of['title','aria-label','placeholder']){const x=n.getAttribute(a);if(x&&ARX.test(x)){const v=tstr(x);if(v!==null&&v!==x)n.setAttribute(a,v)}}n=w.nextNode()}}
+function nextOut(w){let p=w.currentNode;while(p){w.currentNode=p;const s=w.nextSibling();if(s)return s;p=w.parentNode();if(!p)return null}return null}
+function tqueue(){if(ttimer||tbusy)return;ttimer=setTimeout(tflush,400)}
+async function tflush(){ttimer=null;if(RT)for(const k of[...TPEND])if(RT.can(k,TR))TPEND.delete(k);if(!TPEND.size||!SMP||!I18N)return;tbusy=true;const L=[...TPEND].slice(0,60);
+  const prompt='Translate each Arabic UI string below into concise, professional English for the strategy and performance platform of Rasf Investment Company (Saudi real-estate developer). Rules: keep every "#" exactly as a placeholder for a number, in the right position; keep symbols, %, ·, and punctuation; transliterate names (رصف=Rasf, شاطبة=Shatiba, جاردن فيو=Garden View, انسباير=Inspire); use Title case only for short labels. Return ONLY a JSON array of strings, same length and order.\n\n'+JSON.stringify(L);
+  try{const r=await SMP(prompt,{modelTier:'default'});const m=(r.text||'').match(/\[[\s\S]*\]/);const out=m?JSON.parse(m[0]):[];
+   L.forEach((k,i)=>{TPEND.delete(k);const t=out[i];if(typeof t==='string'&&t.trim()){TR.set(k,t);if(db)db.collection('i18n').add({a:k,e:t}).catch(()=>{})}else TR.set(k,k)})}catch(e){L.forEach(k=>TPEND.delete(k));if(e&&e.code==='not_granted'){tbusy=false;return}}
+  tbusy=false;tnode(document.body);if(TPEND.size)tqueue()}
+if(LANG==='en'){RT&&RT.load(TR);document.documentElement.lang='en';document.documentElement.dir='ltr';new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')tnode(m.target);else if(m.type==='attributes')tnode(m.target);else m.addedNodes.forEach(tnode)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});document.title='Integrated Strategy Platform'}
+/* ---------- controls ---------- */
+$('#mode').insertAdjacentHTML('afterend',qm('mode'));
+$('#asof').innerHTML=MONTHS.map((x,i)=>`<option value="${i+1}">${x} 2027</option>`).join('');
+$('#asof').addEventListener('change',e=>{S.settings.asOf=+e.target.value;if(db)db.doc('settings/main').update({asOf:S.settings.asOf}).catch(()=>{});render()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;render()});
+$('#langb').addEventListener('click',()=>{try{localStorage.setItem('rlang',LANG==='en'?'ar':'en')}catch(_){}location.reload()});
+$('#langb .lg').textContent=LANG==='en'?'ع':'EN';$('#langb').setAttribute('aria-label',LANG==='en'?'العربية':'English');
+$('#markb').addEventListener('click',()=>{markMode=!markMode;$('#markb').setAttribute('aria-pressed',markMode);$('#markb').title=markMode?'إنهاء التعليم':'تعليم الأرقام غير الدقيقة: فعّله ثم المس أي رقم لتعليمه أو إلغاء تعليمه';$('#sync').textContent=markMode?'وضع التعليم: المس أي رقم لتلوينه كغير دقيق':'';render()});
+$('#lock').addEventListener('click',()=>{S.settings.lock=!lockd();if(db)db.doc('settings/main').update({lock:S.settings.lock}).catch(()=>{});render()});
+$('#view').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){sector=s.dataset.s;try{localStorage.setItem('rsec',sector)}catch(_){}render();return}
+  const y=e.target.closest('[data-y]');if(y){byear=+y.dataset.y;render();return}
+  const be=e.target.closest('[data-bent]');if(be){bent=be.dataset.bent;render();return}
+  const bb=e.target.closest('[data-b]');if(bb){bsub=bb.dataset.b;render();return}
+  const lb=e.target.closest('[data-lockb]');if(lb){lockBudget(+lb.dataset.lockb,lb.dataset.on==='1');return}
+  const gd=e.target.closest('[data-guide]');if(gd){GOPEN[gd.dataset.guide]=!GOPEN[gd.dataset.guide];render();return}
+  const ai=e.target.closest('[data-ai]');if(ai){askAI(ai.dataset.ai);return}
+  const ka=e.target.closest('[data-kadd]');if(ka){const sc=ka.dataset.kadd;if(db)db.collection('kpis').add({order:Date.now(),sec:sc,name:'مؤشر جديد',unit:'',target:null,dir:'up',freq:'شهري',ann:'1',strat:'1',dept:SECT[sc]||'',prop:true,added:true}).catch(()=>{$('#sync').textContent='تعذّر الإضافة'});return}
+  const kd=e.target.closest('[data-kdel]');if(kd){if(kd.dataset.sure){db&&db.collection('kpis').doc(kd.dataset.kdel).delete().catch(()=>{$('#sync').textContent='تعذّر الحذف'})}else{kd.dataset.sure=1;kd.textContent='تأكيد الحذف'}return}
+  const xa=e.target.closest('[data-xadd]');if(xa){if(db)db.collection('extras').add({order:Date.now(),sec:xa.dataset.xadd,t:'',v:'',note:''}).catch(()=>{$('#sync').textContent='تعذّر الإضافة'});return}
+  const xd=e.target.closest('[data-xdel]');if(xd){if(xd.dataset.sure){db&&db.collection('extras').doc(xd.dataset.xdel).delete()}else{xd.dataset.sure=1;xd.textContent='تأكيد الحذف'}return}
+  if(e.target.closest('#addopp')){if(db)db.collection('pipeline').add({order:Date.now(),name:'فرصة جديدة',client:'',value:null,margin:20,cash:30,stage:'فرصة',prob:10,month:12,team:[],owner:ME||null,rev:0,d:{},rv:{},ap:{},cm:[],log:[{t:Date.now(),u:ME||null,f:'صياغة الفرصة',a:null,b:'فرصة جديدة'}]}).then(r=>{if(r&&r.id)location.hash='#opp-'+r.id}).catch(()=>{$('#sync').textContent='تعذّر الإضافة'});return}
+  const oc=e.target.closest('[data-ocm]');if(oc){const t=$('#ocm');const x=(t&&t.value||'').trim();if(!x)return;const o=S.pipeline.find(y=>y.id===oc.dataset.ocm);if(!o)return;o.cm=[...(o.cm||[]),{t:Date.now(),u:ME||null,x}];write('pipeline',o.id,{cm:o.cm});t.value='';render();return}
+  const ro=e.target.closest('[data-oreopen]');if(ro){if(!ro.dataset.sure){ro.dataset.sure=1;ro.textContent='تأكيد إعادة الفتح';return}const o=S.pipeline.find(y=>y.id===ro.dataset.oreopen);if(!o)return;o.ap={};o.log=[...(o.log||[]),{t:Date.now(),u:ME||null,f:'إعادة فتح الفرصة بعد المصادقة',a:'مصادق',b:'مفتوحة'}].slice(-400);write('pipeline',o.id,{ap:{},log:o.log});render();return}
+  const dl=e.target.closest('[data-del]');if(dl){if(dl.dataset.sure){db&&db.collection('pipeline').doc(dl.dataset.del).delete()}else{dl.dataset.sure=1;dl.textContent='تأكيد الحذف'}return}
+  if(e.target.closest('#dlrep')){const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');const html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير مجلس الإدارة</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><style>'+css+'</style></head><body><div class="rep" style="margin:24px auto">'+reportBody().replace('<img src="logo.png" alt="شعار رصف" style="height:52px">','<b style="font-size:22px;color:#493833">RASF رصف</b>')+'</div></body></html>';
+    DL.save({filename:(LANG==='en'?'Rasf-board-report-Q':'تقرير-مجلس-الإدارة-رصف-الربع')+Math.ceil(m()/3)+'-2027.html',data:new Blob([thtml(html)],{type:'text/html'})}).catch(()=>{$('#sync').textContent='لم يكتمل التنزيل'});return}
+  const oy=e.target.closest('[data-oy]');if(oy){oyear=+oy.dataset.oy;render();return}
+  const c=e.target.closest('[data-copy]');if(c){const r=S.requests.find(x=>x.id===c.dataset.copy);if(!r)return;
+   const txt=`طلب بيانات خطة رصف 2027 — ${SECT[r.sec]||''}\nموعد التسليم: ${r.due||''}\n\n`+(r.items||[]).map((x,i)=>`${i+1}. ${x.t}`).join('\n');
+   navigator.clipboard.writeText(tall(txt)).then(()=>{c.textContent='نُسخ'},()=>{c.textContent='تعذّر النسخ'})}});
+$('#view').addEventListener('input',e=>{if(e.target.id==='what'){what=+e.target.value;$('#whatv').textContent=what+' أشهر'}});
+$('#view').addEventListener('change',e=>{if(e.target.id==='what')render()});
+window.addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const h=e.target.closest('[data-help]');const pop=$('#pop');
+  if(h){const H=HELP[h.dataset.help];if(!H)return;pop.innerHTML='<b>'+esc(H[0])+'</b>'+esc(H[1]);pop.hidden=false;const rc=h.getBoundingClientRect();const w=Math.min(300,innerWidth-24);
+    pop.style.top=(rc.bottom+scrollY+6)+'px';pop.style.left=Math.max(12,Math.min(innerWidth-w-12,rc.left+scrollX-w/2))+'px';e.stopPropagation();return}
+  if(!pop.hidden&&!e.target.closest('#pop'))pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#pop').hidden=true});
+$('#askf').addEventListener('click',()=>{renderAsk(false);try{$('#askd').showModal()}catch(_){$('#askd').setAttribute('open','')}$('#askq').focus()});
+$('#askc').addEventListener('click',()=>$('#askd').close());
+$('#askform').addEventListener('submit',e=>{e.preventDefault();const q=$('#askq').value.trim();if(!q)return;$('#askq').value='';ask(q)});
+function sigInit(){const c=document.getElementById('sigpad');if(!c||c.dataset.on)return;c.dataset.on=1;const x=c.getContext('2d');x.lineWidth=2.4;x.lineCap='round';x.strokeStyle='#1d2b6b';let d=false;
+  const pt=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]};
+  c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)});
+  c.addEventListener('pointermove',e=>{if(!d)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke();sigDirty=true});
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{d=false}))}
+new MutationObserver(()=>sigInit()).observe(document.getElementById('view'),{childList:true,subtree:true});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#sigclr')){const c=document.getElementById('sigpad');c.getContext('2d').clearRect(0,0,c.width,c.height);sigDirty=false;return}
+  const ok=e.target.closest('#sigok');if(ok){if(!sigDirty){$('#sync').textContent='ارسم توقيعك أولاً';return}const img=document.getElementById('sigpad').toDataURL('image/png');ok.disabled=true;
+    try{await db.doc('signs/'+ME).set({seat:ok.dataset.seat,at:new Date().toISOString(),img,hash:planHash()});sigDirty=false;$('#sync').textContent='تم التوقيع'}catch(_){$('#sync').textContent='تعذّر حفظ التوقيع';ok.disabled=false}return}
+  if(e.target.closest('#sigdel')){try{await db.doc('signs/'+ME).delete()}catch(_){}return}
+  if(e.target.closest('#dlsum')){const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');const body=document.querySelector('.rep').innerHTML.replace(/<canvas[\s\S]*?<\/canvas>/g,'').replace(/<button[\s\S]*?<\/button>/g,'');
+    const html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخص خطة رصف 2027–2029</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><style>'+css+'</style></head><body><div class="rep" style="margin:24px auto">'+body.replace(/<img src="logo.png"[^>]*>/,'<b style="font-size:22px;color:#493833">RASF رصف</b>')+'</div></body></html>';
+    DL.save({filename:LANG==='en'?'Rasf-plan-summary-2027-2029.html':'ملخص-خطة-رصف-2027-2029.html',data:new Blob([thtml(html)],{type:'text/html'})}).catch(()=>{$('#sync').textContent='لم يكتمل التنزيل'})}});
+const dlg=$('#pick');
+function pres(list){$('#pres').innerHTML=list.length?list.map(h=>`<button type="button" data-uid="${esc(h.id)}">${esc(h.name)}${h.guest?' (ضيف)':''}</button>`).join(''):'<p class="st">لا نتائج. يجب أن يكون الشخص عضواً في منظمتك أو مدعواً إلى اللوحة.</p>';}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-as]');if(a){if(!U){$('#sync').textContent='التكليف يتطلب تسجيل الدخول';return}const[c,id,f]=a.dataset.as.split('|');pickT={c,id,f};if(c==='approval'){$('#pickd').textContent='اربط المقعد بحساب العضو في منظمتك، فلا يوقّع عليه غيره.';$('#pq').value='';pres([]);try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}U.search('').then(pres);return}$('#pickd').textContent=f==='owner'?'المسؤول: شخص واحد يُحاسَب على النتيجة.':'المساهم: يشارك في التنفيذ، ويمكن إضافة أكثر من شخص.';$('#pq').value='';pres([]);try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}U.search('').then(pres);$('#pq').focus();return}
+  const u=e.target.closest('[data-un]');if(u){const[c,id,f,uid]=u.dataset.un.split('|');const o=S[c].find(x=>x.id===id);if(!o)return;if(f==='owner'){o.owner=null;write(c,id,{owner:null})}else{o.team=(o.team||[]).filter(x=>x!==uid);write(c,id,{team:o.team})}render();return}
+  const p=e.target.closest('[data-uid]');if(p&&pickT&&pickT.c==='approval'){const seats=(S.approval.seats||[]).map(x=>({...x}));seats[+pickT.f].uid=p.dataset.uid;S.approval.seats=seats;write('approval','plan',{seats});dlg.close();pickT=null;render();return}
+  if(p&&pickT){const uid=p.dataset.uid;const o=S[pickT.c].find(x=>x.id===pickT.id);if(o){if(pickT.f==='owner'){o.owner=uid;write(pickT.c,o.id,{owner:uid})}else{const t=[...new Set([...(o.team||[]),uid])].filter(x=>x!==o.owner);o.team=t;write(pickT.c,o.id,{team:t})}}dlg.close();pickT=null;render()}});
+$('#pq').addEventListener('input',e=>{U&&U.search(e.target.value).then(pres)});
+$('#pclose').addEventListener('click',()=>{dlg.close();pickT=null});
+
+/* ---------- data ---------- */
+(async()=>{const timer=setTimeout(()=>{$('#sync').textContent='تعذّر الوصول إلى البيانات حتى الآن'},10000);
+  claude.use('downloads').then(d=>{DL=d;later()});claude.use('sample').then(x=>{SMP=x;$('#askf').classList.toggle('hide',!x);later();if(LANG==='en'){tnode(document.body);tqueue()}});
+  db=await __dbw(claude.use('db'),'st_');
+  if(!db){clearTimeout(timer);$('#sync').textContent='البيانات غير متاحة في هذا العرض (سجّل الدخول)';canWrite=false;render();return}
+  try{const u=await claude.use('user');U=u;if(u){ME=await u.id();isOwner=(await u.isOwner?.())??false;if(u.can){const c=await u.can('data.write');if(c===false)canWrite=false}}}catch(e){}
+  const sort=(a,b)=>(a.order??0)-(b.order??0)||a.id.localeCompare(b.id);
+  ['kpis','projects','budget','objectives','risks','requests','plines','cash','bs','initiatives','pipeline','extras'].forEach(c=>db.collection(c).onSnapshot(s=>{
+    S[c]=s.docs.map(d=>({id:d.id,...d.data()})).sort(sort);if(!s.metadata.fromCache){clearTimeout(timer);$('#sync').textContent='متصل · التعديلات تُحفظ للجميع'}later()},
+    e=>{clearTimeout(timer);$('#sync').textContent='انقطع الاتصال بالبيانات'}));
+  db.doc('approval/plan').onSnapshot(d=>{S.approval=d.exists?{id:'plan',...d.data()}:null;later()},()=>{});
+  db.collection('signs').onSnapshot(q=>{S.signs=q.docs.map(d=>({id:d.id,...d.data()}));later()},()=>{});
+  db.doc('settings/main').onSnapshot(d=>{if(d.exists)S.settings={...S.settings,...d.data()};later()},()=>{});
+  if(LANG==='en')db.collection('i18n').onSnapshot(q=>{q.docs.forEach(d=>{const x=d.data();if(x&&x.a&&x.e&&!TR.has(x.a))TR.set(x.a,x.e)});I18N=true;tnode(document.body);tqueue()},()=>{I18N=true});
+})();
+render();if(LANG==='en')tnode(document.body);
+}
+</script>
+
+<script>
+document.addEventListener('click',async e=>{if(!e.target.closest('#gexp'))return;const m=document.getElementById('gexpm');m.textContent='جارٍ تجهيز الملف…';
+ try{const db=await __dbw(claude.use('db'),'st_');const C=['tasks','decisions','kpis','risks','sla','doa','members','det','settings','ifc','raci','omap','osod'];const out={source:'منصة الإستراتيجية المتكاملة',at:new Date().toISOString(),collections:{}};let n=0;
+ for(const c of C){out.collections[c]=await new Promise(res=>{let un=null;un=db.collection('g_'+c).onSnapshot(s=>{const d=s.docs.map(x=>({id:x.id,data:x.data()}));try{un&&un()}catch(_){}res(d)},()=>res([]))});n+=out.collections[c].length}
+ const dl=await claude.use('downloads');await dl.save({filename:'بيانات-الهيكلة-والحوكمة.json',data:new Blob([JSON.stringify(out)],{type:'application/json'})});m.textContent=`نُزّل الملف (${n} سجلاً). ارفعه الآن في منصة الهيكلة والحوكمة.`}catch(_){m.textContent='تعذّر تجهيز الملف. أعد المحاولة.'}});
+</script>
+</body>
+</html>

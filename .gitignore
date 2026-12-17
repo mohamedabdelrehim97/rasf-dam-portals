@@ -1,0 +1,4 @@
+*.sql.bak
+supabase/seed/
+.env
+.DS_Store
