@@ -80,27 +80,6 @@
     if (ev === 'SIGNED_OUT') { var x = document.getElementById('sb-logout'); if (x) x.remove(); }
   });
 
-  /* ---------- رئيس القطاع: المنصات الأخرى للعرض فقط ---------- */
-  function readOnlyMode() {
-    var apply = function () {
-      document.querySelectorAll('input,select,textarea').forEach(function (x) {
-        if (x.disabled || x.closest('#sb-login')) return;
-        if (x.type === 'search' || x.closest('[role=search]')) return;
-        x.disabled = true; x.title = 'للعرض فقط';
-      });
-      if (!document.getElementById('sb-ro')) {
-        var n = document.createElement('div');
-        n.id = 'sb-ro'; n.setAttribute('dir', 'rtl');
-        n.textContent = 'هذه المنصة للعرض فقط. تُدخل بيانات قطاعك من «طلب البيانات» في منصة الاستراتيجية.';
-        n.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147482000;background:#FAEFE5;color:#493833;text-align:center;padding:6px 12px;font:600 13px system-ui,Tahoma,sans-serif;border-bottom:1px solid #E1DAD2';
-        document.body.appendChild(n);
-        document.body.style.paddingTop = '30px';
-      }
-    };
-    var start = function () { apply(); new MutationObserver(function () { setTimeout(apply, 0); }).observe(document.body, { childList: true, subtree: true }); };
-    document.body ? start() : document.addEventListener('DOMContentLoaded', start);
-  }
-
   /* ---------- العضوية والصلاحيات ---------- */
   var meP = null;
   function me() {
@@ -113,7 +92,6 @@
         m.inPortal = (m.portals || []).indexOf(PORTAL) >= 0;
         window.__MYSEC = m.role === 'owner' ? null : (m.sector || null);
         window.__MYROLE = m.role;
-        if (window.__MYSEC && location.pathname.indexOf('/strat/') < 0) readOnlyMode();
         return m;
       });
     }
