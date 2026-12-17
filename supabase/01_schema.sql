@@ -276,3 +276,13 @@ alter policy docs_update on public.docs using (can_write(portal, collection, id)
   with check (can_write(portal, collection, id) and sector_ok(collection, data));
 alter policy docs_delete on public.docs using (can_write(portal, collection, id) and sector_ok(collection, data));
 -- ومشغّل إنشاء الحساب ينقل القطاع من الدعوة (انظر on_new_user)
+
+-- تشديد: رئيس القطاع لا يكتب إلا بيانات قطاعه في طلب البيانات، ولا شيء غيره في أي منصة
+create or replace function public.sector_ok(c text, d jsonb) returns boolean
+language sql stable set search_path = public as $$
+  select case
+    when my_sector() is null then true
+    when c in ('st_requests','st_kpis','st_extras') then d->>'sec' = my_sector()
+    when c = 'st_projects' then d->>'owner' = my_sector()
+    when c = 'st_budget' then d->>'ent' = my_sector()
+    else false end $$;
