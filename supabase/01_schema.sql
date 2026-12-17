@@ -253,3 +253,7 @@ end $$;
 revoke execute on function public.on_new_user(), public.keep_one_owner() from public, anon, authenticated;
 revoke execute on function public.set_member_access(text,text,text[],text) from public, anon;
 grant execute on function public.set_member_access(text,text,text[],text) to authenticated;
+
+-- الدوال على السيرفر (ai و manage-users) تقرأ العضوية بدور الخدمة
+grant usage on schema public to service_role;
+grant select, insert, update on public.members, public.member_invites to service_role;
