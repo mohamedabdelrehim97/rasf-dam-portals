@@ -90,7 +90,7 @@
         m.uid = s.user.id;
         m.email = s.user.email;
         m.inPortal = (m.portals || []).indexOf(PORTAL) >= 0;
-        window.__MYSEC = m.sector || null;
+        window.__MYSEC = m.role === 'owner' ? null : (m.sector || null);
         window.__MYROLE = m.role;
         return m;
       });

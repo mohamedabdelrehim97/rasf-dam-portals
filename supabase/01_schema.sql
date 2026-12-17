@@ -286,3 +286,14 @@ language sql stable set search_path = public as $$
     when c = 'st_projects' then d->>'owner' = my_sector()
     when c = 'st_budget' then d->>'ent' = my_sector()
     else false end $$;
+
+-- المالك لا يقيّده القطاع أبداً
+create or replace function public.sector_ok(c text, d jsonb) returns boolean
+language sql stable set search_path = public as $$
+  select case
+    when is_owner() then true
+    when my_sector() is null then true
+    when c in ('st_requests','st_kpis','st_extras') then d->>'sec' = my_sector()
+    when c = 'st_projects' then d->>'owner' = my_sector()
+    when c = 'st_budget' then d->>'ent' = my_sector()
+    else false end $$;
