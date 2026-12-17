@@ -94,7 +94,7 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
           <div><button class="btn">إضافة</button></div>
         </div>
         <div class="msg" id="addmsg"></div>
-        <p class="empty" style="margin:4px 0 0;font-size:12px">إن تركت كلمة المرور فارغة تُحفظ الصلاحية دعوةً، وتُطبَّق تلقائياً حين يُنشأ حسابه.</p>
+        <p class="empty" style="margin:4px 0 0;font-size:12px">يُنشأ الحساب فوراً ويدخل به الموظف بالبريد وكلمة المرور المؤقتة. إن تركت كلمة المرور فارغة تُحفظ الصلاحية دعوةً فقط.</p>
       </form>
       <h2>المستخدمون (${members.length})</h2>
       <div class="card" style="padding:0;overflow:auto"><table>
@@ -104,7 +104,7 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
           <td><input type="text" name="name" value="${esc(u.name)}"></td>
           <td>${roleSel('role',u.role)}</td>
           <td>${portalChips('p_'+u.user_id,u.portals||[])}</td>
-          <td><button class="btn ghost save">حفظ</button><span class="saved"></span></td></tr>`).join('')}</tbody></table></div>
+          <td style="white-space:nowrap"><button class="btn ghost save">حفظ</button> <button class="btn ghost pw" title="تعيين كلمة مرور جديدة">كلمة المرور</button><span class="saved"></span></td></tr>`).join('')}</tbody></table></div>
       <h2>دعوات بانتظار إنشاء الحساب (${invites.length})</h2>
       <div class="card">${invites.length?`<table><thead><tr><th>البريد</th><th>الدور</th><th>البوابات</th><th></th></tr></thead><tbody>${invites.map(x=>`<tr data-inv="${esc(x.email)}"><td class="email">${esc(x.email)}</td><td>${RN[x.role]}</td><td>${(x.portals||[]).map(p=>Object.fromEntries(PORTALS)[p]).join('، ')||'—'}</td><td><button class="btn ghost cancel">إلغاء الدعوة</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">لا توجد دعوات معلّقة.</p>'}</div>
       <h2>الأدوار</h2>
@@ -113,6 +113,7 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
 
     document.getElementById('add').onsubmit=addUser;
     app.querySelectorAll('.save').forEach(b=>b.onclick=()=>saveRow(b.closest('tr')));
+    app.querySelectorAll('.pw').forEach(b=>b.onclick=()=>resetPw(b.closest('tr')));
     app.querySelectorAll('.cancel').forEach(b=>b.onclick=async()=>{
       const e=b.closest('tr').dataset.inv; if(!confirm('إلغاء دعوة '+e+'؟'))return;
       const r=await sb.from('member_invites').delete().eq('email',e); if(r.error)alert(r.error.message); load();});
@@ -130,26 +131,43 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
     else s.textContent='حُفظ ✓';
   }
 
+  async function fn(body){
+    const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch(SB_CONFIG.url+'/functions/v1/manage-users',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SB_CONFIG.anonKey,'Authorization':'Bearer '+session.access_token},
+      body:JSON.stringify(body)});
+    let j={}; try{j=await r.json()}catch(e){}
+    if(!r.ok||j.error) throw new Error(j.error||('خطأ '+r.status));
+    return j;
+  }
+
   async function addUser(ev){
     ev.preventDefault();
-    const f=ev.target, m=document.getElementById('addmsg');
+    const f=ev.target, m=document.getElementById('addmsg'), b=f.querySelector('button');
     const email=f.email.value.trim().toLowerCase(), name=f.name.value.trim(), pw=f.pw.value, role=f.role.value;
     const portals=[...f.querySelectorAll('input[name=portals]:checked')].map(x=>x.value);
-    m.className='msg'; m.textContent='جارٍ الإضافة…';
-    const r=await sb.rpc('set_member_access',{p_email:email,p_role:role,p_portals:portals,p_name:name||null});
-    if(r.error){m.className='msg err';m.textContent='تعذّرت الإضافة: '+r.error.message;return}
-    if(r.data==='invited' && pw){
-      // ينشئ الحساب في عميل منفصل فلا تتأثر جلسة المالك
-      const tmp=window.supabase.createClient(SB_CONFIG.url,SB_CONFIG.anonKey,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'tmp-signup'}});
-      const s=await tmp.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:location.origin}});
-      if(s.error){m.className='msg err';m.textContent='حُفظت الدعوة، لكن تعذّر إنشاء الحساب: '+s.error.message;load();return}
-      m.className='msg ok';
-      m.textContent=s.data.session?'أُنشئ الحساب وطُبّقت الصلاحية. أعطه البريد وكلمة المرور المؤقتة.':'أُنشئ الحساب، وأُرسل إليه بريد تأكيد. بعد أن يؤكّده يدخل بالبريد وكلمة المرور المؤقتة.';
-    } else {
-      m.className='msg ok';
-      m.textContent=r.data==='updated'?'حُدّثت صلاحية المستخدم.':'حُفظت الدعوة، وتُطبَّق حين يُنشأ حسابه.';
-    }
-    f.reset(); load();
+    m.className='msg'; m.textContent='جارٍ الإضافة…'; b.disabled=true;
+    try{
+      if(pw){
+        await fn({action:'create',email,password:pw,name,role,portals});
+        m.className='msg ok'; m.textContent='أُنشئ الحساب. أعطِ '+email+' البريد وكلمة المرور المؤقتة ليدخل بهما الآن.';
+      }else{
+        const r=await sb.rpc('set_member_access',{p_email:email,p_role:role,p_portals:portals,p_name:name||null});
+        if(r.error) throw new Error(r.error.message);
+        m.className='msg ok'; m.textContent=r.data==='updated'?'حُدّثت صلاحية المستخدم.':'حُفظت الدعوة. أضف كلمة مرور لاحقاً لتنشئ حسابه.';
+      }
+      f.reset(); load();
+    }catch(e){ m.className='msg err'; m.textContent='تعذّرت الإضافة: '+e.message; }
+    b.disabled=false;
+  }
+
+  async function resetPw(tr){
+    const email=tr.dataset.email;
+    const pw=prompt('كلمة مرور جديدة لـ '+email+' (8 أحرف على الأقل):');
+    if(pw==null) return;
+    const s=tr.querySelector('.saved'); s.style.color=''; s.textContent='…';
+    try{ await fn({action:'reset',user_id:tr.dataset.id,password:pw}); s.textContent='غُيّرت كلمة المرور ✓'; }
+    catch(e){ s.style.color='var(--bad)'; s.textContent=e.message; }
   }
   load();
 })();
