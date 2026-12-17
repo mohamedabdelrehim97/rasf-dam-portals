@@ -31,7 +31,6 @@
       o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#faf8f5;display:flex;overflow:auto;align-items:center;justify-content:center;font-family:inherit';
       o.innerHTML =
         '<form style="background:#fff;border-radius:14px;padding:28px 26px;width:min(92vw,360px);border:1px solid #e6ddd3;box-shadow:0 10px 30px rgba(73,56,51,.08);display:flex;flex-direction:column;gap:12px">' +
-        '<div style="text-align:center;font-size:24px;font-weight:700;color:#493833;margin-bottom:4px">أهلاً بكم</div>' +
         '<b style="font-size:18px">تسجيل الدخول</b>' +
         '<input name="e" type="email" required placeholder="البريد الإلكتروني" autocomplete="username" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
         '<input name="p" type="password" required placeholder="كلمة المرور" autocomplete="current-password" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
