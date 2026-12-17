@@ -277,5 +277,5 @@ boot({cols:['companies','brands'],render});
 })();
 </script>
 
-</body>
+<script>(function(){async function add(){try{if(!window.__sb||document.getElementById('sb-users'))return;var s=(await window.__sb.auth.getSession()).data.session;if(!s)return;var r=await window.__sb.from('members').select('role').eq('user_id',s.user.id).maybeSingle();if(!r.data||r.data.role!=='owner'||document.getElementById('sb-users'))return;var a=document.createElement('a');a.id='sb-users';a.href='users/index.html';a.textContent='المستخدمون والصلاحيات';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:60;background:#493833;color:#fff;border-radius:999px;padding:9px 16px;font:600 13px system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)';document.body.appendChild(a)}catch(e){}}add();window.__sb&&window.__sb.auth.onAuthStateChange(function(e){if(e==='SIGNED_IN')setTimeout(add,300)})})();</script></body>
 </html>

@@ -197,3 +197,59 @@ revoke all on public.docs, public.members, public.docs_history from anon;
 revoke execute on function public.docs_touch(), public.on_new_user() from public, anon, authenticated;
 revoke execute on function public.my_role(text), public.is_owner() from public, anon;
 grant execute on function public.my_role(text), public.is_owner() to authenticated;
+
+-- ===== إدارة المستخدمين (دعوات، ومنع خلوّ البوابات من مالك، ومنح الصلاحية بالبريد) =====
+create table if not exists public.member_invites (
+  email text primary key,
+  role text not null check (role in ('owner','admin','member','viewer')),
+  portals text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+alter table public.member_invites enable row level security;
+create policy invites_owner on public.member_invites for all to authenticated using (public.is_owner()) with check (public.is_owner());
+grant select, insert, update, delete on public.member_invites to authenticated;
+revoke all on public.member_invites from anon;
+
+create or replace function public.on_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare inv member_invites;
+begin
+  select * into inv from member_invites where lower(email) = lower(new.email);
+  insert into public.members(user_id,email,name,role,portals)
+  values (new.id, new.email, split_part(new.email,'@',1), coalesce(inv.role,'viewer'), coalesce(inv.portals,'{}'::text[]))
+  on conflict (user_id) do nothing;
+  return new;
+end $$;
+
+create or replace function public.keep_one_owner() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if old.role = 'owner' and (new.role <> 'owner' or not (new.portals @> '{rasf,dam,arabat}')) then
+    if not exists (select 1 from members where role = 'owner' and user_id <> old.user_id) then
+      raise exception 'لا بد من بقاء مالك واحد على الأقل';
+    end if;
+  end if;
+  return new;
+end $$;
+create trigger trg_keep_one_owner before update on public.members for each row execute function public.keep_one_owner();
+
+create or replace function public.set_member_access(p_email text, p_role text, p_portals text[], p_name text default null)
+returns text language plpgsql security definer set search_path = public as $$
+declare uid uuid;
+begin
+  if not is_owner() then raise exception 'للمالك فقط'; end if;
+  if p_role not in ('owner','admin','member','viewer') then raise exception 'دور غير صحيح'; end if;
+  select id into uid from auth.users where lower(email) = lower(p_email);
+  if uid is null then
+    insert into member_invites(email, role, portals) values (lower(p_email), p_role, coalesce(p_portals,'{}'))
+    on conflict (email) do update set role = excluded.role, portals = excluded.portals;
+    return 'invited';
+  end if;
+  insert into members(user_id, email, name, role, portals)
+  values (uid, p_email, coalesce(nullif(p_name,''), split_part(p_email,'@',1)), p_role, coalesce(p_portals,'{}'))
+  on conflict (user_id) do update set role = excluded.role, portals = excluded.portals, name = coalesce(nullif(p_name,''), members.name);
+  return 'updated';
+end $$;
+revoke execute on function public.on_new_user(), public.keep_one_owner() from public, anon, authenticated;
+revoke execute on function public.set_member_access(text,text,text[],text) from public, anon;
+grant execute on function public.set_member_access(text,text,text[],text) to authenticated;

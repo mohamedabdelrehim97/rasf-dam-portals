@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستخدمون والصلاحيات · رصف للاستثمار</title>
+<script>window.SB_PORTAL="rasf"</script>
+<script src="../../config.js"></script>
+<script src="../../supabase.min.js"></script>
+<script src="../../supabase-adapter.js"></script>
+<style>
+:root{--main:#493833;--dark:#262320;--acc:#CDB49E;--soft:#FAEFE5;--line:#E1DAD2;--mute:#88807C;--bad:#a8382c;--good:#2f7a4f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--dark);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:26px;color:var(--main)}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+header img{height:52px}
+.back{display:flex;justify-content:flex-end}
+.back a{display:inline-flex;gap:6px;background:#fff;color:var(--main);border:1px solid #d9cfc5;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;text-decoration:none}
+h2{font-size:17px;color:var(--main);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:18px;background:var(--acc);border-radius:2px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.grid{display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.2fr 2fr auto;gap:10px;align-items:end}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+input[type=text],input[type=email],input[type=password],select{width:100%;padding:9px 10px;border:1px solid #d7cec5;border-radius:8px;font:inherit;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer;user-select:none;background:#fff}
+.chip input{margin:0;accent-color:var(--main)}
+.btn{border:0;border-radius:8px;background:var(--main);color:#fff;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--main);border:1px solid #d7cec5}
+.btn:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--dark);color:#fff;font-weight:600;padding:9px 10px;text-align:right;font-size:13px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:nth-child(even) td{background:var(--soft)}
+td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.you{font-size:11px;background:var(--acc);color:var(--dark);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.roles div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px}
+.roles b{display:block;color:var(--main);margin-bottom:2px}
+.msg{min-height:1.4em;font-size:13px;margin-top:8px}
+.msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+.deny{margin:60px auto;max-width:460px;text-align:center;color:var(--mute)}
+.saved{color:var(--good);font-size:12px;margin-inline-start:6px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.roles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="back"><a href="../index.html">→ العودة إلى البوابة</a></div>
+  <header>
+    <div><h1>المستخدمون والصلاحيات</h1><p>من يدخل البوابات، وبأي دور. هذه الصفحة للمُلّاك فقط.</p></div>
+    <img src="../logos/rasf_t.png" alt="رصف">
+  </header>
+  <main id="app"><p class="empty">جارٍ التحميل…</p></main>
+</div>
+<script>
+(async function(){
+  const PORTALS=[['rasf','رصف'],['dam','دام'],['arabat','العربات']];
+  const ROLES=[['owner','مالك','كل شيء، ويعتمد مصفوفة الصلاحيات والخطة، ويدير المستخدمين'],
+               ['admin','مشرف','يقرأ ويعدّل كل شيء عدا اعتماد المصفوفة والخطة'],
+               ['member','عضو','يقرأ ويعدّل، ولا يرى البنوك والرواتب، ولا يعدّل الشركات والإعدادات'],
+               ['viewer','مشاهد','قراءة فقط']];
+  const RN=Object.fromEntries(ROLES.map(r=>[r[0],r[1]]));
+  const app=document.getElementById('app');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  await claude.use('user');               // يُظهر شاشة الدخول إن لم يكن مسجّلاً
+  const sb=window.__sb;
+  const {data:{session}}=await sb.auth.getSession();
+  const meId=session.user.id;
+  const {data:me}=await sb.from('members').select('*').eq('user_id',meId).maybeSingle();
+  if(!me||me.role!=='owner'){app.innerHTML='<div class="deny"><h2 style="justify-content:center">هذه الصفحة للمُلّاك فقط</h2><p>اطلب من مالك البوابات تعديل صلاحيتك.</p></div>';return}
+
+  const portalChips=(name,sel)=>'<div class="chips">'+PORTALS.map(([k,l])=>`<label class="chip"><input type="checkbox" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}>${l}</label>`).join('')+'</div>';
+  const roleSel=(name,v)=>`<select name="${name}">`+ROLES.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('')+'</select>';
+
+  async function load(){
+    const [m,i]=await Promise.all([
+      sb.from('members').select('*').order('created_at'),
+      sb.from('member_invites').select('*').order('created_at')]);
+    const members=m.data||[], invites=(i.data||[]).filter(x=>!members.some(mm=>(mm.email||'').toLowerCase()===x.email.toLowerCase()));
+    app.innerHTML=`
+      <h2>إضافة مستخدم</h2>
+      <form class="card" id="add">
+        <div class="grid">
+          <div><label>البريد الإلكتروني</label><input type="email" name="email" required dir="ltr" placeholder="name@rasf.sa"></div>
+          <div><label>الاسم</label><input type="text" name="name" placeholder="اسم الموظف"></div>
+          <div><label>كلمة مرور مؤقتة</label><input type="password" name="pw" minlength="8" placeholder="8 أحرف على الأقل" autocomplete="new-password"></div>
+          <div><label>الدور</label>${roleSel('role','member')}</div>
+          <div><label>البوابات</label>${portalChips('portals',['rasf'])}</div>
+          <div><button class="btn">إضافة</button></div>
+        </div>
+        <div class="msg" id="addmsg"></div>
+        <p class="empty" style="margin:4px 0 0;font-size:12px">إن تركت كلمة المرور فارغة تُحفظ الصلاحية دعوةً، وتُطبَّق تلقائياً حين يُنشأ حسابه.</p>
+      </form>
+      <h2>المستخدمون (${members.length})</h2>
+      <div class="card" style="padding:0;overflow:auto"><table>
+        <thead><tr><th>البريد</th><th>الاسم</th><th>الدور</th><th>البوابات</th><th></th></tr></thead>
+        <tbody>${members.map(u=>`<tr data-id="${u.user_id}" data-email="${esc(u.email)}">
+          <td class="email">${esc(u.email)}${u.user_id===meId?'<span class="you">أنت</span>':''}</td>
+          <td><input type="text" name="name" value="${esc(u.name)}"></td>
+          <td>${roleSel('role',u.role)}</td>
+          <td>${portalChips('p_'+u.user_id,u.portals||[])}</td>
+          <td><button class="btn ghost save">حفظ</button><span class="saved"></span></td></tr>`).join('')}</tbody></table></div>
+      <h2>دعوات بانتظار إنشاء الحساب (${invites.length})</h2>
+      <div class="card">${invites.length?`<table><thead><tr><th>البريد</th><th>الدور</th><th>البوابات</th><th></th></tr></thead><tbody>${invites.map(x=>`<tr data-inv="${esc(x.email)}"><td class="email">${esc(x.email)}</td><td>${RN[x.role]}</td><td>${(x.portals||[]).map(p=>Object.fromEntries(PORTALS)[p]).join('، ')||'—'}</td><td><button class="btn ghost cancel">إلغاء الدعوة</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">لا توجد دعوات معلّقة.</p>'}</div>
+      <h2>الأدوار</h2>
+      <div class="roles">${ROLES.map(([k,l,d])=>`<div><b>${l}</b>${d}</div>`).join('')}</div>
+      <p class="empty" style="font-size:12px">لا يُحذف أي مستخدم من هنا. لإيقاف مستخدم أزل كل بواباته، فلا يرى شيئاً.</p>`;
+
+    document.getElementById('add').onsubmit=addUser;
+    app.querySelectorAll('.save').forEach(b=>b.onclick=()=>saveRow(b.closest('tr')));
+    app.querySelectorAll('.cancel').forEach(b=>b.onclick=async()=>{
+      const e=b.closest('tr').dataset.inv; if(!confirm('إلغاء دعوة '+e+'؟'))return;
+      const r=await sb.from('member_invites').delete().eq('email',e); if(r.error)alert(r.error.message); load();});
+  }
+
+  async function saveRow(tr){
+    const id=tr.dataset.id, s=tr.querySelector('.saved'), b=tr.querySelector('.save');
+    const role=tr.querySelector('select[name=role]').value;
+    const portals=[...tr.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+    const name=tr.querySelector('input[name=name]').value.trim();
+    b.disabled=true; s.textContent='…'; s.style.color='';
+    const r=await sb.from('members').update({role,portals,name}).eq('user_id',id);
+    b.disabled=false;
+    if(r.error){s.style.color='var(--bad)';s.textContent=r.error.message.includes('مالك')?'لا بد من بقاء مالك واحد':'تعذّر الحفظ';}
+    else s.textContent='حُفظ ✓';
+  }
+
+  async function addUser(ev){
+    ev.preventDefault();
+    const f=ev.target, m=document.getElementById('addmsg');
+    const email=f.email.value.trim().toLowerCase(), name=f.name.value.trim(), pw=f.pw.value, role=f.role.value;
+    const portals=[...f.querySelectorAll('input[name=portals]:checked')].map(x=>x.value);
+    m.className='msg'; m.textContent='جارٍ الإضافة…';
+    const r=await sb.rpc('set_member_access',{p_email:email,p_role:role,p_portals:portals,p_name:name||null});
+    if(r.error){m.className='msg err';m.textContent='تعذّرت الإضافة: '+r.error.message;return}
+    if(r.data==='invited' && pw){
+      // ينشئ الحساب في عميل منفصل فلا تتأثر جلسة المالك
+      const tmp=window.supabase.createClient(SB_CONFIG.url,SB_CONFIG.anonKey,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'tmp-signup'}});
+      const s=await tmp.auth.signUp({email,password:pw,options:{data:{name},emailRedirectTo:location.origin}});
+      if(s.error){m.className='msg err';m.textContent='حُفظت الدعوة، لكن تعذّر إنشاء الحساب: '+s.error.message;load();return}
+      m.className='msg ok';
+      m.textContent=s.data.session?'أُنشئ الحساب وطُبّقت الصلاحية. أعطه البريد وكلمة المرور المؤقتة.':'أُنشئ الحساب، وأُرسل إليه بريد تأكيد. بعد أن يؤكّده يدخل بالبريد وكلمة المرور المؤقتة.';
+    } else {
+      m.className='msg ok';
+      m.textContent=r.data==='updated'?'حُدّثت صلاحية المستخدم.':'حُفظت الدعوة، وتُطبَّق حين يُنشأ حسابه.';
+    }
+    f.reset(); load();
+  }
+  load();
+})();
+</script>
+</body>
+</html>
