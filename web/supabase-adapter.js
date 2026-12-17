@@ -256,6 +256,28 @@
     }
   };
 
+  /* ---------- الذكاء الاصطناعي عبر Claude API (دالة ai في Supabase) ---------- */
+  async function sample(input, opt) {
+    opt = opt || {};
+    var s = await session();
+    var r = await fetch(CFG.url + '/functions/v1/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CFG.anonKey, Authorization: 'Bearer ' + s.access_token },
+      body: JSON.stringify({ input: input, tier: opt.modelTier === 'complex' ? 'complex' : 'default' })
+    });
+    if (!r.ok) {
+      var e = {}; try { e = await r.json(); } catch (_) {}
+      throw new Error(e.error || ('تعذّر الاتصال بالذكاء الاصطناعي (' + r.status + ')'));
+    }
+    var rd = r.body.getReader(), dec = new TextDecoder(), text = '';
+    while (true) {
+      var c = await rd.read(); if (c.done) break;
+      text += dec.decode(c.value, { stream: true });
+      if (opt.onText) { try { opt.onText({ text: text }); } catch (_) {} }
+    }
+    return { text: text };
+  }
+
   window.claude = Object.freeze({
     use: async function (cap) {
       if (cap === 'db') {
@@ -266,7 +288,8 @@
       if (cap === 'user') { var mm = await me(); nameCache.__me = mm.name || mm.email; return user; }
       if (cap === 'assets') return assets;
       if (cap === 'downloads') return downloads;
-      return null; // mcp, sample وغيرها غير متاحة خارج Claude
+      if (cap === 'sample') { await session(); return sample; }
+      return null; // mcp غير متاح خارج Claude
     }
   });
 })();

@@ -185,7 +185,7 @@ return{toast,$,esc,pad,iso,today,MON,DOW,fd,fm,days,addM,addD,num,fmtN,money,uid
 
 (function(){
 const {esc,fd,fm,days,addM,addD,num,fmtN,money,uid,S,all,get,put,upd,del,pill,tile,table,fld,rows,files,picker,log,csv,boot,ready,route,nav,later,today,toast,settings,saveSettings,CO,co,coOpts,nm,names,MON}=K;
-const TASKS_URL='https://claude.ai/artifact/Xq88ouJ67P3FBFQR38na2Q';
+const TASKS_URL='../../arabat/tasks/index.html';
 const YR=()=>+today().slice(0,4);
 const opts=(A,v,ph)=>`${ph!==undefined?`<option value="">${ph||'—'}</option>`:''}${A.map(a=>Array.isArray(a)?`<option value="${esc(a[0])}" ${String(v)===String(a[0])?'selected':''}>${esc(a[1])}</option>`:`<option ${v===a?'selected':''}>${esc(a)}</option>`).join('')}`;
 const sub=(base,cur,T)=>`<nav class="subtabs noprint">${T.map(([k,n,c])=>`<a href="#${base}${k?'/'+k:''}" aria-current="${k===cur?'page':'false'}">${n}${c?` <span class="c">${c}</span>`:''}</a>`).join('')}</nav>`;
