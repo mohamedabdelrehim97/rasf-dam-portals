@@ -244,6 +244,15 @@
     if (cache[col]) { if (prev === undefined) cache[col].delete(id); else cache[col].set(id, prev); notify(col, id); }
     throw err;
   }
+  /* قاعدة البيانات تفحص صفّ الإدخال المقترح في doc_merge قبل الدمج، فنرسل معه حقول
+     ملكية القطاع الموجودة أصلاً (sec / owner / ent) بنفس قيمها حتى لا يُرفض حفظ رئيس القطاع */
+  function withKeys(prev, patch) {
+    var out = Object.assign({}, patch);
+    if (prev) ['sec', 'owner', 'ent'].forEach(function (k) {
+      if (!(k in out) && prev[k] !== undefined) out[k] = prev[k];
+    });
+    return out;
+  }
   function docRef(col, id) {
     return {
       id: id,
@@ -256,7 +265,7 @@
         var next = merge ? Object.assign({}, prev || {}, clone(data)) : clone(data);
         setLocal(col, id, next);
         var r = merge
-          ? await sb.rpc('doc_merge', { p_portal: PORTAL, p_collection: col, p_id: id, p_patch: data })
+          ? await sb.rpc('doc_merge', { p_portal: PORTAL, p_collection: col, p_id: id, p_patch: withKeys(prev, data) })
           : await sb.from('docs').upsert({ portal: PORTAL, collection: col, id: id, data: data });
         if (r.error) fail(col, id, prev, r.error);
       },
@@ -266,7 +275,7 @@
         var prev = cache[col].get(id);
         if (prev === undefined) throw new Error('No document to update: ' + col + '/' + id);
         setLocal(col, id, Object.assign({}, prev, clone(patch)));
-        var r = await sb.rpc('doc_merge', { p_portal: PORTAL, p_collection: col, p_id: id, p_patch: patch });
+        var r = await sb.rpc('doc_merge', { p_portal: PORTAL, p_collection: col, p_id: id, p_patch: withKeys(prev, patch) });
         if (r.error) fail(col, id, prev, r.error);
       },
       delete: async function () {
