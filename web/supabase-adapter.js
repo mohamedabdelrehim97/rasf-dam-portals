@@ -53,6 +53,33 @@
     return sessionP;
   }
 
+  /* ---------- زر تسجيل الخروج: يظهر في كل الصفحات بعد الدخول ---------- */
+  function logoutButton(sess) {
+    if (!sess || document.getElementById('sb-logout')) return;
+    var mount = function () {
+      if (document.getElementById('sb-logout')) return;
+      var b = document.createElement('button');
+      b.id = 'sb-logout'; b.type = 'button';
+      b.title = 'مسجّل باسم ' + (sess.user && sess.user.email || '');
+      b.textContent = 'تسجيل الخروج';
+      b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483000;background:#fff;color:#493833;border:1px solid #d9cfc5;border-radius:999px;padding:8px 14px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)';
+      b.onclick = async function () {
+        if (!confirm('تسجيل الخروج من البوابات؟')) return;
+        b.disabled = true; b.textContent = '…';
+        try { await sb.auth.signOut(); } catch (_) {}
+        try { sessionStorage.clear(); } catch (_) {}
+        location.reload();
+      };
+      document.body.appendChild(b);
+    };
+    document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
+  }
+  sb.auth.getSession().then(function (r) { logoutButton(r.data && r.data.session); });
+  sb.auth.onAuthStateChange(function (ev, sess) {
+    if (ev === 'SIGNED_IN') logoutButton(sess);
+    if (ev === 'SIGNED_OUT') { var x = document.getElementById('sb-logout'); if (x) x.remove(); }
+  });
+
   /* ---------- العضوية والصلاحيات ---------- */
   var meP = null;
   function me() {
