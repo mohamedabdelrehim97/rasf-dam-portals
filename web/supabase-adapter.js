@@ -257,59 +257,8 @@
   };
 
   /* ---------- الذكاء الاصطناعي ----------
-   * الوضع الافتراضي (aiMode: 'claude'): يفتح Claude الخاص بالمستخدم والطلب جاهز،
-   * ثم يلصق المستخدم الرد في المنصة فتكمل عملها به.
-   * الوضع 'api': عبر دالة ai في Supabase ومفتاح Claude API.
+   * عبر دالة ai في Supabase ومفتاح Claude API المحفوظ في أسرارها.
    */
-  function promptText(input) {
-    if (typeof input === 'string') return input;
-    if (!Array.isArray(input)) return String(input || '');
-    var txt = function (c) { return typeof c === 'string' ? c : (Array.isArray(c) ? c.map(function (x) { return x && x.text || ''; }).join('\n') : ''); };
-    if (input.length === 1) return txt(input[0].content);
-    var prev = input.slice(0, -1).map(function (m) { return (m.role === 'assistant' ? 'المساعد: ' : 'المستخدم: ') + txt(m.content); }).join('\n\n');
-    return 'سياق المحادثة السابقة:\n' + prev + '\n\nالطلب الحالي:\n' + txt(input[input.length - 1].content);
-  }
-  function sampleViaClaude(input, opt) {
-    var text = promptText(input);
-    return new Promise(function (resolve, reject) {
-      var o = document.createElement('div');
-      o.setAttribute('dir', 'rtl');
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(20,18,16,.6);display:flex;align-items:center;justify-content:center;font-family:inherit';
-      var B = 'padding:10px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;';
-      o.innerHTML =
-        '<div style="background:#fff;border-radius:14px;padding:22px;width:min(94vw,560px);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px">' +
-        '<b style="font-size:17px;color:#493833">الإجابة من Claude</b>' +
-        '<div style="font-size:14px;color:#55504c;line-height:1.7">1. اضغط «افتح Claude»، فيُفتح Claude بحسابك والطلب منسوخ وجاهز.<br>2. إن لم يظهر الطلب في خانة الكتابة الصقه (Ctrl+V) وأرسله.<br>3. انسخ رد Claude والصقه في الخانة أدناه، ثم اضغط «استخدم الرد».</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="op" style="' + B + 'border:0;background:#493833;color:#fff">افتح Claude</button>' +
-        '<button class="cp" style="' + B + 'border:1px solid #d7cec5;background:#fff;color:#493833">نسخ الطلب</button><small class="st" style="align-self:center;color:#2f7a4f"></small></div>' +
-        '<textarea class="ans" rows="9" placeholder="الصق رد Claude هنا" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;resize:vertical"></textarea>' +
-        '<div style="display:flex;gap:8px;justify-content:flex-start"><button class="ok" style="' + B + 'border:0;background:#493833;color:#fff">استخدم الرد</button>' +
-        '<button class="no" style="' + B + 'border:1px solid #d7cec5;background:#fff;color:#493833">إلغاء</button></div></div>';
-      document.body.appendChild(o);
-      var st = o.querySelector('.st');
-      function copy() {
-        var done = function () { st.textContent = 'نُسخ الطلب ✓'; };
-        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(done, fallback);
-        fallback();
-        function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (_) {} t.remove(); }
-      }
-      o.querySelector('.cp').onclick = copy;
-      o.querySelector('.op').onclick = function () {
-        copy();
-        var url = 'https://claude.ai/new' + (text.length <= 6000 ? '?q=' + encodeURIComponent(text) : '');
-        window.open(url, '_blank', 'noopener');
-        o.querySelector('.ans').focus();
-      };
-      o.querySelector('.no').onclick = function () { o.remove(); reject(new Error('أُلغي الطلب')); };
-      o.querySelector('.ok').onclick = function () {
-        var a = o.querySelector('.ans').value.trim();
-        if (!a) { st.style.color = '#a8382c'; st.textContent = 'الصق رد Claude أولاً'; return; }
-        o.remove();
-        if (opt && opt.onText) { try { opt.onText({ text: a }); } catch (_) {} }
-        resolve({ text: a });
-      };
-    });
-  }
   async function sampleViaApi(input, opt) {
     opt = opt || {};
     var s = await session();
@@ -331,7 +280,7 @@
     return { text: text };
   }
   function sample(input, opt) {
-    return CFG.aiMode === 'api' ? sampleViaApi(input, opt) : sampleViaClaude(input, opt);
+    return sampleViaApi(input, opt);
   }
 
   window.claude = Object.freeze({
