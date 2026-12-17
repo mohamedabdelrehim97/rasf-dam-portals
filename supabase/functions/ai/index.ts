@@ -52,6 +52,7 @@ Deno.serve(async (req) => {
   });
   if (!up.ok || !up.body) {
     const t = await up.text().catch(() => "");
+    console.error("anthropic_error", up.status, cfg.model, t.slice(0, 500));
     return err("تعذّر الاتصال بـ Claude: " + up.status + " " + t.slice(0, 300), 502);
   }
 

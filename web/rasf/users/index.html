@@ -22,7 +22,7 @@ header img{height:52px}
 h2{font-size:17px;color:var(--main);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
 h2:before{content:"";width:4px;height:18px;background:var(--acc);border-radius:2px}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
-.grid{display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.2fr 2fr auto;gap:10px;align-items:end}
+.grid{display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.1fr 1.8fr 1.6fr auto;gap:10px;align-items:end}
 label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 input[type=text],input[type=email],input[type=password],select{width:100%;padding:9px 10px;border:1px solid #d7cec5;border-radius:8px;font:inherit;background:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -64,7 +64,11 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
                ['admin','مشرف','يقرأ ويعدّل كل شيء عدا اعتماد المصفوفة والخطة'],
                ['member','عضو','يقرأ ويعدّل، ولا يرى البنوك والرواتب، ولا يعدّل الشركات والإعدادات'],
                ['viewer','مشاهد','قراءة فقط']];
+  // رئيس القطاع: في طلب البيانات بالاستراتيجية لا يرى ولا يعدّل إلا قطاعه
   const RN=Object.fromEntries(ROLES.map(r=>[r[0],r[1]]));
+  const SECTS=[['','— بلا قطاع —'],['fin','قطاع المالية'],['com','القطاع التجاري'],['bd','قطاع تطوير الأعمال'],['ops','قطاع المشاريع'],['opr','قطاع العمليات'],['str','قطاع الاستراتيجية والتحول'],['corp','قطاع الشؤون المؤسسية'],['sht','شاطبة للمقاولات']];
+  const SN=Object.fromEntries(SECTS);
+  const secSel=(name,v)=>`<select name="${name}">`+SECTS.map(([k,l])=>`<option value="${k}" ${k===(v||'')?'selected':''}>${l}</option>`).join('')+'</select>';
   const app=document.getElementById('app');
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   await claude.use('user');               // يُظهر شاشة الدخول إن لم يكن مسجّلاً
@@ -91,6 +95,7 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
           <div><label>كلمة مرور مؤقتة</label><input type="password" name="pw" minlength="8" placeholder="8 أحرف على الأقل" autocomplete="new-password"></div>
           <div><label>الدور</label>${roleSel('role','member')}</div>
           <div><label>البوابات</label>${portalChips('portals',['rasf'])}</div>
+          <div><label>رئيس قطاع (طلب البيانات)</label>${secSel('sector','')}</div>
           <div><button class="btn">إضافة</button></div>
         </div>
         <div class="msg" id="addmsg"></div>
@@ -98,15 +103,16 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
       </form>
       <h2>المستخدمون (${members.length})</h2>
       <div class="card" style="padding:0;overflow:auto"><table>
-        <thead><tr><th>البريد</th><th>الاسم</th><th>الدور</th><th>البوابات</th><th></th></tr></thead>
+        <thead><tr><th>البريد</th><th>الاسم</th><th>الدور</th><th>البوابات</th><th>رئيس قطاع</th><th></th></tr></thead>
         <tbody>${members.map(u=>`<tr data-id="${u.user_id}" data-email="${esc(u.email)}">
           <td class="email">${esc(u.email)}${u.user_id===meId?'<span class="you">أنت</span>':''}</td>
           <td><input type="text" name="name" value="${esc(u.name)}"></td>
           <td>${roleSel('role',u.role)}</td>
           <td>${portalChips('p_'+u.user_id,u.portals||[])}</td>
+          <td>${secSel('sector',u.sector)}</td>
           <td style="white-space:nowrap"><button class="btn ghost save">حفظ</button> <button class="btn ghost pw" title="تعيين كلمة مرور جديدة">كلمة المرور</button><span class="saved"></span></td></tr>`).join('')}</tbody></table></div>
       <h2>دعوات بانتظار إنشاء الحساب (${invites.length})</h2>
-      <div class="card">${invites.length?`<table><thead><tr><th>البريد</th><th>الدور</th><th>البوابات</th><th></th></tr></thead><tbody>${invites.map(x=>`<tr data-inv="${esc(x.email)}"><td class="email">${esc(x.email)}</td><td>${RN[x.role]}</td><td>${(x.portals||[]).map(p=>Object.fromEntries(PORTALS)[p]).join('، ')||'—'}</td><td><button class="btn ghost cancel">إلغاء الدعوة</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">لا توجد دعوات معلّقة.</p>'}</div>
+      <div class="card">${invites.length?`<table><thead><tr><th>البريد</th><th>الدور</th><th>البوابات</th><th>القطاع</th><th></th></tr></thead><tbody>${invites.map(x=>`<tr data-inv="${esc(x.email)}"><td class="email">${esc(x.email)}</td><td>${RN[x.role]}</td><td>${(x.portals||[]).map(p=>Object.fromEntries(PORTALS)[p]).join('، ')||'—'}</td><td>${x.sector?SN[x.sector]:'—'}</td><td><button class="btn ghost cancel">إلغاء الدعوة</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">لا توجد دعوات معلّقة.</p>'}</div>
       <h2>الأدوار</h2>
       <div class="roles">${ROLES.map(([k,l,d])=>`<div><b>${l}</b>${d}</div>`).join('')}</div>
       <p class="empty" style="font-size:12px">لا يُحذف أي مستخدم من هنا. لإيقاف مستخدم أزل كل بواباته، فلا يرى شيئاً.</p>`;
@@ -124,8 +130,9 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
     const role=tr.querySelector('select[name=role]').value;
     const portals=[...tr.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
     const name=tr.querySelector('input[name=name]').value.trim();
+    const sector=tr.querySelector('select[name=sector]').value||null;
     b.disabled=true; s.textContent='…'; s.style.color='';
-    const r=await sb.from('members').update({role,portals,name}).eq('user_id',id);
+    const r=await sb.from('members').update({role,portals,name,sector}).eq('user_id',id);
     b.disabled=false;
     if(r.error){s.style.color='var(--bad)';s.textContent=r.error.message.includes('مالك')?'لا بد من بقاء مالك واحد':'تعذّر الحفظ';}
     else s.textContent='حُفظ ✓';
@@ -146,14 +153,17 @@ td.email{direction:ltr;text-align:right;font-family:ui-monospace,Menlo,monospace
     const f=ev.target, m=document.getElementById('addmsg'), b=f.querySelector('button');
     const email=f.email.value.trim().toLowerCase(), name=f.name.value.trim(), pw=f.pw.value, role=f.role.value;
     const portals=[...f.querySelectorAll('input[name=portals]:checked')].map(x=>x.value);
+    const sector=f.sector.value||null;
     m.className='msg'; m.textContent='جارٍ الإضافة…'; b.disabled=true;
     try{
       if(pw){
-        await fn({action:'create',email,password:pw,name,role,portals});
+        await fn({action:'create',email,password:pw,name,role,portals,sector});
         m.className='msg ok'; m.textContent='أُنشئ الحساب. أعطِ '+email+' البريد وكلمة المرور المؤقتة ليدخل بهما الآن.';
       }else{
         const r=await sb.rpc('set_member_access',{p_email:email,p_role:role,p_portals:portals,p_name:name||null});
         if(r.error) throw new Error(r.error.message);
+        if(r.data==='invited') await sb.from('member_invites').update({sector}).eq('email',email);
+        else await sb.from('members').update({sector}).eq('email',email);
         m.className='msg ok'; m.textContent=r.data==='updated'?'حُدّثت صلاحية المستخدم.':'حُفظت الدعوة. أضف كلمة مرور لاحقاً لتنشئ حسابه.';
       }
       f.reset(); load();

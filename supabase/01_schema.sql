@@ -257,3 +257,22 @@ grant execute on function public.set_member_access(text,text,text[],text) to aut
 -- الدوال على السيرفر (ai و manage-users) تقرأ العضوية بدور الخدمة
 grant usage on schema public to service_role;
 grant select, insert, update on public.members, public.member_invites to service_role;
+
+-- ===== رؤساء القطاعات: يكتب كل رئيس قطاع في بيانات الاستراتيجية الخاصة بقطاعه فقط =====
+alter table public.members add column if not exists sector text;
+alter table public.member_invites add column if not exists sector text;
+create or replace function public.my_sector() returns text
+language sql stable security definer set search_path = public as $$ select sector from members where user_id = auth.uid() $$;
+create or replace function public.sector_ok(c text, d jsonb) returns boolean
+language sql stable set search_path = public as $$
+  select case
+    when my_sector() is null then true
+    when c not like 'st\_%' then true
+    when c in ('st_requests','st_kpis') then d->>'sec' = my_sector()
+    when c in ('st_projects','st_risks') then d->>'owner' = my_sector()
+    else false end $$;
+alter policy docs_insert on public.docs with check (can_write(portal, collection, id) and sector_ok(collection, data));
+alter policy docs_update on public.docs using (can_write(portal, collection, id) and sector_ok(collection, data))
+  with check (can_write(portal, collection, id) and sector_ok(collection, data));
+alter policy docs_delete on public.docs using (can_write(portal, collection, id) and sector_ok(collection, data));
+-- ومشغّل إنشاء الحساب ينقل القطاع من الدعوة (انظر on_new_user)

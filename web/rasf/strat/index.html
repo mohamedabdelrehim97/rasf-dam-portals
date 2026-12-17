@@ -892,8 +892,8 @@ async function ask(q){if(!SMP)return;ASKH.push({role:'user',content:q});renderAs
   try{const r=await SMP(msgs,{modelTier:'default',onText:({text})=>{ASKH[ASKH.length-1].content=text;renderAsk(true)}});ASKH[ASKH.length-1].content=r.text}catch(e){ASKH[ASKH.length-1].content=e&&e.code==='not_granted'?'المساعد غير متاح في هذا العرض.':'تعذّر الرد الآن، حاول بعد قليل.'}
   renderAsk(false)}
 function renderAsk(busy){const b=document.getElementById('askb');if(!b)return;b.innerHTML=ASKH.length?ASKH.map(x=>`<div class="msg ${x.role==='user'?'me':''}">${esc(x.content||'…')}</div>`).join(''):'<p class="st">أمثلة: لماذا مؤشري أحمر؟ ما معنى فجوة التقدير؟ كم بقي من فجوة 2028؟ أي المشاريع تؤخر الربح؟</p>';b.scrollTop=b.scrollHeight;document.getElementById('asks').disabled=!!busy}
-function vSector(){const sc=sector;
- const chips=`<div class="chips" role="group" aria-label="القطاع">${Object.entries(SECT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${sc===k}">${v}</button>`).join('')}</div>`;
+function vSector(){const MY=window.__MYSEC&&SECT[window.__MYSEC]?window.__MYSEC:null;const sc=MY||sector;
+ const chips=MY?`<div class="sub" style="margin-top:6px">صلاحيتك على <b>${esc(SECT[MY])}</b> فقط.</div>`:`<div class="chips" role="group" aria-label="القطاع">${Object.entries(SECT).map(([k,v])=>`<button data-s="${k}" aria-pressed="${sc===k}">${v}</button>`).join('')}</div>`;
  if(sc==='all'||!SECT[sc])return`<section class="card"><h2>طلب البيانات</h2><p class="sub">اختر قطاعك، فتظهر لك كل البيانات والخانات المطلوبة منه في صفحة واحدة، مرتبة بالأولوية.</p>${chips}</section>`;
  const KW={fin:['المالي','المالية','علاقات المستثمرين','الخزينة'],com:['التجاري','التسويق'],bd:['تطوير الأعمال','المسار الرشيق'],ops:['المشاريع والعمليات','قطاع المشاريع'],opr:['قطاع العمليات','المشتريات','المرافق','الرشيقة','الإجراءات الحكومية'],str:['الاستراتيجية','تقنية'],corp:['الشؤون المؤسسية','التطوير التنظيمي','الموارد البشرية'],board:['لجنة','المجلس','الرئيس التنفيذي'],sht:['شاطبة']};
  const ks=S.kpis.filter(k=>k.sec===sc);const rq=S.requests.find(r=>r.sec===sc);const it=rq?(rq.items||[]):[];

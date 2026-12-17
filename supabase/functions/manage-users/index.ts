@@ -11,6 +11,7 @@ const cors = {
 };
 const ROLES = ["owner", "admin", "member", "viewer"];
 const PORTALS = ["rasf", "dam", "arabat"];
+const SECTORS = ["fin", "com", "bd", "ops", "opr", "str", "corp", "sht"];
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -37,12 +38,13 @@ Deno.serve(async (req) => {
     const name = String(body.name || "").trim();
     const role = String(body.role || "member");
     const portals = (Array.isArray(body.portals) ? body.portals : []).map(String).filter((p) => PORTALS.includes(p));
+    const sector = SECTORS.includes(String(body.sector || "")) ? String(body.sector) : null;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "البريد غير صحيح" }, 400);
     if (password.length < 8) return json({ error: "كلمة المرور 8 أحرف على الأقل" }, 400);
     if (!ROLES.includes(role)) return json({ error: "دور غير صحيح" }, 400);
 
     // تُحفظ الصلاحية أولاً، فيطبّقها مشغّل إنشاء الحساب تلقائياً
-    const inv = await admin.from("member_invites").upsert({ email, role, portals }, { onConflict: "email" });
+    const inv = await admin.from("member_invites").upsert({ email, role, portals, sector }, { onConflict: "email" });
     if (inv.error) return json({ error: inv.error.message }, 500);
 
     const { data, error } = await admin.auth.admin.createUser({
@@ -54,7 +56,7 @@ Deno.serve(async (req) => {
     }
     const uid = data.user!.id;
     await admin.from("members").upsert(
-      { user_id: uid, email, name: name || email.split("@")[0], role, portals },
+      { user_id: uid, email, name: name || email.split("@")[0], role, portals, sector },
       { onConflict: "user_id" },
     );
     return json({ ok: true, user_id: uid });
