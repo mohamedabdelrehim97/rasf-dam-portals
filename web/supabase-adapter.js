@@ -28,15 +28,15 @@
       var o = document.createElement('div');
       o.id = 'sb-login';
       o.setAttribute('dir', 'rtl');
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(20,18,16,.72);display:flex;align-items:center;justify-content:center;font-family:inherit';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#faf8f5;display:flex;overflow:auto;align-items:center;justify-content:center;font-family:inherit';
       o.innerHTML =
-        '<form style="background:#fff;border-radius:14px;padding:28px 26px;width:min(92vw,360px);box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px">' +
+        '<form style="background:#fff;border-radius:14px;padding:28px 26px;width:min(92vw,360px);border:1px solid #e6ddd3;box-shadow:0 10px 30px rgba(73,56,51,.08);display:flex;flex-direction:column;gap:12px">' +
         '<b style="font-size:18px">تسجيل الدخول</b>' +
         '<input name="e" type="email" required placeholder="البريد الإلكتروني" autocomplete="username" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
         '<input name="p" type="password" required placeholder="كلمة المرور" autocomplete="current-password" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
         '<button style="padding:11px;border:0;border-radius:8px;background:#5b4a3b;color:#fff;font:inherit;cursor:pointer">دخول</button>' +
         '<small class="m" style="color:#a33;min-height:1em"></small></form>';
-      function mount() { document.body.appendChild(o); o.querySelector('input').focus(); }
+      function mount() { document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; o.querySelector('input').focus(); }
       document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
       o.querySelector('form').addEventListener('submit', async function (ev) {
         ev.preventDefault();
@@ -45,6 +45,7 @@
         var r = await sb.auth.signInWithPassword({ email: f.e.value.trim(), password: f.p.value });
         if (r.error) { m.textContent = 'تعذّر الدخول: ' + r.error.message; return; }
         o.remove();
+        document.documentElement.style.overflow = '';
         resolve(r.data.session);
       });
     });
