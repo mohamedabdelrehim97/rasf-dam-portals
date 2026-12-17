@@ -348,7 +348,7 @@ window.RASF_EN=String.raw`
 التقدم == Progress
 أُنجز == Done
 مهامي == My tasks
-لا تظهر مهامك لأن هويتك غير متاحة في هذا العرض. افتح اللوحة من claude.ai وأنت مسجّل الدخول. == Your tasks are not shown because your identity is not available in this view. Open the dashboard from claude.ai while signed in.
+لا تظهر مهامك لأن هويتك غير متاحة. سجّل الدخول ثم أعد فتح اللوحة. == Your tasks are not shown because your identity is not available in this view. Sign in, then reopen the dashboard.
 مسؤول == Owner
 مساهم == Contributor
 لم تُكلَّف بعد بأي هدف أو مؤشر أو مبادرة. يكلّفك المسؤول من زر «+ المسؤول» أو «+ مساهم» في الأقسام. == You have not been assigned any objective, KPI or initiative yet. Assignments are made with the "+ Owner" or "+ Contributor" buttons in each section.

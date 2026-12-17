@@ -644,7 +644,7 @@ function vInitiatives(){const O=S.objectives;
      <div class="hbar" style="margin:8px 0"><i style="width:${pr*100}%"></i></div><div class="st">التقدم ${Math.round(pr*100)}%</div>
      <div style="margin:8px 0">${who('initiatives',i,i.role)}</div>
      <ul class="req">${(i.ms||[]).map((x,k)=>`<li class="msr"><input type="checkbox" data-c="initiatives" data-id="${esc(i.id)}" data-f="ms.${k}.done" data-t="b" ${x.done?'checked':''} aria-label="أُنجز"><div style="${x.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(x.t)}</div>${inp('initiatives',i.id,'ms.'+k+'.due',x.due,{t:'s',l:'الموعد'})}</li>`).join('')}</ul></div>`}).join('')}</div></section>`}).join('')}
-function vMine(){if(!ME)return'<section class="card"><h2>مهامي</h2><p class="sub">لا تظهر مهامك لأن هويتك غير متاحة في هذا العرض. افتح اللوحة من claude.ai وأنت مسجّل الدخول.</p></section>';
+function vMine(){if(!ME)return'<section class="card"><h2>مهامي</h2><p class="sub">لا تظهر مهامك لأن هويتك غير متاحة. سجّل الدخول ثم أعد فتح اللوحة.</p></section>';
   const O=S.objectives.filter(mineOf),K=S.kpis.filter(mineOf),I=S.initiatives.filter(mineOf),Q=S.requests.filter(mineOf);
   const role=o=>o.owner===ME?'<span class="pill s-good">مسؤول</span>':'<span class="pill s-na">مساهم</span>';
   const need=K.filter(k=>{const a=katt(k);return a!==null&&a<.95&&!(k.reason&&k.action)}).length;
