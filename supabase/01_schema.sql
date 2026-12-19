@@ -297,3 +297,10 @@ language sql stable set search_path = public as $$
     when c = 'st_projects' then d->>'owner' = my_sector()
     when c = 'st_budget' then d->>'ent' = my_sector()
     else false end $$;
+
+-- واجهة البوابات: hm_settings (التطلع والرسالة) و hm_ann (الإعلانات) للمالك والمشرف فقط
+create or replace function public.coll_admin_write(c text) returns boolean
+language sql immutable set search_path to 'public' as $$
+  select c in ('companies','brands') or c like '%\_companies' or c like '%\_settings'
+      or c like 'bk\_%' or c in ('ca_pay','ca_wf') or c like 'hm\_%'
+$$;

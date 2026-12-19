@@ -391,6 +391,33 @@
     return sampleViaApi(input, opt);
   }
 
+  /* ---------- المتصلون الآن: حضور لحظي عبر كل البوابات ---------- */
+  window.__sbMe = me;
+  var online = null;
+  function startPresence() {
+    if (online) return;
+    me().then(function (m) {
+      if (online || !m || m.role === 'none') return;
+      online = sb.channel('online-all', { config: { presence: { key: m.uid } } });
+      var push = function () {
+        var st = online.presenceState(), L = [];
+        Object.keys(st).forEach(function (k) {
+          var a = st[k]; if (!a || !a.length) return;
+          var x = a[a.length - 1], ps = [];
+          a.forEach(function (y) { if (y.p && ps.indexOf(y.p) < 0) ps.push(y.p); });
+          L.push({ uid: k, n: x.n, e: x.e, ps: ps, pg: x.pg, t: x.t });
+        });
+        window.__ONLINE = L;
+        window.dispatchEvent(new CustomEvent('sb-online', { detail: L }));
+      };
+      online.on('presence', { event: 'sync' }, push).subscribe(function (s) {
+        if (s === 'SUBSCRIBED') online.track({ n: m.name || m.email, e: m.email, p: PORTAL, pg: document.title, t: Date.now() });
+      });
+    }).catch(function () {});
+  }
+  sb.auth.getSession().then(function (r) { if (r.data && r.data.session) startPresence(); });
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN') setTimeout(startPresence, 200); });
+
   window.claude = Object.freeze({
     use: async function (cap) {
       if (cap === 'db') {

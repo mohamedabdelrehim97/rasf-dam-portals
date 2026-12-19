@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>window.SB_PORTAL="rasf"</script><script src="../config.js?v=nowelcome1"></script><script src="../supabase.min.js?v=nowelcome1"></script><script src="../supabase-adapter.js?v=nowelcome1"></script>
+<head><script>window.SB_PORTAL="rasf"</script><script src="../config.js?v=hub1"></script><script src="../supabase.min.js?v=hub1"></script><script src="../supabase-adapter.js?v=hub1"></script><script src="../home-hub.js?v=hub1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رصف للاستثمار · البوابة</title>
@@ -236,7 +236,7 @@ function node(c,lvl){const k=kids(c.id);const br=brandsOf(c.id);
  return`<li><a class="node ${lvl===0?'top':k.length?'mid':''}" href="#c/${esc(c.id)}">${logoHTML(logoOf(c),lvl===0?72:56,lvl===0?52:42,cname(c))}<span style="min-width:0"><b>${esc(cname(c))}</b>${c.pending?' '+pill('بانتظار البيانات','warn'):''}<div class="st">${esc(c.sector||'')}${k.length?` · ${k.length} ${k.length>2?'شركات':'شركة'} تابعة`:''}</div>${br.length?`<div class="bd">${br.map(b=>`<span class="bchip">${esc(b.name)}</span>`).join('')}</div>`:''}</span></a>${k.length?`<ul>${k.map(x=>node(x,lvl+1)).join('')}</ul>`:''}</li>`}
 function treeCard(r,title){return`<section class="card"><h2>${title}</h2>${r.id?`<ul class="tree">${node(r,0)}</ul>`:'<p class="st">لا بيانات.</p>'}</section>`}
 function vHome(){const d=ROOT();const n=C().length-1;
- return`<section class="hero2" style="grid-template-columns:1fr"><a class="hcard" href="#c/${esc(d.id||'')}"><span class="lg"><img src="${esc(G.logo)}" alt="${esc(G.name)}"></span><h2>${esc(G.name)}</h2><p>${esc(G.about)}</p><span class="st">${n} ${n>2?'شركات تابعة':'شركة تابعة'} ←</span></a></section>
+ return`${window.HUB?HUB.html():''}<section class="hero2" style="grid-template-columns:1fr"><a class="hcard" href="#c/${esc(d.id||'')}"><span class="lg"><img src="${esc(G.logo)}" alt="${esc(G.name)}"></span><h2>${esc(G.name)}</h2><p>${esc(G.about)}</p><span class="st">${n} ${n>2?'شركات تابعة':'شركة تابعة'} ←</span></a></section>
  <section class="card"><div class="grid g4">${tile('الشركات',C().filter(c=>!c.pending).length,'','#companies')}${tile('العلامات التجارية',B().length,'','#companies')}${tile('منصات العمل',PL.length,'','#platforms')}${tile('سجلات تنتهي خلال 60 يوماً',C().filter(c=>c.exp&&days(c.exp)<=60).length,'','#companies')}</div></section>
  ${treeCard(d,'الهيكل')}
  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">منصات العمل</h2><a href="#platforms" class="st">الكل ←</a></div><div class="grid g3" style="margin-top:10px">${PL.slice(0,6).map(platCard).join('')}</div></section>
