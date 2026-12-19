@@ -198,7 +198,7 @@
     var b = e.target.closest('[data-hb]');
     if (b) {
       var a = b.getAttribute('data-hb');
-      if (a.indexOf('go:') === 0) { location.href = a.slice(3); return; }
+      if (a.indexOf('go:') === 0) { var u = a.slice(3); if (/inv\//.test(u) && window.OWN && OWN.ask) OWN.ask(u); else location.href = u; return; }
       if (a === 'kpi') kpiDlg(); else if (a === 'ann') annDlg(); else if (a === 'online') onlineDlg(); else if (a === 'editvm') vmDlg();
       return;
     }

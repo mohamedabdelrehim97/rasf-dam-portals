@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>window.SB_PORTAL="rasf"</script><script src="../config.js?v=hub1"></script><script src="../supabase.min.js?v=hub1"></script><script src="../supabase-adapter.js?v=hub1"></script><script src="../home-hub.js?v=inv1"></script><script src="../own-lock.js?v=own1"></script>
+<head><script>window.SB_PORTAL="rasf"</script><script src="../config.js?v=hub1"></script><script src="../supabase.min.js?v=hub1"></script><script src="../supabase-adapter.js?v=hub1"></script><script src="../home-hub.js?v=pin1"></script><script src="../own-lock.js?v=pin1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رصف للاستثمار · البوابة</title>
@@ -78,7 +78,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu
 <nav class="tabs noprint" id="tabs" aria-label="الأقسام"></nav>
 <main id="view"><p class="st">جارٍ التحميل…</p></main>
 </div>
-<script>window.GRP={"key": "rsf", "root": "c07", "excl": [], "orphans": false, "name": "رصف للاستثمار", "logo": "logos/rasf_t.png", "about": "شركة تطوير عقاري رائدة في الإعمار المتفرد على المستوى المحلي: نطور منتجات عقارية فريدة ومبتكرة تسهم في تحسين جودة الحياة.", "cr": "cr/index.html", "others": [["دام القابضة وشركاتها", "logos/dam_t.png", "../dam/index.html"], ["العربات الفاخرة وشركاتها", "logos/arabat.png", "../arabat/index.html"]]};</script>
+<script>window.GRP={"key": "rsf", "root": "c07", "excl": [], "orphans": false, "name": "رصف للاستثمار", "logo": "logos/rasf_t.png", "about": "شركة تطوير عقاري رائدة في الإعمار المتفرد على المستوى المحلي: نطور منتجات عقارية فريدة ومبتكرة تسهم في تحسين جودة الحياة.", "cr": "cr/index.html", "others": [["دام القابضة وشركاتها", "logos/dam_t.png", "../dam/index.html"], ["العربات الفاخرة وشركاتها", "logos/arabat.png", "../arabat/index.html"], ["البوابة الاستثمارية", "../inv/logos/inv.svg", "../inv/index.html"]]};</script>
 <script>
 /* ===== shared kit ===== */
 const K=(()=>{
@@ -240,7 +240,7 @@ function vHome(){const d=ROOT();const n=C().length-1;
  <section class="card"><div class="grid g4">${tile('الشركات',C().filter(c=>!c.pending).length,'','#companies')}${tile('العلامات التجارية',B().length,'','#companies')}${tile('منصات العمل',PL.length,'','#platforms')}${tile('سجلات تنتهي خلال 60 يوماً',C().filter(c=>c.exp&&days(c.exp)<=60).length,'','#companies')}</div></section>
  ${OWN.ok()?treeCard(d,'الهيكل'):OWN.box('الهيكل والتبعية')}
  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">منصات العمل</h2><a href="#platforms" class="st">الكل ←</a></div><div class="grid g3" style="margin-top:10px">${PL.slice(0,6).map(platCard).join('')}</div></section>
- <section class="card"><h2>البوابات الأخرى</h2><div class="grid g2" style="margin-top:8px">${G.others.map(o=>`<a class="tile plat" href="${esc(o[2])}" target="_blank" rel="noopener"><span class="lg" style="width:90px;flex:none"><img src="${esc(o[1])}" alt="" style="max-width:90px;max-height:44px"></span><span><b>${esc(o[0])}</b><div class="st">بوابة مستقلة بشركاتها وعلاماتها</div></span></a>`).join('')}</div></section>`}
+ <section class="card"><h2>البوابات الأخرى</h2><div class="grid g2" style="margin-top:8px">${G.others.map(o=>`<a class="tile plat" href="${esc(o[2])}" target="_blank" rel="noopener"${/inv\//.test(o[2])?' data-pin':''}><span class="lg" style="width:90px;flex:none"><img src="${esc(o[1])}" alt="" style="max-width:90px;max-height:44px"></span><span><b>${esc(o[0])}</b><div class="st">${/inv\//.test(o[2])?'البيانات المالية للمجموعات الثلاث · برمز سري':'بوابة مستقلة بشركاتها وعلاماتها'}</div></span></a>`).join('')}</div></section>`}
 const platCard=p=>`<a class="tile plat" href="${esc(p[3])}"${/^https?:/.test(p[3])?' target="_blank" rel="noopener"':''}><span class="ic" aria-hidden="true">${p[0]}</span><span><b>${esc(p[1])}</b><div class="st">${esc(p[2])}</div></span></a>`;
 function vPlatforms(){return`<section class="card"><h2>منصات العمل</h2><p class="st">كل منصة تُفتح في صفحة مستقلة. ${G.key==='rsf'?'منصات رصف، ومعها المنصات الموحدة لكل الشركات.':'المنصات الموحدة لكل الشركات، وتُختار فيها الشركة.'} الوصول لكل منصة حسب مشاركتها معك.</p><div class="grid g2" style="margin-top:10px">${PL.map(platCard).join('')}</div></section>`}
 function compCard(c){const br=brandsOf(c.id);const ex=c.exp?days(c.exp):null;return`<a class="tile" href="#c/${esc(c.id)}" style="display:flex;gap:12px;align-items:center">${logoHTML(logoOf(c),70,52,cname(c))}<span style="min-width:0"><b>${esc(cname(c))}</b><div class="st">${esc(c.code||'')}${c.uno?' · '+esc(c.uno):''}</div>${br.length?`<div class="bd" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">${br.map(b=>`<span class="bchip">${esc(b.name)}</span>`).join('')}</div>`:''}${ex!=null&&ex<=60?`<div>${pill(ex<0?'السجل منتهٍ':'السجل ينتهي خلال '+ex+' يوماً',ex<0?'bad':'warn')}</div>`:''}</span></a>`}

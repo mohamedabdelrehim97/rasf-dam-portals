@@ -38,4 +38,37 @@
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-ownlock]')) { window.OWN.lock(); rerender(); }
   });
+
+  /* روابط محمية بالرمز (data-pin): يُطلب الرمز عند الضغط، ثم يُفتح الرابط */
+  function pinDialog(href, target) {
+    var d = document.getElementById('own-dlg');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'own-dlg';
+      d.style.cssText = 'border:0;border-radius:16px;padding:26px 24px;width:min(340px,92vw);text-align:center;font-family:inherit;box-shadow:0 20px 60px rgba(0,0,0,.25)';
+      d.innerHTML = '<form method="dialog" id="own-dlgf"><div style="font-size:34px" aria-hidden="true">🔒</div><h2 style="margin:8px 0 4px;font-size:20px;color:#493833">البوابة الاستثمارية</h2>' +
+        '<p style="margin:0 0 14px;color:#6b5d57;font-size:14px">أدخل الرمز السري للدخول.</p>' +
+        '<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="الرمز السري" style="width:100%;font:inherit;font-size:24px;letter-spacing:10px;text-align:center;padding:10px;border:1px solid #d9cec2;border-radius:10px;direction:ltr">' +
+        '<div class="own-de" role="alert" style="color:#b42318;min-height:20px;font-size:13px;margin-top:8px"></div>' +
+        '<div style="display:flex;gap:8px;margin-top:6px"><button type="submit" style="flex:1;min-height:44px;border:0;border-radius:10px;background:#493833;color:#fff;font:inherit;font-weight:700;cursor:pointer">دخول</button>' +
+        '<button type="button" data-ownx style="min-height:44px;border:1px solid #e6ddd3;border-radius:10px;background:#fff;color:#493833;font:inherit;padding:0 16px;cursor:pointer">إلغاء</button></div></form>';
+      document.body.appendChild(d);
+      d.querySelector('[data-ownx]').onclick = function () { d.close(); };
+      d.querySelector('form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var i = d.querySelector('input'), er = d.querySelector('.own-de');
+        if (tries >= 5) { er.textContent = 'محاولات كثيرة. أعد تحميل الصفحة ثم حاول.'; return; }
+        if (await window.OWN.open(i.value)) { tries = 0; d.close(); var h = d.dataset.href, tg = d.dataset.target; if (tg === '_blank') window.open(h, '_blank', 'noopener'); else location.href = h; }
+        else { tries++; er.textContent = 'الرمز غير صحيح.'; i.value = ''; i.focus(); }
+      });
+    }
+    d.dataset.href = href; d.dataset.target = target || '';
+    d.querySelector('input').value = ''; d.querySelector('.own-de').textContent = '';
+    d.showModal(); d.querySelector('input').focus();
+  }
+  window.OWN.ask = function (href) { if (window.OWN.ok()) location.href = href; else pinDialog(new URL(href, location.href).href); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-pin]');
+    if (!a || window.OWN.ok()) return;
+    e.preventDefault(); pinDialog(a.href, a.getAttribute('target'));
+  }, true);
 })();
