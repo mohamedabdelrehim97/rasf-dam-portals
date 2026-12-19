@@ -304,3 +304,12 @@ language sql immutable set search_path to 'public' as $$
   select c in ('companies','brands') or c like '%\_companies' or c like '%\_settings'
       or c like 'bk\_%' or c in ('ca_pay','ca_wf') or c like 'hm\_%'
 $$;
+
+-- البوابة الاستثمارية (portal = 'inv'): قوائم الدخل في iv_is، والكتابة للمالك والمشرف فقط
+alter table public.docs drop constraint if exists docs_portal_check;
+alter table public.docs add constraint docs_portal_check check (portal = any (array['rasf','dam','arabat','inv']));
+create or replace function public.coll_admin_write(c text) returns boolean
+language sql immutable set search_path to 'public' as $$
+  select c in ('companies','brands') or c like '%\_companies' or c like '%\_settings'
+      or c like 'bk\_%' or c in ('ca_pay','ca_wf') or c like 'hm\_%' or c like 'iv\_%'
+$$;

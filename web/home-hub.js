@@ -72,7 +72,7 @@
     var sb = window.__sb; if (!sb) return;
     try {
       var m = window.__sbMe ? await window.__sbMe() : null;
-      if (m) { S.me = m.uid; S.role = m.role; S.myName = m.name || m.email; }
+      if (m) { S.me = m.uid; S.role = m.role; S.myName = m.name || m.email; S.inv = (m.portals || []).indexOf('inv') >= 0; }
     } catch (_) {}
     var st = new Date(); st.setHours(0, 0, 0, 0);
     var jobs = [
@@ -131,6 +131,7 @@
       tile('📅', 'الاجتماع القادم', nextM ? fd(nextM).replace(/ \d{4}$/, '') : '—', (nextM ? DOW[new Date(nextM + 'T12:00:00').getDay()] + ' · ' : '') + S.meet.length + ' محضر في السجل', 'go:' + CONF.tasks) +
       tile('⚡', 'نشاط اليوم', S.today == null ? '…' : S.today, 'تحديثات على بيانات البوابة', 'none') +
       tile('🧮', 'حاسبة الصلاحيات', 'افتح', 'من يعتمد الإجراء ومبلغه', 'go:' + CONF.gov) +
+      (S.inv ? tile('💼', 'البوابة الاستثمارية', '🔒', 'البيانات المالية للمجموعات الثلاث', 'go:../inv/index.html') : '') +
       '</section>';
   }
   function paint() { var el = document.getElementById('hub'); if (el) el.innerHTML = inner(); }
@@ -260,8 +261,8 @@
     '.hb-pill{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn)}',
     '.hb-pill.good{background:var(--goodbg);color:var(--good)}.hb-pill.bad{background:var(--badbg);color:var(--bad)}.hb-pill.blue{background:var(--bluebg);color:var(--blue)}.hb-pill.warn{background:var(--warnbg);color:var(--warn)}.hb-pill.new{background:var(--bad);color:#fff}',
     '.hb-lnk{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}',
-    '.hb-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}',
-    '@media(max-width:1150px){.hb-grid{grid-template-columns:repeat(4,1fr)}}@media(max-width:700px){.hb-grid{grid-template-columns:repeat(2,1fr)}.hb-vm{grid-template-columns:1fr}}',
+    '.hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}',
+    '@media(max-width:700px){.hb-grid{grid-template-columns:repeat(2,1fr)}.hb-vm{grid-template-columns:1fr}}',
     '.hb-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:118px;transition:border-color .15s,box-shadow .15s}',
     '.hb-t:hover,.hb-t:focus-visible{border-color:var(--sand);box-shadow:0 4px 14px rgba(73,56,51,.08);outline:none}',
     '.hb-t[data-hb=none]{cursor:default}',
