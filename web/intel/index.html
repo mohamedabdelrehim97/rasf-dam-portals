@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>window.SB_PORTAL="intel"</script><script src="../config.js?v=intel1"></script><script src="../supabase.min.js?v=intel1"></script><script src="../supabase-adapter.js?v=intel1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAM Intelligence · منصة دام القابضة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bark:#282328;--camel:#9B6F4C;--oat:#E6DCC8;--wheat:#F2EDE3;--bg:#faf8f4;--ink:#282328;--muted:#6e6168;--line:#e4dccf;--good:#1f7a4d;--goodbg:#e3f3ea;--warn:#9a5b00;--warnbg:#fff1da;--bad:#b42318;--badbg:#fde8e6;--blue:#2f4d86;--bluebg:#e9eef8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 70px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 0 8px}
+header.top .id{display:flex;gap:14px;align-items:center}header.top img{height:46px}
+h1{margin:0;font-size:24px;color:var(--bark)}.sub{color:var(--muted);margin:0;font-size:13.5px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+nav.tabs a{white-space:nowrap;padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:#fff;min-height:40px;display:inline-flex;align-items:center;font-weight:500}
+nav.tabs a[aria-current=page]{background:var(--bark);color:#fff;border-color:var(--bark)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.card h2{margin:0 0 10px;font-size:18px}.card h3{margin:0 0 6px;font-size:15.5px}
+.st{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}@media(max-width:560px){.g2,.g4{grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.tile .l{color:var(--muted);font-size:13px}.tile .v{font-size:25px;font-weight:700;color:var(--bark);line-height:1.3;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.tile .v small{font-size:12.5px;color:var(--muted);font-weight:500}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:middle}th{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap;background:var(--wheat)}
+td.n,th.n{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.l0 td{background:var(--bark);color:#fff;font-weight:700}tr.l1 td{background:var(--oat);font-weight:700}tr.l2 td:first-child{padding-inline-start:28px}
+.neg{color:var(--bad)}tr.l0 .neg{color:#ffb4ab}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--goodbg);color:var(--good)}.p-wait{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-plan{background:var(--wheat);color:var(--muted)}.p-blue{background:var(--bluebg);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--bark);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}.btn.ghost{background:#fff;color:var(--bark);border:1px solid var(--line)}.btn.sm{padding:4px 12px;min-height:32px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+select,input,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}.f input,.f select,.f textarea{width:100%}
+.note{background:var(--wheat);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.umb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.umb h3{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ag{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.ag:first-of-type{border-top:0}
+.vb{display:flex;align-items:flex-end;gap:6px;height:160px;border-bottom:1px solid var(--line);padding:0 2px}
+.vb .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.vb .k{width:100%;max-width:38px;border-radius:4px 4px 0 0;background:var(--camel)}.vb .t{font-size:11px;direction:ltr;font-variant-numeric:tabular-nums;color:var(--muted)}
+.vx{display:flex;gap:6px;padding:4px 2px 0}.vx span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.steps{margin:0;padding-inline-start:20px}.steps li{margin-bottom:6px}
+code{background:var(--wheat);border-radius:5px;padding:0 6px;direction:ltr;unicode-bidi:isolate;font-size:13px}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--bark);color:#fff;border-radius:10px;padding:10px 16px;display:none;z-index:50}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="id"><img src="../dam/logos/dam.png" alt="دام"><div><h1>DAM Intelligence</h1><p class="sub">منصة دام القابضة للرقابة والتجميع والتحليل: أودو يسجّل، والمنصة تحلّل، والإدارة تعتمد.</p></div></div>
+<div id="sync" class="st"></div></header>
+<nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<main id="view"><p class="st">جارٍ التحميل…</p></main>
+<p class="st" style="margin-top:20px"><a href="../index.html">← البوابات</a></p>
+</div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3500)};
+const M=v=>v==null?'—':((v<0?'(':'')+(Math.abs(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+(v<0?')':''));
+const cls=v=>v<0?' neg':'';
+const AR_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const mon=p=>{const[y,m]=p.split('-');return AR_MON[+m-1]+' '+y.slice(2)};
+
+const UMB=['العقل المركزي','الاستراتيجية والأداء المؤسسي','المالية والخزينة','الاستثمار وتخصيص رأس المال','العمليات والمشاريع','المبيعات والتسويق','الموارد البشرية','التقنية والبيانات والذكاء الاصطناعي','الحوكمة والمخاطر والشؤون القانونية','المراجعة الداخلية المستقلة'];
+const OWN=['الرئيس التنفيذي والعضو المنتدب','الرئيس التنفيذي والعضو المنتدب','المدير المالي للمجموعة','لجنة الاستثمار','رؤساء القطاعات والشركات','القطاع التجاري في كل شركة','الشؤون المؤسسية','مدير المنصة','الشؤون القانونية والحوكمة','المراجعة الداخلية، وترفع إلى لجنة المراجعة'];
+const AST={planned:['مخطط','p-plan'],building:['قيد البناء','p-blue'],pilot:['تجريبي','p-wait'],live:['يعمل','p-ok'],paused:['موقوف','p-bad']};
+const TABS=[['home','لوحة القيادة'],['tree','الهيكل والشركات'],['agents','الوكلاء'],['inbox','الاعتمادات والتنبيهات'],['val','التقييم الدوري'],['odoo','الربط بأودو']];
+
+let db=null,OWNER=false;
+const S={entities:new Map(),agents:new Map(),kpi:new Map(),alerts:new Map(),valuations:new Map(),sync:new Map()};
+
+/* ---------- البيانات ---------- */
+const ents=()=>[...S.entities].map(([id,d])=>({id,...d}));
+const kids=id=>ents().filter(e=>e.parent===id).sort((a,b)=>(a.order||0)-(b.order||0));
+const desc=id=>{const out=[id];kids(id).forEach(k=>out.push(...desc(k.id)));return out};
+const kpis=()=>[...S.kpi.values()];
+const periods=()=>[...new Set(kpis().map(k=>k.period))].sort();
+function sum(ids,f,filt){let s=null;for(const k of kpis()){if(!ids.includes(k.entity)||(filt&&!filt(k)))continue;if(k[f]==null)continue;s=(s||0)+k[f]}return s}
+const yr=()=>{const p=periods();return p.length?p[p.length-1].slice(0,4):String(new Date().getFullYear())};
+const inYr=k=>k.period.startsWith(yr());
+const lastP=()=>{const p=periods();return p[p.length-1]};
+const atLast=k=>k.period===lastP();
+const linked=()=>ents().filter(e=>e.odoo_company_id).length;
+
+/* ---------- العرض ---------- */
+function tab(){const h=(location.hash||'#home').slice(1);return TABS.some(t=>t[0]===h)?h:'home'}
+function render(){
+ const cur=tab();
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${l}${k==='inbox'&&openAlerts()?` (${openAlerts()})`:''}</a>`).join('');
+ const sy=S.sync.get('odoo')||{};
+ const sp={ok:['متصل بأودو','p-ok'],connected:['متصل بأودو','p-ok'],error:['خطأ في المزامنة','p-bad'],not_connected:['غير مربوط بأودو بعد','p-wait']}[sy.status||'not_connected']||['—','p-plan'];
+ $('#sync').innerHTML=`<span class="pill ${sp[1]}">${sp[0]}</span>${sy.at?` · آخر تحديث ${new Date(sy.at).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}`:''}`;
+ ({home,tree,agents,inbox,val,odoo})[cur]();
+}
+const openAlerts=()=>[...S.alerts.values()].filter(a=>a.status==='open').length;
+const waitBox=t=>`<div class="empty">${t||'لا توجد بيانات بعد. تُملأ تلقائياً بعد ربط الشركات بأودو وتشغيل المزامنة.'} ${OWNER?'<br><a href="#odoo">الربط بأودو ←</a>':''}</div>`;
+
+function home(){
+ const all=desc('dam'),Y=yr();
+ const rev=sum(all,'rev',inYr),net=sum(all,'net',inYr),cash=sum(all,'cash',atLast),ar=sum(all,'ar',atLast);
+ const has=kpis().length>0;
+ const tiles=`<div class="grid g4">
+  <div class="tile"><div class="l">إيرادات المجموعة ${Y} حتى تاريخه</div><div class="v">${M(rev)} <small>مليون</small></div></div>
+  <div class="tile"><div class="l">صافي الربح التشغيلي ${Y}</div><div class="v${cls(net)}">${M(net)} <small>مليون</small></div></div>
+  <div class="tile"><div class="l">النقد المتاح</div><div class="v">${M(cash)} <small>مليون</small></div></div>
+  <div class="tile"><div class="l">الذمم المدينة</div><div class="v">${M(ar)} <small>مليون</small></div></div></div>`;
+ const sectors=kids('dam').map(s=>{const ids=desc(s.id);const r=sum(ids,'rev',inYr),n=sum(ids,'net',inYr);
+  return `<div class="tile"><div class="l"><b style="color:var(--bark)">${esc(s.name)}</b> · ${kids(s.id).length?kids(s.id).length+' شركات تابعة':'شركة واحدة'}</div>
+  <div class="grid g2" style="margin-top:6px"><div><div class="st">الإيرادات</div><div class="v" style="font-size:20px">${M(r)}</div></div><div><div class="st">صافي الربح</div><div class="v${cls(n)}" style="font-size:20px">${M(n)}</div></div></div></div>`}).join('');
+ // الإيرادات الشهرية
+ const ps=periods().slice(-12);let chart=waitBox();
+ if(ps.length){const vals=ps.map(p=>sum(all,'rev',k=>k.period===p)||0);const mx=Math.max(...vals,1);
+  chart=`<div class="vb">${vals.map(v=>`<div class="c"><span class="t">${M(v)}</span><div class="k" style="height:${Math.max(2,v/mx*100)}%"></div></div>`).join('')}</div><div class="vx">${ps.map(p=>`<span>${mon(p)}</span>`).join('')}</div><p class="st">بالمليون ريال، لجميع شركات المجموعة المربوطة.</p>`}
+ const ag=[...S.agents.values()];const live=ag.filter(a=>a.status==='live').length;
+ $('#view').innerHTML=`${!has?`<div class="note" style="margin-bottom:14px">المنصة جاهزة وهيكلها مكتمل، والأرقام فارغة حتى تُربط الشركات بأودو (${linked()} من ${ents().length} كياناً مربوطاً).</div>`:''}
+ <div class="card"><h2>المجموعة</h2>${tiles}<p class="st" style="margin:8px 0 0">كل المبالغ بالمليون ريال سعودي. صافي الربح التشغيلي = الإيرادات − تكلفة الإيرادات − المصاريف التشغيلية، قبل الزكاة والتمويل.</p></div>
+ <div class="card"><h2>القطاعات الأربعة</h2><div class="grid g4">${sectors}</div></div>
+ <div class="card"><h2>الإيرادات الشهرية</h2>${chart}</div>
+ <div class="grid g3"><div class="tile"><div class="l">الوكلاء</div><div class="v">${live} <small>يعمل من ${ag.length}</small></div></div>
+ <div class="tile"><div class="l">اعتمادات بانتظار القرار</div><div class="v">${openAlerts()}</div></div>
+ <div class="tile"><div class="l">الكيانات المربوطة بأودو</div><div class="v">${linked()} <small>من ${ents().length}</small></div></div></div>`;
+}
+
+function tree(){
+ const rows=[];const walk=(id)=>{const e={id,...S.entities.get(id)};const ids=desc(id);
+  const r=sum(ids,'rev',inYr),c=sum(ids,'cogs',inYr),o=sum(ids,'opex',inYr),n=sum(ids,'net',inYr);
+  rows.push(`<tr class="l${e.level}"><td>${esc(e.name)}${e.note?`<div class="st" style="${e.level<2?'color:inherit;opacity:.8':''}">${esc(e.note)}</div>`:''}</td>
+  <td>${e.odoo_company_id?'<span class="pill p-ok">مربوط</span>':'<span class="pill p-wait">غير مربوط</span>'}</td>
+  <td class="n">${M(r)}</td><td class="n">${M(c)}</td><td class="n">${M(o)}</td><td class="n${cls(n)}">${M(n)}</td><td class="n">${r?((n/r)*100).toFixed(1)+'%':'—'}</td></tr>`);
+  kids(id).forEach(k=>walk(k.id))};
+ if(S.entities.has('dam'))walk('dam');
+ $('#view').innerHTML=`<div class="card"><h2>هيكل المجموعة ونتائج ${yr()} حتى تاريخه</h2>
+ <p class="st">دام القابضة هي الشركة الأم التي تدير المنصات، وتحتها أربعة قطاعات. أرقام كل قطاع تجمع أرقام شركاته. بالمليون ريال.</p>
+ <div class="scroll"><table><thead><tr><th>الكيان</th><th>أودو</th><th class="n">الإيرادات</th><th class="n">تكلفة الإيرادات</th><th class="n">المصاريف</th><th class="n">صافي الربح</th><th class="n">الهامش</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+ <p class="st">تحتاج تأكيداً قبل إضافتها: السلوم والسياري للمحاماة، وكاسا ماتيرا (السجل المالك لماتيرا)، وOffice Oasis، ومركز الاتصال، وتالا.</p></div>`;
+}
+
+function agents(){
+ const ag=[...S.agents].map(([id,d])=>({id,...d}));
+ const box=u=>{const list=ag.filter(a=>a.umbrella===u).sort((a,b)=>a.order-b.order);
+  return `<div class="umb"><h3><span>${u?u+'. ':''}${UMB[u]}</span><span class="st">${list.length} ${list.length>2?'وكلاء':'وكيل'}</span></h3><div class="st" style="margin-bottom:4px">المالك: ${OWN[u]}</div>
+  ${list.map(a=>{const s=AST[a.status]||AST.planned;return `<div class="ag"><span>${esc(a.name)} <span class="st">· الموجة ${a.wave}</span></span>
+  ${OWNER?`<select data-ag="${a.id}" aria-label="حالة ${esc(a.name)}">${Object.entries(AST).map(([k,v])=>`<option value="${k}"${k===a.status?' selected':''}>${v[0]}</option>`).join('')}</select>`:`<span class="pill ${s[1]}">${s[0]}</span>`}</div>`}).join('')}</div>`};
+ const w=n=>ag.filter(a=>a.wave===n).length;
+ $('#view').innerHTML=`<div class="card"><h2>تسع مظلات و${ag.length} وكيلاً</h2>
+ <p class="st">28 وكيلاً متخصصاً وعقل مركزي. الموجة الأولى ${w(1)} وكيلاً (الأشهر 1–9)، والثانية ${w(2)} (10–14)، والثالثة ${w(3)} (15–18). لا يعتمد أي وكيل قراراً: يحلل ويقترح ويرفع إلى المالك البشري.</p></div>
+ <div class="grid g3">${[0,1,2,3,4,5,6,7,8,9].map(box).join('')}</div>`;
+ document.querySelectorAll('[data-ag]').forEach(s=>s.onchange=async()=>{try{await db.collection('agents').doc(s.dataset.ag).update({status:s.value});toast('حُفظت الحالة')}catch(e){toast('تعذّر الحفظ')}});
+}
+
+function inbox(){
+ const list=[...S.alerts].map(([id,d])=>({id,...d})).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+ const sev={high:['عالية','p-bad'],mid:['متوسطة','p-wait'],low:['منخفضة','p-plan']};
+ const st={open:['بانتظار القرار','p-wait'],approved:['معتمد','p-ok'],rejected:['مرفوض','p-bad'],done:['مغلق','p-plan']};
+ const ag=id=>(S.agents.get(id)||{}).name||id||'';const en=id=>(S.entities.get(id)||{}).name||id||'';
+ $('#view').innerHTML=`<div class="card"><h2>الاعتمادات والتنبيهات</h2>
+ <p class="st">ما يرفعه الوكلاء من تنبيهات واقتراحات تحتاج قراراً بشرياً. القرار يُسجَّل باسم متخذه ووقته في سجل التدقيق.</p>
+ ${list.length?`<div class="scroll"><table><thead><tr><th>التاريخ</th><th>الكيان</th><th>الوكيل</th><th>البند</th><th>الأهمية</th><th>الحالة</th>${OWNER?'<th></th>':''}</tr></thead><tbody>
+ ${list.map(a=>`<tr><td class="n">${esc((a.created||'').slice(0,10))}</td><td>${esc(en(a.entity))}</td><td>${esc(ag(a.agent))}</td><td>${esc(a.title)}${a.detail?`<div class="st">${esc(a.detail)}</div>`:''}</td>
+ <td><span class="pill ${(sev[a.sev]||sev.mid)[1]}">${(sev[a.sev]||sev.mid)[0]}</span></td><td><span class="pill ${(st[a.status]||st.open)[1]}">${(st[a.status]||st.open)[0]}</span></td>
+ ${OWNER?`<td>${a.status==='open'?`<button class="btn sm" data-ok="${a.id}">اعتماد</button> <button class="btn sm ghost" data-no="${a.id}">رفض</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>`
+ :'<div class="empty">لا توجد اعتمادات معلّقة. تظهر هنا حين يبدأ الوكلاء العمل بعد الربط بأودو.</div>'}</div>`;
+ const decide=async(id,s)=>{try{const u=await window.claude.use('user');await db.collection('alerts').doc(id).update({status:s,decided_by:u.name,decided_at:new Date().toISOString()});toast('سُجّل القرار')}catch(e){toast('تعذّر الحفظ')}};
+ document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>decide(b.dataset.ok,'approved'));
+ document.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>decide(b.dataset.no,'rejected'));
+}
+
+function val(){
+ const list=[...S.valuations].map(([id,d])=>({id,...d})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const en=id=>(S.entities.get(id)||{}).name||id;
+ const latest={};list.forEach(v=>{if(!latest[v.entity])latest[v.entity]=v});
+ const opts=ents().sort((a,b)=>a.level-b.level).map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');
+ $('#view').innerHTML=`<div class="card"><h2>التقييم الدوري</h2>
+ <p class="st">يُعدّه وكيل التقييم كل ربع سنة لكل شركة وللمجموعة مجمّعة، بثلاث طرق تُعرض معاً: التدفقات النقدية المخصومة، ومضاعفات الشركات المماثلة، وصافي قيمة الأصول للشركات العقارية والصناديق. الافتراضات تعتمدها لجنة الاستثمار سنوياً، ولا يغيّرها الوكيل.</p>
+ ${Object.keys(latest).length?`<div class="scroll"><table><thead><tr><th>الكيان</th><th>تاريخ التقييم</th><th class="n">التدفقات المخصومة</th><th class="n">المضاعفات</th><th class="n">صافي الأصول</th><th class="n">القيمة المعتمدة</th><th>الحالة</th></tr></thead><tbody>
+ ${Object.values(latest).map(v=>`<tr><td>${esc(en(v.entity))}</td><td class="n">${esc(v.date)}</td><td class="n">${M(v.dcf)}</td><td class="n">${M(v.mult)}</td><td class="n">${M(v.nav)}</td><td class="n"><b>${M(v.value)}</b></td><td><span class="pill ${v.approved?'p-ok':'p-wait'}">${v.approved?'معتمد من لجنة الاستثمار':'مسودة'}</span></td></tr>`).join('')}</tbody></table></div><p class="st">بالمليون ريال.</p>`
+ :'<div class="empty">لا توجد تقييمات بعد. أول تقييم آلي بعد بناء الوكيل في الموجة الثانية، ويمكن إدخال التقييمات الحالية يدوياً الآن.</div>'}</div>
+ ${OWNER?`<div class="card"><h3>إدخال تقييم</h3><form id="vf" class="grid g4">
+ <label class="f">الكيان<select name="entity">${opts}</select></label><label class="f">تاريخ التقييم<input type="date" name="date" required></label>
+ <label class="f">التدفقات المخصومة (ريال)<input type="number" name="dcf" min="0"></label><label class="f">المضاعفات (ريال)<input type="number" name="mult" min="0"></label>
+ <label class="f">صافي الأصول (ريال)<input type="number" name="nav" min="0"></label><label class="f">القيمة المعتمدة (ريال)<input type="number" name="value" min="0" required></label>
+ <label class="f" style="grid-column:span 2">ملاحظات<input name="notes"></label>
+ <div><button class="btn">حفظ التقييم</button></div></form></div>`:''}`;
+ const f=$('#vf');if(f)f.onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f));['dcf','mult','nav','value'].forEach(k=>d[k]=d[k]===''?null:+d[k]);d.approved=false;d.source='manual';
+  try{await db.collection('valuations').add(d);toast('حُفظ التقييم');}catch(e){toast('تعذّر الحفظ')}};
+}
+
+function odoo(){
+ const sy=S.sync.get('odoo')||{};const cos=sy.companies||[];
+ const rows=ents().sort((a,b)=>a.level-b.level||(a.order||0)-(b.order||0)).map(e=>`<tr><td>${'— '.repeat(e.level)}${esc(e.name)}</td><td>
+ ${OWNER&&cos.length?`<select data-map="${e.id}"><option value="">غير مربوط</option>${cos.map(c=>`<option value="${c.id}"${+e.odoo_company_id===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`:(e.odoo_company_id?`شركة أودو رقم ${esc(e.odoo_company_id)}`:'<span class="pill p-wait">غير مربوط</span>')}</td></tr>`).join('');
+ $('#view').innerHTML=`<div class="card"><h2>الربط بأودو</h2>
+ <p class="st">المنصة تقرأ من أودو فقط ولا تكتب فيه شيئاً. تُسحب الحركات المرحّلة كل مرة مزامنة، وتُحسب منها الإيرادات وتكلفة الإيرادات والمصاريف وصافي الربح لكل شهر، وأرصدة النقد والذمم.</p>
+ <div class="grid g3" style="margin:10px 0"><div class="tile"><div class="l">الحالة</div><div style="font-weight:700">${esc({ok:'متصل، آخر مزامنة ناجحة',connected:'متصل',error:'خطأ',not_connected:'غير مربوط بعد'}[sy.status]||'—')}</div></div>
+ <div class="tile"><div class="l">شركات أودو المكتشفة</div><div class="v">${cos.length}</div></div><div class="tile"><div class="l">سجلات شهرية محفوظة</div><div class="v">${S.kpi.size}</div></div></div>
+ ${sy.status==='error'?`<div class="note" style="background:var(--badbg);color:var(--bad)">${esc(sy.error)}</div>`:''}
+ ${OWNER?`<p><button class="btn" id="bCos">جلب شركات أودو</button> <button class="btn ghost" id="bSync"${linked()?'':' disabled'}>مزامنة الآن</button></p>`:''}</div>
+ <div class="card"><h2>ربط الكيانات بشركات أودو</h2>${cos.length?'':'<p class="st">بعد «جلب شركات أودو» تظهر قائمة الشركات هنا لاختيار الشركة المقابلة لكل كيان.</p>'}
+ <div class="scroll"><table><thead><tr><th>كيان المنصة</th><th>شركة أودو</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+ <div class="card"><h2>خطوات التفعيل (مرة واحدة)</h2><ol class="steps">
+ <li>في أودو: أنشئ مستخدماً للتكامل بصلاحية <b>قراءة المحاسبة فقط</b> على كل الشركات، ثم من تفضيلاته أنشئ <b>مفتاح API</b>.</li>
+ <li>في لوحة Supabase للمشروع: Edge Functions ← Secrets، وأضف بنفسك أربعة أسرار: <code>ODOO_URL</code> (رابط أودو) و<code>ODOO_DB</code> (اسم قاعدة البيانات) و<code>ODOO_LOGIN</code> (بريد مستخدم التكامل) و<code>ODOO_API_KEY</code>. لا تُرسَل هذه القيم في المحادثة ولا تُكتب في أي ملف.</li>
+ <li>عُد إلى هذه الصفحة واضغط «جلب شركات أودو»، ثم اربط كل كيان بشركته.</li>
+ <li>اضغط «مزامنة الآن». تُملأ لوحة القيادة والهيكل فوراً.</li>
+ <li>تتطلب واجهة أودو البرمجية باقة <b>Custom</b> في أودو أونلاين، أو نسخة مستضافة ذاتياً أو على Odoo.sh.</li></ol></div>`;
+ const call=async(action,btn)=>{btn.disabled=true;const t=btn.textContent;btn.textContent='جارٍ التنفيذ…';
+  try{const r=await window.__sb.functions.invoke('odoo-sync',{body:{action,months:13}});const d=r.data||{};
+   if(r.error&&!d.status){let m='';try{m=(await r.error.context.json()).error}catch(_){}throw new Error(m||r.error.message)}
+   if(d.status==='not_connected')toast('أسرار أودو لم تُضف بعد في Supabase');else if(d.status==='error')toast('خطأ: '+d.error);else toast(action==='companies'?`وُجدت ${(d.companies||[]).length} شركة`:`حُفظ ${d.rows} سجلاً`);
+  }catch(e){toast('تعذّر التنفيذ: '+e.message)}finally{btn.disabled=false;btn.textContent=t}};
+ const bc=$('#bCos'),bs=$('#bSync');if(bc)bc.onclick=()=>call('companies',bc);if(bs)bs.onclick=()=>call('sync',bs);
+ document.querySelectorAll('[data-map]').forEach(s=>s.onchange=async()=>{try{await db.collection('entities').doc(s.dataset.map).update({odoo_company_id:s.value?+s.value:null});toast('حُفظ الربط')}catch(e){toast('تعذّر الحفظ')}});
+}
+
+/* ---------- التشغيل ---------- */
+let pend=0;const later=()=>{clearTimeout(pend);pend=setTimeout(render,60)};
+(async()=>{
+ try{db=await window.claude.use('db');}catch(e){}
+ if(!db){$('#view').innerHTML='<div class="empty">ليست لديك صلاحية على هذه المنصة. تُمنح للمالك أولاً.</div>';return}
+ try{const u=await window.claude.use('user');OWNER=await u.isOwner();}catch(e){}
+ Object.keys(S).forEach(c=>db.collection(c).onSnapshot(snap=>{S[c].clear();snap.forEach(d=>S[c].set(d.id,d.data()));later()},()=>{}));
+ window.addEventListener('hashchange',render);
+})();
+})();
+</script>
+</body>
+</html>
