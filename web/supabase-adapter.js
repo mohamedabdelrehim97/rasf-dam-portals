@@ -105,14 +105,17 @@
       var f = ev.target, m = f.querySelector('.m');
       if (f.p.value !== f.q.value) { m.textContent = 'الكلمتان غير متطابقتين'; return; }
       m.style.color = '#555'; m.textContent = 'جارٍ الحفظ…';
-      var r = await sb.auth.updateUser({ password: f.p.value });
+      var r = await sb.auth.updateUser({ password: f.p.value, data: { must_change_password: false } });
       if (r.error) { m.style.color = '#a33'; m.textContent = 'تعذّر الحفظ: ' + r.error.message; return; }
       m.style.color = '#1f7a4d'; m.textContent = 'حُفظت كلمة المرور. ادخل بها من الآن.';
       setTimeout(function () { o.remove(); history.replaceState(null, '', location.pathname); }, 1500);
     });
   }
   if (/type=recovery/.test(location.hash)) recoveryBox();
-  sb.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') recoveryBox(); });
+  sb.auth.onAuthStateChange(function (ev, sess) {
+    if (ev === 'PASSWORD_RECOVERY') recoveryBox();
+    if (sess && sess.user && sess.user.user_metadata && sess.user.user_metadata.must_change_password) recoveryBox();
+  });
 
   /* ---------- رئيس القطاع: يكتب في «طلب البيانات» بمنصة الاستراتيجية فقط ---------- */
   function onSectorPage() {
