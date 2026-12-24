@@ -85,6 +85,34 @@
     if (ev === 'SIGNED_IN') logoutButton(sess);
     if (ev === 'SIGNED_OUT') { var x = document.getElementById('sb-logout'); if (x) x.remove(); }
   });
+  /* ---------- تعيين كلمة مرور جديدة بعد رابط الاستعادة ---------- */
+  function recoveryBox() {
+    if (document.getElementById('sb-recover')) return;
+    var o = document.createElement('div');
+    o.id = 'sb-recover'; o.setAttribute('dir', 'rtl');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#faf8f5;display:flex;overflow:auto;align-items:center;justify-content:center;font-family:inherit';
+    o.innerHTML =
+      '<form style="background:#fff;border-radius:14px;padding:28px 26px;width:min(92vw,380px);border:1px solid #e6ddd3;box-shadow:0 10px 30px rgba(73,56,51,.08);display:flex;flex-direction:column;gap:12px">' +
+      '<b style="font-size:18px">تعيين كلمة مرور جديدة</b>' +
+      '<input name="p" type="password" required minlength="8" placeholder="كلمة المرور الجديدة (8 أحرف على الأقل)" autocomplete="new-password" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
+      '<input name="q" type="password" required minlength="8" placeholder="أعد كتابتها" autocomplete="new-password" style="padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit">' +
+      '<button style="padding:11px;border:0;border-radius:8px;background:#5b4a3b;color:#fff;font:inherit;cursor:pointer">حفظ</button>' +
+      '<small class="m" style="color:#a33;min-height:1em"></small></form>';
+    var mount = function () { document.body.appendChild(o); o.querySelector('input').focus(); };
+    document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
+    o.querySelector('form').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var f = ev.target, m = f.querySelector('.m');
+      if (f.p.value !== f.q.value) { m.textContent = 'الكلمتان غير متطابقتين'; return; }
+      m.style.color = '#555'; m.textContent = 'جارٍ الحفظ…';
+      var r = await sb.auth.updateUser({ password: f.p.value });
+      if (r.error) { m.style.color = '#a33'; m.textContent = 'تعذّر الحفظ: ' + r.error.message; return; }
+      m.style.color = '#1f7a4d'; m.textContent = 'حُفظت كلمة المرور. ادخل بها من الآن.';
+      setTimeout(function () { o.remove(); history.replaceState(null, '', location.pathname); }, 1500);
+    });
+  }
+  if (/type=recovery/.test(location.hash)) recoveryBox();
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') recoveryBox(); });
 
   /* ---------- رئيس القطاع: يكتب في «طلب البيانات» بمنصة الاستراتيجية فقط ---------- */
   function onSectorPage() {
