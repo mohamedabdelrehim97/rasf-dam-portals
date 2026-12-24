@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>window.SB_PORTAL="intel"</script><script src="../config.js?v=intel1"></script><script src="../supabase.min.js?v=intel1"></script><script src="../supabase-adapter.js?v=pw1"></script>
+<head><script>window.SB_PORTAL="intel"</script><script src="../config.js?v=intel1"></script><script src="../supabase.min.js?v=intel1"></script><script src="../supabase-adapter.js?v=pw1"></script><script src="../own-lock.js?v=pin1"></script><script src="fin.js?v=fin1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAM Intelligence · منصة دام القابضة</title>
@@ -41,6 +41,16 @@ select,input,textarea{font:inherit;color:var(--ink);border:1px solid var(--line)
 .steps{margin:0;padding-inline-start:20px}.steps li{margin-bottom:6px}
 code{background:var(--wheat);border-radius:5px;padding:0 6px;direction:ltr;unicode-bidi:isolate;font-size:13px}
 #toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--bark);color:#fff;border-radius:10px;padding:10px 16px;display:none;z-index:50}
+nav.subtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px}nav.subtabs a{white-space:nowrap;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);background:var(--wheat);font-size:14px}nav.subtabs a[aria-current=page]{background:var(--camel);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;cursor:pointer;min-height:36px}.chip[aria-pressed=true]{background:var(--bark);color:#fff;border-color:var(--bark)}
+tr.grp td{background:var(--oat);font-weight:700}tr.tot td{background:var(--bark);color:#fff;font-weight:700}tr.sub td{color:var(--muted)}
+.pA{background:var(--goodbg);color:var(--good)}.pB{background:var(--bluebg);color:var(--blue)}.pT{background:var(--warnbg);color:var(--warn)}.pX{background:var(--wheat);color:var(--muted)}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:170px 1fr 90px;gap:8px;align-items:center;font-size:13px}.bar .tr{background:var(--wheat);border-radius:4px;height:18px;position:relative;overflow:hidden}.bar .fl{position:absolute;inset-block:0;right:0;border-radius:4px;background:var(--camel)}.bar .fl.neg{background:var(--bad)}.bar .vv{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+.mult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:900px){.mult{grid-template-columns:1fr}}
+.vbf{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid var(--line);padding:0 4px;margin-top:8px}.vbf .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}.vbf .k{width:100%;max-width:46px;border-radius:4px 4px 0 0;background:var(--bark)}.vbf .k.b{background:repeating-linear-gradient(135deg,#9B6F4C 0 4px,#d6bfa9 4px 7px)}.vbf .k.neg{background:var(--bad)}.vbf .t{font-size:12px;direction:ltr;font-variant-numeric:tabular-nums;font-weight:600}.vxf{display:flex;gap:10px;padding:4px 4px 0}.vxf span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+@media print{nav.tabs,nav.subtabs,.own-bar,#sb-logout{display:none!important}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -66,7 +76,7 @@ const mon=p=>{const[y,m]=p.split('-');return AR_MON[+m-1]+' '+y.slice(2)};
 const UMB=['العقل المركزي','الاستراتيجية والأداء المؤسسي','المالية والخزينة','الاستثمار وتخصيص رأس المال','العمليات والمشاريع','المبيعات والتسويق','الموارد البشرية','التقنية والبيانات والذكاء الاصطناعي','الحوكمة والمخاطر والشؤون القانونية','المراجعة الداخلية المستقلة'];
 const OWN=['الرئيس التنفيذي والعضو المنتدب','الرئيس التنفيذي والعضو المنتدب','المدير المالي للمجموعة','لجنة الاستثمار','رؤساء القطاعات والشركات','القطاع التجاري في كل شركة','الشؤون المؤسسية','مدير المنصة','الشؤون القانونية والحوكمة','المراجعة الداخلية، وترفع إلى لجنة المراجعة'];
 const AST={planned:['مخطط','p-plan'],building:['قيد البناء','p-blue'],pilot:['تجريبي','p-wait'],live:['يعمل','p-ok'],paused:['موقوف','p-bad']};
-const TABS=[['home','لوحة القيادة'],['tree','الهيكل والشركات'],['agents','الوكلاء'],['inbox','الاعتمادات والتنبيهات'],['val','التقييم الدوري'],['odoo','الربط بأودو']];
+const TABS=[['home','لوحة القيادة'],['fin','القوائم المالية 🔒'],['tree','الهيكل والشركات'],['agents','الوكلاء'],['inbox','الاعتمادات والتنبيهات'],['val','التقييم الدوري'],['odoo','الربط بأودو']];
 
 let db=null,OWNER=false;
 const S={entities:new Map(),agents:new Map(),kpi:new Map(),alerts:new Map(),valuations:new Map(),sync:new Map()};
@@ -85,13 +95,14 @@ const atLast=k=>k.period===lastP();
 const linked=()=>ents().filter(e=>e.odoo_company_id).length;
 
 /* ---------- العرض ---------- */
-function tab(){const h=(location.hash||'#home').slice(1);return TABS.some(t=>t[0]===h)?h:'home'}
+function tab(){const h=(location.hash||'#home').slice(1);if(h.startsWith('fin'))return 'fin';return TABS.some(t=>t[0]===h)?h:'home'}
 function render(){
  const cur=tab();
  $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${l}${k==='inbox'&&openAlerts()?` (${openAlerts()})`:''}</a>`).join('');
  const sy=S.sync.get('odoo')||{};
  const sp={ok:['متصل بأودو','p-ok'],connected:['متصل بأودو','p-ok'],error:['خطأ في المزامنة','p-bad'],not_connected:['غير مربوط بأودو بعد','p-wait']}[sy.status||'not_connected']||['—','p-plan'];
  $('#sync').innerHTML=`<span class="pill ${sp[1]}">${sp[0]}</span>${sy.at?` · آخر تحديث ${new Date(sy.at).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}`:''}`;
+ if(cur==='fin'){window.FIN.render(OWNER);return}
  ({home,tree,agents,inbox,val,odoo})[cur]();
 }
 const openAlerts=()=>[...S.alerts.values()].filter(a=>a.status==='open').length;
@@ -134,7 +145,7 @@ function tree(){
  $('#view').innerHTML=`<div class="card"><h2>هيكل المجموعة ونتائج ${yr()} حتى تاريخه</h2>
  <p class="st">دام القابضة هي الشركة الأم التي تدير المنصات، وتحتها أربعة قطاعات. أرقام كل قطاع تجمع أرقام شركاته. بالمليون ريال.</p>
  <div class="scroll"><table><thead><tr><th>الكيان</th><th>أودو</th><th class="n">الإيرادات</th><th class="n">تكلفة الإيرادات</th><th class="n">المصاريف</th><th class="n">صافي الربح</th><th class="n">الهامش</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
- <p class="st">تحتاج تأكيداً قبل إضافتها: السلوم والسياري للمحاماة، وكاسا ماتيرا (السجل المالك لماتيرا)، وOffice Oasis، ومركز الاتصال، وتالا.</p></div>`;
+ <p class="st">تحتاج تأكيداً قبل إضافتها: Office Oasis، ومركز الاتصال، وتالا.</p></div>`;
 }
 
 function agents(){
